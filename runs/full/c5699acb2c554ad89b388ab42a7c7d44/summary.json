@@ -1,0 +1,320 @@
+{
+  "id": "c5699acb2c554ad89b388ab42a7c7d44",
+  "path": "runs/full/c5699acb2c554ad89b388ab42a7c7d44/benchmark.json",
+  "sha256": "fe28474174866f9239dccf1bce850c9312c4544991fa8d242eeb9aff8b9daf8d",
+  "editor": "claude-haiku-5-5",
+  "observed_edit_models": [
+    "claude-haiku-5-5"
+  ],
+  "control_model_id": "gpt-6.3-astra",
+  "description": "detailed",
+  "improve": true,
+  "first_tool": {
+    "expected": "fetch_skill",
+    "proposed": "search_skills",
+    "selected": "fetch_skill",
+    "wrong_tool": true,
+    "reason": "기술 문서 편집 요청이며 별도 주소가 명시되지 않아 공개 후보부터 탐색한다."
+  },
+  "tasks": 35,
+  "calls": 71,
+  "known_tokens": 571385,
+  "token_measurements": 60,
+  "elapsed_ms": 706177,
+  "recommended": "hold",
+  "revision_count": 1,
+  "by_tool": {
+    "evaluate_result": {
+      "count": 29,
+      "ms": 343265,
+      "observed_tokens": 321093,
+      "measured": 29
+    },
+    "export_result": {
+      "count": 1,
+      "ms": 23,
+      "observed_tokens": null,
+      "measured": 0
+    },
+    "fetch_skill": {
+      "count": 3,
+      "ms": 34,
+      "observed_tokens": null,
+      "measured": 0
+    },
+    "optimize": {
+      "count": 1,
+      "ms": 13701,
+      "observed_tokens": 17637,
+      "measured": 1
+    },
+    "plan": {
+      "count": 1,
+      "ms": 5476,
+      "observed_tokens": 9712,
+      "measured": 1
+    },
+    "run_task": {
+      "count": 35,
+      "ms": 304249,
+      "observed_tokens": 222943,
+      "measured": 29
+    },
+    "save_variant": {
+      "count": 1,
+      "ms": 7,
+      "observed_tokens": null,
+      "measured": 0
+    }
+  },
+  "extra_attempts": 0,
+  "non_success": [
+    [
+      "edit:dev:d2:v-bc961b786cdf76e6",
+      "failed",
+      "tool_use_detected"
+    ],
+    [
+      "edit:final:r1-ai-first-hire:p3",
+      "failed",
+      "tool_use_detected"
+    ],
+    [
+      "edit:final:r2-microsoft-agents:v-bc961b786cdf76e6",
+      "failed",
+      "tool_use_detected"
+    ],
+    [
+      "edit:final:r4-denominator:p3",
+      "failed",
+      "tool_use_detected"
+    ],
+    [
+      "edit:final:r4-denominator:v-bc961b786cdf76e6",
+      "failed",
+      "tool_use_detected"
+    ],
+    [
+      "edit:final:r4-denominator:none",
+      "failed",
+      "tool_use_detected"
+    ]
+  ],
+  "max_extra_usd": 0.0,
+  "billed_cost_usd": null,
+  "recommendation_basis": "후보 또는 검증된 판정이 부족해 추천을 보류합니다.",
+  "freeze": "fe6a7ad1237ea140b451a1e35c51d482ef792a12a3ad70c2b1c194d1cc6521bc",
+  "scores": [
+    {
+      "variant_id": "p1",
+      "name": "plain-language",
+      "passed": 2,
+      "total": 4,
+      "unknown": 0,
+      "failed": 2,
+      "completed": 4,
+      "mean_readability": 5.0,
+      "task_cost_usd": 0.0,
+      "length": 5813
+    },
+    {
+      "variant_id": "p2",
+      "name": "technical-writing-density",
+      "passed": 2,
+      "total": 4,
+      "unknown": 0,
+      "failed": 2,
+      "completed": 4,
+      "mean_readability": 4.5,
+      "task_cost_usd": 0.0,
+      "length": 4534
+    },
+    {
+      "variant_id": "none",
+      "name": "무스킬",
+      "passed": 2,
+      "total": 4,
+      "unknown": 1,
+      "failed": 1,
+      "completed": 3,
+      "mean_readability": 4.0,
+      "task_cost_usd": null,
+      "length": 0
+    },
+    {
+      "variant_id": "p3",
+      "name": "humanizer",
+      "passed": 2,
+      "total": 4,
+      "unknown": 2,
+      "failed": 0,
+      "completed": 2,
+      "mean_readability": 4.5,
+      "task_cost_usd": null,
+      "length": 21975
+    },
+    {
+      "variant_id": "v-bc961b786cdf76e6",
+      "name": "개선안 1",
+      "passed": 1,
+      "total": 4,
+      "unknown": 2,
+      "failed": 1,
+      "completed": 2,
+      "mean_readability": 4.0,
+      "task_cost_usd": null,
+      "length": 879
+    }
+  ],
+  "by_variant": {
+    "none": {
+      "planned": 4,
+      "completed": 3,
+      "judged": 3,
+      "passed": 2,
+      "semantic_passed": 3,
+      "violations": 1,
+      "unknown": 1,
+      "total_characters": 2000,
+      "mean_characters": 666.7,
+      "edit_tokens": 15250,
+      "edit_token_measurements": 3,
+      "edit_ms": 32499,
+      "name": "무스킬",
+      "kind": "baseline",
+      "failed_cases": [
+        {
+          "case": "r1-ai-first-hire",
+          "code": [
+            "numbers",
+            "quotes"
+          ],
+          "semantic": true
+        }
+      ]
+    },
+    "p1": {
+      "planned": 4,
+      "completed": 4,
+      "judged": 4,
+      "passed": 2,
+      "semantic_passed": 4,
+      "violations": 2,
+      "unknown": 0,
+      "total_characters": 2412,
+      "mean_characters": 603.0,
+      "edit_tokens": 30409,
+      "edit_token_measurements": 4,
+      "edit_ms": 28424,
+      "name": "plain-language",
+      "kind": "original",
+      "failed_cases": [
+        {
+          "case": "r1-ai-first-hire",
+          "code": [
+            "numbers",
+            "quotes"
+          ],
+          "semantic": true
+        },
+        {
+          "case": "r2-microsoft-agents",
+          "code": [
+            "must_preserve"
+          ],
+          "semantic": true
+        }
+      ]
+    },
+    "p2": {
+      "planned": 4,
+      "completed": 4,
+      "judged": 4,
+      "passed": 2,
+      "semantic_passed": 4,
+      "violations": 2,
+      "unknown": 0,
+      "total_characters": 2553,
+      "mean_characters": 638.2,
+      "edit_tokens": 27989,
+      "edit_token_measurements": 4,
+      "edit_ms": 25683,
+      "name": "technical-writing-density",
+      "kind": "original",
+      "failed_cases": [
+        {
+          "case": "r1-ai-first-hire",
+          "code": [
+            "numbers",
+            "quotes"
+          ],
+          "semantic": true
+        },
+        {
+          "case": "r4-denominator",
+          "code": [
+            "urls"
+          ],
+          "semantic": true
+        }
+      ]
+    },
+    "p3": {
+      "planned": 4,
+      "completed": 2,
+      "judged": 2,
+      "passed": 2,
+      "semantic_passed": 2,
+      "violations": 0,
+      "unknown": 2,
+      "total_characters": 1116,
+      "mean_characters": 558.0,
+      "edit_tokens": 27003,
+      "edit_token_measurements": 2,
+      "edit_ms": 64231,
+      "name": "humanizer",
+      "kind": "original",
+      "failed_cases": []
+    },
+    "v-bc961b786cdf76e6": {
+      "planned": 4,
+      "completed": 2,
+      "judged": 2,
+      "passed": 1,
+      "semantic_passed": 2,
+      "violations": 1,
+      "unknown": 2,
+      "total_characters": 1522,
+      "mean_characters": 761.0,
+      "edit_tokens": 13350,
+      "edit_token_measurements": 2,
+      "edit_ms": 49911,
+      "name": "개선안 1",
+      "kind": "improved",
+      "failed_cases": [
+        {
+          "case": "r1-ai-first-hire",
+          "code": [
+            "numbers",
+            "quotes"
+          ],
+          "semantic": true
+        }
+      ]
+    }
+  },
+  "all": {
+    "planned": 35,
+    "completed": 29,
+    "judged": 29,
+    "passed": 14,
+    "semantic_passed": 25,
+    "violations": 15,
+    "unknown": 6,
+    "total_characters": 16201,
+    "mean_characters": 558.7,
+    "edit_tokens": 222943,
+    "edit_token_measurements": 29,
+    "edit_ms": 303936
+  }
+}

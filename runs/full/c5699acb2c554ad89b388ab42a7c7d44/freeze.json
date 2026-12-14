@@ -1,0 +1,93 @@
+{
+  "manifest_sha256": "fe6a7ad1237ea140b451a1e35c51d482ef792a12a3ad70c2b1c194d1cc6521bc",
+  "experiment_id": "c5699acb2c554ad89b388ab42a7c7d44",
+  "plan": {
+    "goal": "수치·URL·인용·제한 조건은 유지하고 기술 문서를 초보자도 쉽게 읽도록 편집해 줘.",
+    "provider": "claude_cli",
+    "model_id": "claude-haiku-5-5",
+    "candidate_urls": [
+      "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md",
+      "https://github.com/mlwelles/technical-writing-density/blob/55d9dc6ddb969eb24d4a8d99a64a4b423f18c72c/skills/technical-writing-density/SKILL.md",
+      "https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/SKILL.md"
+    ],
+    "description": "detailed",
+    "improve": true,
+    "mode": "full",
+    "control_model_id": "gpt-6.3-astra",
+    "limits": {
+      "max_tasks": 38,
+      "max_calls": 100,
+      "max_ms": 1200000,
+      "max_cost_usd": 0.0
+    }
+  },
+  "judge_mode": "rubric-only",
+  "development": [
+    {
+      "case_id": "d1",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "5b9095d8c20313e7b1fea823a258c7ae548abdd0f68b4a725a8b7f2fdbe0dd81"
+    },
+    {
+      "case_id": "d2",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "40d1a0af1efc68bc19fe881a6fff15eb18b3e0ba3b0c4fb50f41ea93949153c3"
+    },
+    {
+      "case_id": "d3",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "28d60c8debc815e3b53ebfb008705fc20f36a038e0db6f35d8a9864c36c274c4"
+    }
+  ],
+  "inputs": {
+    "engine/runner.py": "64e8300f0321ad6592bf3d440d458296af1c15d1a70d77e3ebe412acf1eb9c4e",
+    "engine/policy.py": "812116d54250961db75a735b68f2428f337ac105b21d1639a2f835f1b9144d49",
+    "engine/providers.py": "9a24188c776e09d9eaf398dddb62f8d19fca473d1a48a451a3f5822abfef8315",
+    "engine/tasks.py": "d9727c30ece6fd76b7e38eeae0557952c2149537586e2dc5f078e907677b68e6",
+    "engine/workflow.py": "6722c507a71f9541d5c73fd3da9582d11a1d258429654b0753ec2af4fe371c86",
+    "engine/report.py": "edbc7d61995715d859482349116b5c5ee94cf4f6500eb5e3a7e97e16dca79e80",
+    "checks/evaluation.py": "41258a78d393150fc1824eb47e3d5beafd92a2c591aa4ab6e71855912d77bb72",
+    "evals/cases.py": "72318cea0cf003974e4e4a0beb09b400547dd8b921931ca26d66601ea90814fd",
+    "evals/dev.yaml": "761474add9d6645370bac4171ecf8109ab3bd3d302b3692ccad5a68fe21f03a1"
+  },
+  "candidates": [
+    {
+      "id": "none",
+      "name": "무스킬",
+      "kind": "baseline",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "commit": null
+    },
+    {
+      "id": "p1",
+      "name": "plain-language",
+      "kind": "original",
+      "sha256": "5e146a79331ef0bab7a5d41e3735327d77e41fad51ba1cd2cb9eb0db578ee9e8",
+      "commit": "42dd24080fce6d731d00e2a1134f398c3da4171b"
+    },
+    {
+      "id": "p2",
+      "name": "technical-writing-density",
+      "kind": "original",
+      "sha256": "3a090a3c9da6205e7d5afd0376a601bc8155e63376b0042f0250e98242512b9e",
+      "commit": "55d9dc6ddb969eb24d4a8d99a64a4b423f18c72c"
+    },
+    {
+      "id": "p3",
+      "name": "humanizer",
+      "kind": "original",
+      "sha256": "27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62",
+      "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+    },
+    {
+      "id": "v-bc961b786cdf76e6",
+      "name": "개선안 1",
+      "kind": "improved",
+      "sha256": "bc961b786cdf76e6185c95e3ec563cc148d4a33faee0f3b4c0fa9c18991d5123",
+      "commit": null
+    }
+  ]
+}

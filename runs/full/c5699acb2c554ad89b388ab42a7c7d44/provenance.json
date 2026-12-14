@@ -1,0 +1,141 @@
+{
+  "experiment_id": "c5699acb2c554ad89b388ab42a7c7d44",
+  "candidates": [
+    {
+      "status": "success",
+      "error": null,
+      "duration_ms": 5,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "url": "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md",
+      "name": "plain-language",
+      "sha": "42dd24080fce6d731d00e2a1134f398c3da4171b",
+      "content_sha256": "5e146a79331ef0bab7a5d41e3735327d77e41fad51ba1cd2cb9eb0db578ee9e8",
+      "license_status": "allowed",
+      "license_id": "MIT",
+      "dependencies": [],
+      "reason": "검증된 공개 스냅샷입니다. 텍스트만 비교합니다. 언급된 도구·파일·보조 스킬은 불러오거나 실행하지 않습니다.",
+      "observed_at": "2026-12-14T02:53:04+00:00",
+      "variant_id": "p1",
+      "kind": "original",
+      "popularity": 8,
+      "metric_type": "github_stars",
+      "popularity_observed_at": "2026-12-14T02:53:03+00:00"
+    },
+    {
+      "status": "success",
+      "error": null,
+      "duration_ms": 2,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "url": "https://github.com/mlwelles/technical-writing-density/blob/55d9dc6ddb969eb24d4a8d99a64a4b423f18c72c/skills/technical-writing-density/SKILL.md",
+      "name": "technical-writing-density",
+      "sha": "55d9dc6ddb969eb24d4a8d99a64a4b423f18c72c",
+      "content_sha256": "3a090a3c9da6205e7d5afd0376a601bc8155e63376b0042f0250e98242512b9e",
+      "license_status": "allowed",
+      "license_id": "MIT",
+      "dependencies": [
+        "skill:writing-clearly-and-concisely"
+      ],
+      "reason": "검증된 공개 스냅샷입니다. 텍스트만 비교합니다. 언급된 도구·파일·보조 스킬은 불러오거나 실행하지 않습니다.",
+      "observed_at": "2026-12-14T02:53:06+00:00",
+      "variant_id": "p2",
+      "kind": "original",
+      "popularity": 2,
+      "metric_type": "github_stars",
+      "popularity_observed_at": "2026-12-14T02:53:05+00:00"
+    },
+    {
+      "status": "success",
+      "error": null,
+      "duration_ms": 7,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "url": "https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/SKILL.md",
+      "name": "humanizer",
+      "sha": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "content_sha256": "27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62",
+      "license_status": "allowed",
+      "license_id": "MIT",
+      "dependencies": [],
+      "reason": "검증된 공개 스냅샷입니다. 텍스트만 비교합니다. 언급된 도구·파일·보조 스킬은 불러오거나 실행하지 않습니다.",
+      "observed_at": "2026-12-14T02:53:08+00:00",
+      "variant_id": "p3",
+      "kind": "original",
+      "popularity": 80382,
+      "metric_type": "github_stars",
+      "popularity_observed_at": "2026-12-14T02:53:07+00:00"
+    }
+  ],
+  "excluded": [],
+  "cases": [
+    {
+      "case_id": "d1",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "5b9095d8c20313e7b1fea823a258c7ae548abdd0f68b4a725a8b7f2fdbe0dd81"
+    },
+    {
+      "case_id": "d2",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "40d1a0af1efc68bc19fe881a6fff15eb18b3e0ba3b0c4fb50f41ea93949153c3"
+    },
+    {
+      "case_id": "d3",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "28d60c8debc815e3b53ebfb008705fc20f36a038e0db6f35d8a9864c36c274c4"
+    },
+    {
+      "case_id": "r1-ai-first-hire",
+      "split": "final",
+      "provenance": "real-error",
+      "input_sha256": "87088b05a4c86bd11347fd24609876e58b1a9f763489c73f3b3a72c0d1bf44d1"
+    },
+    {
+      "case_id": "r2-microsoft-agents",
+      "split": "final",
+      "provenance": "real-error",
+      "input_sha256": "5b8e33e67b65a7e9fdf85a7e2fc7721d47d47ef55c98553445865b67d502f8c6"
+    },
+    {
+      "case_id": "r3-rest-rate",
+      "split": "final",
+      "provenance": "real-error",
+      "input_sha256": "4896e01c2eb63ba70a189ddd4ec8b75facd82e3311b804616ac6b428d6a9aa91"
+    },
+    {
+      "case_id": "r4-denominator",
+      "split": "final",
+      "provenance": "real-pattern",
+      "input_sha256": "1c8703ce2ca232c5511c74c25b2cfbb7032828498ba1d6a45c7c0d5834282d3d"
+    }
+  ],
+  "revisions": [
+    {
+      "variant_id": "v-bc961b786cdf76e6",
+      "name": "개선안 1",
+      "kind": "improved",
+      "content_sha256": "bc961b786cdf76e6185c95e3ec563cc148d4a33faee0f3b4c0fa9c18991d5123",
+      "parent_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "reason": "개발 문제에서 필수 위반을 발견해 보존 지침을 보완합니다."
+    }
+  ]
+}
