@@ -20,3 +20,4 @@ runs/private/
 runs/*/raw/
 *.log
 .playwright/
+tmp/
