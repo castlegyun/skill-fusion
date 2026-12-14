@@ -17,9 +17,11 @@ from fastapi.templating import Jinja2Templates
 from pydantic import ValidationError
 from starlette.middleware.sessions import SessionMiddleware
 
+from engine.providers import gemini_trial_ready
 from engine.schemas import FlowError, Limits, Plan, State
 
 ROOT = Path(__file__).parent
+TRIAL_OFFLINE = "체험 실행 불가 — 저장된 실험 기록 보기"
 RUNNING = {State.CREATED, State.DISCOVERING, State.BENCHMARKING,
            State.OPTIMIZING, State.VALIDATING}
 STATES = {
@@ -94,6 +96,7 @@ async def checked_form(request: Request):
 def create_app(service=None, *, trial=None) -> FastAPI:
     render = bool(getenv("RENDER"))
     trial = render or getenv("SKILL_FUSION_DEPLOYED") == "1" or (getenv("SKILL_FUSION_MODE", "local") == "trial" if trial is None else trial)
+    trial_ready = not trial or gemini_trial_ready()
     secret = getenv("SECRET_KEY", "")
     if len(secret) < 32:
         if render or secret:
@@ -102,17 +105,18 @@ def create_app(service=None, *, trial=None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app):
-        if service is None:
+        owns_service = service is None and trial_ready
+        if owns_service:
             from engine.service import Service
 
             database = getenv("DATABASE_URL") or "sqlite:///./skill_fusion.db"
-            if render and not database.startswith(("postgresql://", "postgresql+psycopg://")):
-                raise RuntimeError("Set DATABASE_URL to the Supabase Postgres connection URL.")
+            if render and not database.startswith(("sqlite:///", "postgresql://", "postgresql+psycopg://")):
+                raise RuntimeError("Set DATABASE_URL to a SQLite or PostgreSQL URL.")
             app.state.service = Service(database, trial=trial)
         try:
             yield
         finally:
-            if service is None:
+            if owns_service:
                 app.state.service.close()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -143,7 +147,8 @@ def create_app(service=None, *, trial=None) -> FastAPI:
             snap=snap, trial=trial, states=STATES, providers=PROVIDERS, status_code=status,
             unresolved=[t for t in snap.trace if t.status == "unknown"
                         and t.key not in snap.data.get("reviewed_unknown", [])] if snap else [],
-            csrf=session.get("csrf"), history=session.get("history", []),
+            csrf=session.get("csrf"), history=session.get("history", []) if trial_ready else [],
+            trial_ready=trial_ready, trial_offline=TRIAL_OFFLINE,
             transient=not getenv("SECRET_KEY"), public_url=public_url,
             trial_limit=getenv("TRIAL_MAX_RUNS_PER_VISITOR", "3"),
             running=bool(snap and snap.state in RUNNING),
@@ -165,10 +170,19 @@ def create_app(service=None, *, trial=None) -> FastAPI:
     def home(request: Request):
         if "owner" not in request.session:
             request.session.update(owner=secrets.token_hex(32), csrf=secrets.token_urlsafe(32))
-        return page(request, "plan")
+        return page(request, "plan" if trial_ready else "trial_archive")
+
+    @app.get("/archive")
+    def archive(request: Request):
+        return page(request, "trial_archive")
+
+    def require_live_trial():
+        if not trial_ready:
+            raise FlowError("TRIAL_OFFLINE", TRIAL_OFFLINE, 503)
 
     @app.post("/experiments")
     def create(request: Request, form=Depends(checked_form)):
+        require_live_trial()
         session = request.session
         snap = app.state.service.plan(session["owner"], parse_plan(form, trial))
         session["history"] = [snap.experiment_id, *session.get("history", [])][:5]
@@ -181,7 +195,9 @@ def create_app(service=None, *, trial=None) -> FastAPI:
 
     @app.get("/experiments/{eid}")
     def show(request: Request, eid: str):
-        snap = app.state.service.read(eid, owned(request, eid))
+        owner = owned(request, eid)
+        require_live_trial()
+        snap = app.state.service.read(eid, owner)
         if snap.state == State.WAITING_APPROVAL:
             screen = "plan"
         elif snap.state in RUNNING or snap.state == State.PAUSED:
@@ -193,6 +209,7 @@ def create_app(service=None, *, trial=None) -> FastAPI:
     @app.post("/experiments/{eid}/{action}")
     def transition(request: Request, eid: str, action: str, form=Depends(checked_form)):
         owner = owned(request, eid)
+        require_live_trial()
         engine = app.state.service
         if action == "step":
             with mutex:
@@ -228,6 +245,7 @@ def create_app(service=None, *, trial=None) -> FastAPI:
     @app.get("/experiments/{eid}/files/{name}")
     def file(request: Request, eid: str, name: str):
         owner = owned(request, eid)
+        require_live_trial()
         if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,119}", name):
             raise FlowError("INVALID_FILE", "다운로드할 수 없는 파일입니다.", 404)
         content, mime = app.state.service.download(eid, owner, name)

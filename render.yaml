@@ -12,7 +12,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
-        sync: false
+        value: sqlite:///./skill_fusion.db
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL

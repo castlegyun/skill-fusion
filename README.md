@@ -85,18 +85,17 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.work\pw"
 | 환경변수 | 설정 |
 |---|---|
 | `SKILL_FUSION_MODE` | 로컬 `local`, 공개 체험 `trial`. Render에서 CLI는 강제 차단합니다. |
-| `DATABASE_URL` | 기본 `sqlite:///./skill_fusion.db`. Render는 Supabase PostgreSQL URL이 필요합니다. |
+| `DATABASE_URL` | 로컬과 Render 무료 체험 모두 기본 `sqlite:///./skill_fusion.db`. PostgreSQL은 선택 사항이며 이번에는 Supabase가 필요 없습니다. |
 | `SECRET_KEY` | 32자 이상 비밀값. Render Blueprint의 `generateValue`를 사용합니다. |
 | `SKILL_FUSION_LOCAL_CLI`, `SKILL_FUSION_ALLOW_NATIVE_CACHE` | 개인 로컬에서만 승인. CLI가 기존 인증·필수 캐시를 자체 관리합니다. |
 | `CLAUDE_CLI_VERIFIED`, `CODEX_CLI_VERIFIED` | 각자의 사용 조건과 추가 결제 없음을 확인한 CLI만 `1`. |
 | `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FREE_VERIFIED` | 서버에만 저장합니다. 실제 모델·무료 한도·결제 미연결 확인 후에만 마지막 값 `1`. |
 | `TRIAL_MAX_RUNS_PER_VISITOR`, `TRIAL_GLOBAL_DAILY_LIMIT` | 서명 쿠키 방문자당 3회, 서버 전체 UTC 일 20회. 계획 생성 시 차감합니다. |
 
-1. GitHub에 제출할 파일과 공개 범위를 먼저 검토합니다. 사용자 계정으로 원격 저장소를 생성하고 push합니다. `.env`, DB, 캐시·개인 기록은 올리지 않습니다.
-2. Supabase 무료 조직에 **새 전용 프로젝트**를 만듭니다. 이 앱은 SQLAlchemy 직접 연결이라 Data API를 끄고 테이블 외부 노출을 확인합니다. IPv4가 필요하면 공유 풀러의 session mode(5432)를 사용합니다. DB 접속 정보와 CA는 서버 비밀 설정에만 둡니다.
-3. Gemini 개발자 콘솔에서 무료 대상 모델과 해당 프로젝트의 한도·결제 상태를 확인합니다. API 키는 채팅·코드·README가 아닌 서버 비밀 설정에 직접 입력합니다.
-4. [render.yaml](render.yaml)로 Render 무료 웹 서비스 한 개를 구성합니다. 로컬 CLI 옵션은 켜지 마세요. 위 서버 변수와 [무료 등급 제한](docs/CHECKS.md)을 확인합니다. Supabase 연결, 실제 무료 한도, 공개 URL은 아직 미검증입니다.
-5. 배포 후 `/healthz` 응답에 그치지 말고 무스킬과 고정 원본 한 개 × 개발 두 문서, 미승인 차단, 다른 방문자의 파일 접근 차단, 재시작 복구와 체험 한도를 확인합니다. 그때 공개 URL과 실제 캡처를 제출합니다.
+1. GitHub에 올릴 파일과 공개 범위를 먼저 검토합니다. 원격 업로드는 지정한 리드가 합니다. `.env`, DB, 캐시·개인 기록은 올리지 않습니다.
+2. [render.yaml](render.yaml)로 Render 무료 웹 서비스 한 개를 구성합니다. SQLite 기본값을 쓰고 로컬 CLI 옵션은 켜지 않습니다. 키 없이 먼저 띄우면 **체험 실행 불가 — 저장된 실험 기록 보기**로 열립니다. 읽기 전용 요약이며 새 모델 호출은 없습니다.
+3. Gemini 개발자 콘솔에서 무료 대상 모델과 실제 한도·결제 상태를 확인합니다. 키는 로컬 `.env`, 채팅, 코드 대신 Render의 서버 비밀 설정에 직접 입력합니다. 확인하고 나서만 `GEMINI_FREE_VERIFIED`를 켭니다.
+4. 배포 후 `/healthz` 응답에 그치지 말고 무스킬과 고정 원본 한 개 × 개발 두 문서, 미승인 차단, 다른 방문자의 파일 접근 차단, 재시작 복구와 체험 한도를 확인합니다. 그때 공개 URL과 실제 캡처를 제출합니다.
 
 **배포 URL:** 미배포 · **캡처 자리:** [목표·승인] [실행 기록] [결과·다운로드]
 
@@ -108,7 +107,8 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.work\pw"
 - 실제 개발 출력 6개는 [사람 대조표](./runs/review/3403e7fd2ee5485a91117c1389bc9287/review.md)에 원문과 근거를 함께 남겼습니다. 모델의 통과 판정과 사용자의 수용은 다릅니다.
 - 후보의 설명 텍스트만 적용합니다. 외부 스킬의 명령이나 코드를 실행·설치하지 않습니다. GitHub 검색 결과가 없거나 인증이 필요한 경로에서는 고정된 원본 URL로 이어갈 수 있습니다. 연동 범위는 [확인 내역](docs/CHECKS.md)을 참조하세요.
 - Codex가 실제 모델 ID를 돌려주지 않은 호출은 요청 ID만 남습니다. Claude의 요약 응답이 모든 도구 실행을 보여준다고 보장하지 않습니다. 도구 신호가 감지된 응답은 `tool_use_detected`로 제외합니다.
-- 로컬 자동 검사에서 Starlette TestClient의 httpx 관련 지원 중단 예고가 1회 있었습니다. 실제 PostgreSQL 연결과 서버 재시작은 아직 검증하지 않았습니다.
+- Render 무료 서버는 중지·재시작·재배포 시 SQLite에 적힌 방문자 체험 기록과 사용 횟수를 잃을 수 있습니다. 서버에 함께 포함한 읽기 전용 요약은 남습니다. 이번에는 Supabase를 연결하지 않으며 실제 Render URL과 재시작 동작은 아직 검증하지 않았습니다.
+- 로컬 자동 검사에서 Starlette TestClient의 httpx 관련 지원 중단 예고가 1회 있었습니다. 선택 가능한 PostgreSQL 운영 연결은 실제로 검사하지 않았습니다.
 
 ## 로드맵
 

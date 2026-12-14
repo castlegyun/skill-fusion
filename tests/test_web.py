@@ -218,6 +218,9 @@ def test_two_tabs_cannot_start_parallel_steps(web):
 def test_render_forces_trial(monkeypatch):
     monkeypatch.setenv("RENDER", "true")
     monkeypatch.setenv("SECRET_KEY", "test" * 10)
+    monkeypatch.setenv("GEMINI_API_KEY", "fixture")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-fixture")
+    monkeypatch.setenv("GEMINI_FREE_VERIFIED", "1")
     engine = FixtureService()
     with TestClient(create_app(engine, trial=False), base_url="https://testserver") as c:
         data = {"csrf": token(c), "goal": GOAL}
@@ -242,5 +245,7 @@ def test_render_blueprint_contains_no_credentials():
     env = {row["key"]: row for row in config["envVars"]}
     assert env["SKILL_FUSION_MODE"]["value"] == "trial"
     assert env["SECRET_KEY"]["generateValue"] is True
-    for key in ["GEMINI_API_KEY", "DATABASE_URL", "GEMINI_MODEL", "GEMINI_FREE_VERIFIED"]:
+    assert env["DATABASE_URL"]["value"] == "sqlite:///./skill_fusion.db"
+    assert "EXAONE_API_KEY" not in env
+    for key in ["GEMINI_API_KEY", "GEMINI_MODEL", "GEMINI_FREE_VERIFIED"]:
         assert env[key]["sync"] is False and "value" not in env[key]

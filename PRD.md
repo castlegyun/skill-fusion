@@ -145,15 +145,15 @@ GitHub와 Skills.sh 연동은 공개·허용된 조회 방식부터 확인한다
 
 ## 10. 구현 및 배포 방향
 
-Python FastAPI 단일 앱과 Jinja 화면 3개를 사용한다. `engine/`은 웹과 분리하고 상태 머신은 직접 구현한다. 로컬 SQLite에서 Supabase Postgres로 바꿀 때는 SQLAlchemy `DATABASE_URL`을 바꾼다. Render 무료 인스턴스가 중단돼도 DB의 호출 전후 기록으로 복구한다. 공개 체험은 방문자별 횟수와 전체 예산을 제한하며 무스킬과 후보 1개를 2문제로 비교한다. 데모 결과를 전체 실험과 섞지 않는다.
+Python FastAPI 단일 앱과 Jinja 화면 3개를 사용한다. `engine/`은 웹과 분리하고 상태 머신은 직접 구현한다. 로컬과 Render 무료 체험은 SQLite를 기본으로 쓴다. 같은 DB 파일에 대해서는 호출 전후 기록으로 복구하되, Render 인스턴스가 중지·재시작·재배포되면 체험 기록이 사라질 수 있다. PostgreSQL 전환은 SQLAlchemy `DATABASE_URL`로 선택 가능하지만 이번 배포의 필수 조건이 아니다. 공개 체험은 방문자별 횟수와 전체 예산을 제한하며 무스킬과 후보 1개를 2문제로 비교한다. 데모 결과를 전체 실험과 섞지 않는다.
 
 ### 모델 공급자 3개
 
 **최소 구현 버전, 목표는 링크만으로 바로 실행되는 것. API 키가 생기면 설정만 바꾼다.**
 
 - `claude_cli`(`claude -p`), `codex_cli`(`codex exec`): 개인 로컬 실험 전용이다. 각 제공자의 허용 범위, 설치된 버전의 옵션, 격리 여부를 먼저 확인한다. 프로젝트 안의 새 빈 작업 폴더에서 도구와 세션 저장을 제한한다. 2026-12-14 추가 합의: 사용자 측이 두 CLI에서 전역 지침 혼입을 보고했으므로 재검사하지 않는다. 이 영향만으로 중단하지 않고 같은 공급자 내 설정을 고정한다. 실행 권한이 없거나 도구 사용 흔적이 확인된 결과는 성공으로 세지 않는다. 기존 로그인과 필요한 캐시는 CLI 자체 처리만 허용한다.
-- `gemini`: 서버의 `GEMINI_API_KEY`로만 제한 체험을 제공한다. 키가 없거나 무료 사용 범위를 확인하지 못하면 모의 결과로 대신하지 않는다. 방문자 브라우저·로그·저장소에 키를 노출하지 않는다.
-- MCP 서버와 구독 계정의 웹 연동은 제외한다. 사용자는 키 발급, Render·Supabase 계정과 GitHub 원격 생성·push, 실제 배포를 직접 처리한다.
+- `gemini`: 서버의 `GEMINI_API_KEY`로만 제한 체험을 제공한다. 키가 없거나 무료 사용 범위를 확인하지 못하면 새 실행을 차단하고 공개 가능한 기존 로컬 실험 요약만 읽기 전용으로 표시한다. 모의 결과를 현재 실행으로 제공하지 않는다. 방문자 브라우저·로그·저장소에 키를 노출하지 않는다.
+- MCP 서버와 구독 계정의 웹 연동은 제외한다. 사용자는 키 발급 및 Render 계정과 실제 배포를 직접 처리한다. GitHub 업로드는 사용자가 지정한 리드가 담당한다. Supabase 계정은 이번에 필요하지 않다.
 
 기존 프로젝트 참고: Anthropic skill-creator(https://github.com/anthropics/skills/tree/main/skills/skill-creator), NVIDIA SkillEvaluator(https://developer.nvidia.com/blog/evaluating-ai-agent-skill-performance-with-nvidia-skillevaluator/), skills.sh(https://skills.sh/), 기존 PRD의 SkillHone/EvoSkill/CoEvoSkills 등. 실제 코드와 라이선스를 검토한 뒤 필요한 기능만 재사용한다. 별도 경쟁 도구를 모두 설치하거나 비교하는 것은 MVP 필수 작업이 아니다.
 

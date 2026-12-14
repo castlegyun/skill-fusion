@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}저장된 실험 기록{% endblock %}
+{% block content %}
+<section class="paper" id="trial-archive">
+  {% if not trial_ready %}
+    <h1>{{ trial_offline }}</h1>
+    <p>무료 체험 설정이 준비되면 새 비교를 시작할 수 있습니다. 지금은 모델을 호출하지 않습니다.</p>
+  {% else %}
+    <h1>저장된 실험 기록</h1>
+  {% endif %}
+  <details open>
+    <summary>기술 문서 편집 비교 · 2026년 12월 14일</summary>
+    <p>아래는 로컬 CLI로 실행한 비교의 공개 요약입니다. Gemini 체험이나 방금 실행한 결과가 아닙니다.</p>
+    <ul>
+      <li>공개 원본 세 개, 무스킬, 개발 개선안 한 개를 최종 네 문제로 비교했습니다.</li>
+      <li>최종 20칸: <strong>9개 통과</strong>, 6개 탈락, 5개 미판정.</li>
+      <li>결론: <strong>채택 보류</strong>. 무스킬을 포함해 일부 판정이 없어 추천을 확정하지 않았습니다.</li>
+    </ul>
+    <p class="small">원문·모델 출력·방문자 기록은 이 공개 요약에 포함하지 않습니다.</p>
+  </details>
+</section>
+{% endblock %}

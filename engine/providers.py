@@ -250,6 +250,15 @@ def _cli(req: ModelRequest) -> ModelResult:
         return parse(stdout, req.max_output_tokens)
 
 
+def gemini_trial_ready() -> bool:
+    """Config presence, not a live key, quota, or terms check."""
+    model = os.getenv("GEMINI_MODEL", "")
+    return bool(os.getenv("GEMINI_API_KEY", "").strip()
+                and os.getenv("GEMINI_FREE_VERIFIED") == "1"
+                and model.startswith("gemini-")
+                and _MODEL.fullmatch(model))
+
+
 def _gemini(req: ModelRequest) -> ModelResult:
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
