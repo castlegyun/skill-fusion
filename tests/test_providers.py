@@ -240,3 +240,28 @@ def test_missing_usage_counter_is_unknown_not_free_tokens(env, monkeypatch, prov
     result = call(provider)
     assert result.status == "success"
     assert result.usage.input_tokens is None and result.usage.output_tokens == 4
+
+
+@pytest.mark.parametrize(("schema", "required"), [
+    ("original", ["semantic_passed", "readability", "evidence"]),
+    ("rubric-only", ["readability", "criteria", "notes"]),
+])
+def test_gemini_judge_requests_structured_json_only_for_judge(env, monkeypatch, schema, required):
+    requests = []
+
+    def send(client, request, **kwargs):
+        requests.append(json.loads(request.content))
+        return gemini_reply({"text": "{}"})
+
+    monkeypatch.setattr(httpx.Client, "send", send)
+    for role in ("judge", "edit"):
+        req = ModelRequest(provider="gemini", role=role, prompt="fixture", approved=True,
+                           judge_schema=schema)
+        assert providers.invoke(req).status == "success"
+
+    config = requests[0]["generationConfig"]
+    assert config["responseMimeType"] == "application/json"
+    assert config["responseSchema"]["type"] == "OBJECT"
+    assert config["responseSchema"]["required"] == required
+    assert "responseMimeType" not in requests[1]["generationConfig"]
+    assert "responseSchema" not in requests[1]["generationConfig"]

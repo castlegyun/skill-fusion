@@ -23,7 +23,7 @@ from sqlalchemy.pool import StaticPool
 from engine.schemas import (Base, Call, CallSpec, Error, Experiment, FlowError, Plan,
                             Reply, Snapshot, State, Trace, TrialQuota)
 from .policy import (ACTIVE, FATAL, NEXT, PUBLIC, QUOTA, RUNNING, TERMINAL,
-                     budget_reason, can_retry, require, same_scope, summary)
+                     SCHEMA, budget_reason, can_retry, require, same_scope, summary)
 
 UNKNOWN = "호출 결과를 확인할 수 없습니다. 재호출하지 않고 사용자 확인을 기다립니다."
 REVIEWED = "reviewed_unknown"
@@ -265,8 +265,9 @@ class Store:
                 exp.version += 1
             return len(rows)
 
-    def _reserve(self, experiment_id: str, owner: str, spec: CallSpec) -> int | dict | FlowError:
-        """Return a committed attempt id, a replay, or a committed stop."""
+    def _reserve(self, experiment_id: str, owner: str, spec: CallSpec, *,
+                 single_schema_repair=False) -> tuple[int, bool] | dict | FlowError:
+        """Return a committed attempt id and repair flag, a replay, or a committed stop."""
         with self._db() as db:
             exp = self._get(db, experiment_id, owner)
             if not exp.approved:
@@ -274,12 +275,18 @@ class Store:
             history = db.scalars(select(Call).where(
                 Call.experiment_id == exp.id, Call.key == spec.key
             ).order_by(Call.attempt)).all()
+            repair = False
             if history:
                 last = history[-1]
+                prior_schema = [call for call in history if call.status == "failed"
+                                and call.result["error"]["code"] in SCHEMA]
+                repair = bool(single_schema_repair and prior_schema)
                 require(last.tool == spec.tool, "동일한 호출 키를 다른 도구에 사용할 수 없습니다.")
                 if last.status == "unknown" and spec.key not in exp.data.get(REVIEWED, []):
                     raise FlowError("unknown", UNKNOWN)
-                if last.status != "pending" and not can_retry(history):
+                if last.status != "pending" and (
+                    not can_retry(history) or (repair and prior_schema[-1].id != last.id)
+                ):
                     return last.result
             if _pending(db, exp):
                 raise FlowError("busy", "진행 중인 호출이 있습니다.")
@@ -300,7 +307,7 @@ class Store:
             exp.calls += 1
             db.add(call)
             db.flush()
-            return call.id
+            return call.id, repair
 
     def _finish(self, experiment_id: str, owner: str, call_id: int, result: dict) -> FlowError | None:
         with self._db() as db:
@@ -341,16 +348,17 @@ class Store:
             return None
 
     def execute(self, experiment_id: str, owner: str, spec: CallSpec,
-                fn: Callable[[], Reply]) -> dict:
+                fn: Callable[[], Reply], *, schema_repair: Callable[[], Reply] | None = None) -> dict:
         spec = CallSpec.model_validate(_clean(spec.model_dump(mode="json")))
         while True:
-            reserved = self._reserve(experiment_id, owner, spec)
+            reserved = self._reserve(experiment_id, owner, spec, single_schema_repair=schema_repair is not None)
             if isinstance(reserved, FlowError):
                 raise reserved
             if isinstance(reserved, dict):
                 return reserved
+            call_id, repair = reserved
             try:
-                reply = fn()
+                reply = schema_repair() if repair and schema_repair is not None else fn()
                 if not isinstance(reply, Reply):
                     raise TypeError("Invalid tool result")
                 result = _clean(reply.model_dump(mode="json"))
@@ -360,7 +368,7 @@ class Store:
             except Exception:
                 # No proof of non-execution. Do not log raw exceptions or retry.
                 result = _unknown()
-            stop = self._finish(experiment_id, owner, reserved, result)
+            stop = self._finish(experiment_id, owner, call_id, result)
             if stop:
                 raise stop
             if result["status"] != "failed":

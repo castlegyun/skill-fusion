@@ -50,3 +50,11 @@
 [Supabase 플랜](https://supabase.com/docs/guides/platform/billing-on-supabase)은 조직 단위다. 계정에 무료 프로젝트가 남아 있는지 별도 확인해야 한다. [DB 연결 안내](https://supabase.com/docs/guides/database/connecting-to-postgres)에 따라 IPv4가 필요하면 별도 유료 IPv4 추가 옵션 대신 공유 풀러의 **session mode / 5432** 주소를 쓸 수 있다. 앱은 SQLAlchemy·psycopg 한 프로세스로 설정한다. 실제 계정 한도·접속·과금·재시작은 배포 전이므로 확인 못 함.
 
 12:32 KST [Supabase Data API 보안](https://supabase.com/docs/guides/api/securing-your-api)과 [SSL 검증](https://supabase.com/docs/guides/platform/ssl-enforcement)을 확인했다. 이 앱은 DB에 직접 연결하므로 공개 체험용 새 프로젝트에서 Data API를 끄고 외부 테이블 노출을 확인한다. 연결에는 신뢰할 CA와 호스트까지 확인하는 `verify-full` 구성을 권한다. 로컬 SQL 문법 검사는 Supabase의 실제 설정·접속·권한 검사가 아니다.
+
+
+## 14:13 KST / Review inbox #10: Gemini verdict and Markdown URL checks
+
+- The current REST `v1beta/models/{model}:generateContent` judge requests `generationConfig.responseMimeType = "application/json"` plus `responseSchema`, with separate schemas for the original and rubric-only verdicts. See Google's [v1beta REST discovery document](https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta) (GenerationConfig and Schema). Google marks these legacy fields deprecated; this change keeps the existing model and endpoint and does not migrate to the Interactions API. Editor and planner requests stay unchanged.
+- Local strict checks still validate each verdict. A schema failure may get one explicit correction with the same blinded input and schema, only if the existing call/time budget allows. The correction is separately counted in the checkpoint trace; it does not resend a failed answer or restart an unknown request.
+- `[URL](URL)` already collapses to one URL without adjacent text. A Markdown table delimiter or suffix immediately after the closing parenthesis reproduced the false extra-URL finding. The checker now isolates the destination at its closing delimiter, preserves balanced parentheses inside URLs, and still flags a truly different destination. This is a checker false positive (Markdown URL), not a model editing error in that reproduced shape.
+- Regressions are mock-only. No Gemini generation, deploy, or live re-check was performed here.

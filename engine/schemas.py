@@ -75,6 +75,7 @@ class ModelRequest(Wire):
     provider: Provider
     model_id: str = ""
     role: Role
+    judge_schema: Literal["original", "rubric-only"] | None = None
     prompt: str = Field(min_length=1, max_length=120_000)
     max_output_tokens: int = Field(2048, ge=1, le=8192)
     timeout_s: float = Field(60, gt=0, le=1200)

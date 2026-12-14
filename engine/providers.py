@@ -284,6 +284,41 @@ def gemini_trial_ready() -> bool:
                 and _MODEL.fullmatch(model))
 
 
+_JUDGE_READABILITY = {"type": "INTEGER", "minimum": 1, "maximum": 5}
+_GEMINI_JUDGE_SCHEMAS = {
+    "original": {
+        "type": "OBJECT",
+        "properties": {
+            "semantic_passed": {"type": "BOOLEAN"},
+            "readability": _JUDGE_READABILITY,
+            "evidence": {"type": "ARRAY", "items": {"type": "STRING"}, "minItems": "1", "maxItems": "4"},
+        },
+        "required": ["semantic_passed", "readability", "evidence"],
+    },
+    "rubric-only": {
+        "type": "OBJECT",
+        "properties": {
+            "readability": _JUDGE_READABILITY,
+            "criteria": {
+                "type": "ARRAY",
+                "items": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "category": {"type": "STRING", "enum": ["must_keep_meaning", "must_not_add"]},
+                        "index": {"type": "INTEGER", "minimum": 1},
+                        "status": {"type": "STRING", "enum": ["\uC9C0\uD0B4", "\uC704\uBC18"]},
+                        "evidence": {"type": "STRING"},
+                    },
+                    "required": ["category", "index", "status", "evidence"],
+                },
+            },
+            "notes": {"type": "ARRAY", "items": {"type": "STRING"}, "maxItems": "4"},
+        },
+        "required": ["readability", "criteria", "notes"],
+    },
+}
+
+
 def _gemini(req: ModelRequest) -> ModelResult:
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
@@ -300,6 +335,10 @@ def _gemini(req: ModelRequest) -> ModelResult:
         "contents": [{"role": "user", "parts": [{"text": req.prompt}]}],
         "generationConfig": {"maxOutputTokens": req.max_output_tokens, "candidateCount": 1},
     }
+    if req.role == "judge" and req.judge_schema is not None:
+        body["generationConfig"].update(
+            responseMimeType="application/json", responseSchema=_GEMINI_JUDGE_SCHEMAS[req.judge_schema],
+        )
     with httpx.Client(timeout=req.timeout_s, trust_env=False, follow_redirects=False) as client:
         response = client.post(url, headers={"x-goog-api-key": key}, json=body)
     if response.status_code in (401, 403) or (

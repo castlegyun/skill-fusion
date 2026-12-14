@@ -285,3 +285,41 @@ def test_browser_local_approval_chain(service, synthetic_final, monkeypatch):
             server.should_exit = True
             t.join(10)
             assert not t.is_alive()
+
+
+@pytest.mark.parametrize("repair_succeeds", [True, False])
+def test_trial_gemini_schema_repair_is_one_budgeted_attempt(repair_succeeds):
+    normal = Replies(weak=False)
+    first_pair = []
+    pair_payload = None
+
+    def model(request):
+        nonlocal pair_payload
+        if request.role == "judge":
+            payload = json.loads(request.prompt.splitlines()[-1])
+            if pair_payload is None:
+                pair_payload = payload
+            if payload == pair_payload and len(first_pair) < 2:
+                first_pair.append(request)
+                if len(first_pair) == 1 or not repair_succeeds:
+                    return ModelResult(output="{bad JSON")
+        return normal(request)
+
+    with_service = Service("sqlite:///:memory:", trial=True, invoke=model)
+    try:
+        s = create(with_service, mode="trial", provider="gemini", improve=False)
+        s = drive(with_service, with_service.approve(s.experiment_id, OWNER))
+        assert s.state == State.WAITING_REVIEW
+        assert len(first_pair) == 2
+        first, second = first_pair
+        assert first.judge_schema == second.judge_schema == "rubric-only"
+        assert "previous verdict" not in first.prompt and "previous verdict" in second.prompt
+        assert first.prompt.splitlines()[-1] == second.prompt.splitlines()[-1]
+        judge_calls = [row for row in s.trace if row.tool == "evaluate_result"]
+        first_key = judge_calls[0].key
+        assert sorted(row.attempt for row in judge_calls if row.key == first_key) == [1, 2]
+        assert len(judge_calls) == 5
+        assert s.calls == len(s.trace) <= s.plan.limits.max_calls
+        assert s.data["outputs"][0]["judge_status"] == ("success" if repair_succeeds else "failed")
+    finally:
+        with_service.close()

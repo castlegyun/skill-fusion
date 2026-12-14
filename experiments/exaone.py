@@ -34,6 +34,7 @@ PIN = "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e
 PIN_SHA = "5e146a79331ef0bab7a5d41e3735327d77e41fad51ba1cd2cb9eb0db578ee9e8"
 ROOT = Path(__file__).absolute().parents[1]
 RESULT = "runs/private/exaone-dev-v2-low.json"
+PROBE = "runs/private/exaone-dev-v2-low-d1-mit-probe.json"
 TOKEN_LIKE = re.compile(r"(?i)(?:AIza[0-9A-Za-z_-]{30,}|sk-(?:ant-|proj-)?[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z_-]{20,}|bearer\s+[a-z0-9._-]{15,})")
 ERRORS = {
     "consent_required": "소유자의 별도 공개 자료 전송 승인과 무료 확인이 필요합니다.",
@@ -138,8 +139,39 @@ def _reported_limits(headers: httpx.Headers) -> dict[str, int | None]:
     return limits
 
 
+# Only fixed metadata labels are serialized. An unexpected field or finish
+# reason can contain arbitrary provider data, so represent it with a marker.
+_TOP_LABELS = frozenset("id object created model choices usage system_fingerprint service_tier error status output responses data metadata moderation".split())
+_MESSAGE_LABELS = frozenset("role content reasoning_content reasoning thinking refusal tool_calls function_call annotations audio analysis final output_text reasoning_details chat_message".split())
+_FINISH_LABELS = frozenset("stop length content_filter tool_calls function_call error end_turn max_tokens eos_token".split())
+
+
+def _labels(obj, allow):
+    if not isinstance(obj, dict):
+        return []
+    labels = set(obj)
+    found = sorted(labels & allow)
+    return found + (["<other>"] if labels - allow else [])
+
+
+def _response_shape(payload):
+    choices = payload.get("choices") if isinstance(payload, dict) else None
+    choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
+    message = choice.get("message")
+    finish = choice.get("finish_reason")
+    content = message.get("content") if isinstance(message, dict) else None
+    blank = content is None or (isinstance(content, (str, list, dict)) and not
+                                (content.strip() if isinstance(content, str) else content))
+    return {"top_level_keys": _labels(payload, _TOP_LABELS),
+            "message_keys": _labels(message, _MESSAGE_LABELS),
+            "finish_reason": finish if isinstance(finish, str) and finish in _FINISH_LABELS
+            else (None if finish is None else "<other>"),
+            "content_empty": blank}
+
+
 def _request(prompt: str, *, approved: bool, transport: httpx.BaseTransport | None = None,
-             observed_limits: dict[str, int | None] | None = None) -> ModelResult:
+             observed_limits: dict[str, int | None] | None = None,
+             observed_shape: dict | None = None) -> ModelResult:
     """Called only by the six locked edits, never by a public app route."""
     start = monotonic()
     if not _localized():
@@ -173,7 +205,10 @@ def _request(prompt: str, *, approved: bool, transport: httpx.BaseTransport | No
                         body.extend(chunk)
                         if len(body) > 1_000_000:
                             raise ValueError("oversize reply")
-                    result = _reply(json.loads(body), key)
+                    payload = json.loads(body)
+                    if observed_shape is not None:
+                        observed_shape.update(_response_shape(payload))
+                    result = _reply(payload, key)
     except httpx.TimeoutException:
         result = _failure("timeout", unknown=True)
     except httpx.HTTPError:
@@ -192,9 +227,38 @@ def _persist(out, data: dict):
     os.fsync(out.fileno())
 
 
+def _probe(inputs) -> int:
+    prior = json.loads(_safe(RESULT).read_text(encoding="utf-8"))
+    if (prior.get("attempted") != 2 or prior.get("status") != "stopped"
+            or prior["rows"][0]["status"] != "success"
+            or (prior["rows"][1]["case"], prior["rows"][1]["variant"],
+                prior["rows"][1]["error"]["code"]) != ("d1", "plain-language", "schema")):
+        raise ValueError("expected two recorded calls and a d1 MIT schema failure")
+    case, name, prompt = next(row for row in inputs if (row[0].case_id, row[1]) == ("d1", "plain-language"))
+    path = _safe("runs/private") / Path(PROBE).name
+    report = {"model": MODEL, "reasoning_effort": EFFORT, "case": case.case_id, "variant": name,
+              "prior_attempted": 2, "attempted": 1, "total_attempted": 3,
+              "status": "pending", "start_utc": datetime.now(timezone.utc).isoformat(),
+              "not_run": [[c.case_id, v] for c, v, _ in inputs if c.case_id != "d1"]}
+    shape, limits = {}, dict.fromkeys(LIMIT_HEADERS)
+    with path.open("x", encoding="utf-8", newline="\n") as out:
+        _persist(out, report)  # Exclusive before transmitting; do not repeat after an interruption.
+        result = _request(prompt, approved=True, observed_limits=limits, observed_shape=shape)
+        report.update(status=result.status, response_shape=shape or None, reported_rate_limits=limits,
+                      error_code=result.error.code if result.error else None,
+                      end_utc=datetime.now(timezone.utc).isoformat())
+        if result.status == "success":
+            checks = run_checks(case, result.output)
+            report.update(literal_checks_passed=sum(c.passed is True for c in checks), literal_checks=len(checks))
+        _persist(out, report)
+    print(MODEL, EFFORT, "d1-MIT probe", result.status, PROBE)
+    return int(result.status != "success")
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--approved-owner-local", action="store_true")
+    parser.add_argument("--probe-d1-mit", action="store_true")
     args = parser.parse_args(argv)
     inputs = list(_exercises())
     assert len(inputs) == ATTEMPTS
@@ -203,12 +267,17 @@ def main(argv=None) -> int:
             "maximum": ATTEMPTS, "judge": "literal-only",
             "pairs": [[c.case_id, name] for c, name, _ in inputs]}
     if not args.approved_owner_local:
+        if args.probe_d1_mit:
+            info.update(maximum=1, pairs=[["d1", "plain-language"]])
         print(json.dumps(dict(info, mode="preview", calls=0), ensure_ascii=False))
         return 0
     if not _localized() or os.getenv("EXAONE_FREE_VERIFIED") != "1":
         parser.error("local owner authorization and independently confirmed free use required")
     if not os.getenv("EXAONE_API_KEY", "").strip():
         parser.error("the owner's already-injected process key is missing")
+
+    if args.probe_d1_mit:
+        return _probe(inputs)
 
     folder = _safe("runs/private", make_dirs=True)
     p = folder / Path(RESULT).name
@@ -224,11 +293,12 @@ def main(argv=None) -> int:
             rows.append(item)
             report["attempted"] = len(rows)
             _persist(out, report)
-            limits = dict.fromkeys(LIMIT_HEADERS)
-            result = _request(prompt, approved=True, observed_limits=limits)
+            limits, shape = dict.fromkeys(LIMIT_HEADERS), {}
+            result = _request(prompt, approved=True, observed_limits=limits, observed_shape=shape)
             item.update(result.model_dump(mode="json"))
             item["reported_rate_limits"] = limits
             if result.status != "success":
+                item["response_shape"] = shape or None
                 report["status"] = "stopped"
                 break
             checks = run_checks(case, result.output)

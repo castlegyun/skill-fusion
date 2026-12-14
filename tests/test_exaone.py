@@ -134,9 +134,9 @@ def test_fixed_experiment_stops_safely_and_does_not_duplicate(configured, tmp_pa
             return httpx.Response(429, text="untrusted body, never logged")
         return httpx.Response(200, json=_response())
 
-    def intercepted(prompt, *, approved, observed_limits):
+    def intercepted(prompt, *, approved, observed_limits, observed_shape):
         return actual(prompt, approved=approved, transport=httpx.MockTransport(mock),
-                      observed_limits=observed_limits)
+                      observed_limits=observed_limits, observed_shape=observed_shape)
 
     configured.setattr(exaone, "_request", intercepted)
     assert exaone.main(["--approved-owner-local"]) == bool(fail_at)
@@ -152,3 +152,65 @@ def test_fixed_experiment_stops_safely_and_does_not_duplicate(configured, tmp_pa
     with pytest.raises(SystemExit):
         exaone.main(["--approved-owner-local"])
     assert len(sent) == total
+
+
+
+def test_probe_shape_keeps_fixed_metadata_without_provider_text():
+    from experiments.exaone import _response_shape
+    payload = {"choices": [{"finish_reason": "length", "message": {
+        "role": "assistant", "content": " ", "reasoning_content": "private reasoning",
+        "PRIVATE_IN_KEY": "private value", "output_text": "private output"}}],
+        "model": "private model id", "PRIVATE_TOP": "private body"}
+    assert _response_shape(payload) == {
+        "top_level_keys": ["choices", "model", "<other>"],
+        "message_keys": ["content", "output_text", "reasoning_content", "role", "<other>"],
+        "finish_reason": "length", "content_empty": True,
+    }
+    assert _response_shape({"choices": [{"finish_reason": "secret", "message": {"content": "text"}}]}) == {
+        "top_level_keys": ["choices"], "message_keys": ["content"],
+        "finish_reason": "<other>", "content_empty": False,
+    }
+
+
+
+def test_probe_sends_only_d1_mit_and_records_failure_shape(configured, tmp_path):
+    pairs = list(exaone._exercises())
+    configured.setattr(exaone, "ROOT", tmp_path)
+    configured.setattr(exaone, "_exercises", lambda: iter(pairs))
+    path = tmp_path / exaone.RESULT
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps({"attempted": 2, "status": "stopped", "rows": [
+        {"status": "success"},
+        {"case": "d1", "variant": "plain-language", "error": {"code": "schema"}},
+    ]}), encoding="utf-8")
+    sent = []
+    actual = exaone._request
+
+    def fake(request):
+        sent.append(json.loads(request.content))
+        payload = _response()
+        row = payload["choices"][0]
+        row["finish_reason"] = "length"
+        row["message"]["content"] = ""
+        row["message"]["reasoning_content"] = "DO_NOT_SAVE_PRIVATE_REASONING"
+        return httpx.Response(200, json=payload)
+
+    def intercepted(prompt, **kwargs):
+        return actual(prompt, transport=httpx.MockTransport(fake), **kwargs)
+
+    configured.setattr(exaone, "_request", intercepted)
+    args = ["--approved-owner-local", "--probe-d1-mit"]
+    assert exaone.main(args) == 1
+    assert len(sent) == 1
+    expected = next(prompt for case, name, prompt in pairs if (case.case_id, name) == ("d1", "plain-language"))
+    assert sent[0]["messages"][0]["content"] == expected
+    probe = (tmp_path / exaone.PROBE).read_text(encoding="utf-8")
+    report = json.loads(probe)
+    assert report["response_shape"]["finish_reason"] == "length"
+    assert report["response_shape"]["content_empty"] is True
+    assert report["total_attempted"] == 3 and len(report["not_run"]) == 4
+    assert "DO_NOT_SAVE_PRIVATE_REASONING" not in probe
+    assert report["error_code"] == "schema"
+    with pytest.raises(FileExistsError):
+        exaone.main(args)
+    assert len(sent) == 1

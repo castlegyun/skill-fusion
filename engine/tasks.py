@@ -22,9 +22,10 @@ def budget_timeout(s: Snapshot, maximum: float = 65) -> float:
 
 
 def checkpoint(store: Store, s: Snapshot, owner: str, spec: CallSpec,
-               fn: Callable[[], Reply]) -> dict[str, Any]:
+               fn: Callable[[], Reply], *,
+               schema_repair: Callable[[], Reply] | None = None) -> dict[str, Any]:
     """Store reserves the attempt and enforces all limits before running fn."""
-    return store.execute(s.experiment_id, owner, spec, fn)
+    return store.execute(s.experiment_id, owner, spec, fn, schema_repair=schema_repair)
 
 
 def work_one(store: Store, s: Snapshot, owner: str, case: Case,
@@ -67,10 +68,13 @@ def work_one(store: Store, s: Snapshot, owner: str, case: Case,
             output=row["output"], provider=plan.provider, model_id=plan.model_id,
             timeout_s=limit, approved=s.approved,
         )
+        def judge(repair=False):
+            return evaluate_result(req, invoke=invoke, judge_mode=judge_mode, repair=repair)
+
         raw = checkpoint(store, s, owner, CallSpec(
             key="judge:" + key, tool="evaluate_result", purpose="후보명을 가린 채 보존 조건과 의미 검사",
             input_summary=f"{case.case_id} · 출력 {len(row['output'])}자", max_ms=round(limit*1000)),
-            lambda: evaluate_result(req, invoke=invoke, judge_mode=judge_mode))
+            judge, schema_repair=(lambda: judge(repair=True)) if req.provider == "gemini" else None)
         grade = Evaluation.model_validate(raw)
         row.update({
             "judge_status": grade.status, "judge_usage": grade.usage.model_dump(),

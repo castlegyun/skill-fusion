@@ -1,4 +1,4 @@
-"""One document, one independent judge call at most. No label or candidate metadata."""
+"""One document, one independent verdict. No label or candidate metadata."""
 from __future__ import annotations
 
 import json
@@ -14,7 +14,7 @@ from engine.schemas import (Case, Check, Error, EvaluateIn, Evaluation, FlowErro
 JudgeMode = Literal["original", "rubric-only"]
 JUDGE_MODES = ("original", "rubric-only")
 
-_URL = re.compile(r"""https?://[^\s<>\[\]'"“”‘’\x60]+""")
+_URL = re.compile(r"""https?://[^\s<>\[\]|'"“”‘’\x60]+""")
 _QUOTE = re.compile(
     r"""“[^”\n]+”|"[^"\n]+"|"""
     r"""‘(?:[^’\n]|(?<=[A-Za-z])’(?=[A-Za-z]))+’|"""
@@ -32,12 +32,18 @@ _NUMBER = re.compile(r"[+$−-]?\$?\d+(?:,\d{3})*(?:\.\d+)?(?:~\d+(?:\.\d+)?)?%?
 def _urls(text: str) -> set[str]:
     urls = set()
     for value in _URL.findall(text):
-        value = value.rstrip(".,;!。")
-        # Discard Markdown link delimiters, not balanced parentheses in a URL.
-        extra = value.count(")") - value.count("(")
-        if extra > 0 and value.endswith(")" * extra):
-            value = value[:-extra]
-        urls.add(value)
+        # Markdown destination ends at the first unmatched closing parenthesis,
+        # even when a table delimiter or sentence particle follows it immediately.
+        depth = 0
+        for i, char in enumerate(value):
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                if depth == 0:
+                    value = value[:i]
+                    break
+                depth -= 1
+        urls.add(value.rstrip(".,;!\u3002"))
     return urls
 
 
@@ -191,7 +197,7 @@ def _prompt(case: Case, output: str, judge_mode: JudgeMode = "original") -> str:
 
 
 def evaluate_result(req: EvaluateIn, *, invoke: Invoke,
-                    judge_mode: JudgeMode = "original") -> Evaluation:
+                    judge_mode: JudgeMode = "original", repair: bool = False) -> Evaluation:
     """Use deterministic checks even on judge failure, but never infer semantic success."""
     started = monotonic()
     checks = run_checks(req.case, req.output)
@@ -212,8 +218,13 @@ def evaluate_result(req: EvaluateIn, *, invoke: Invoke,
     if judge_mode == "rubric-only" and not (req.case.must_keep_meaning or req.case.must_not_add):
         return reply(status="failed", error=Error(code="schema", message="명시된 의미 기준이 없습니다."))
     try:
+        prompt = _prompt(req.case, req.output, judge_mode)
+        if repair:
+            prompt = ("The previous verdict could not be parsed. Return exactly one JSON object "
+                      "matching the requested schema, with each required criterion exactly once.\n" + prompt)
         request = ModelRequest(provider=req.provider, model_id=req.model_id, role="judge",
-                               prompt=_prompt(req.case, req.output, judge_mode), max_output_tokens=1024,
+                               judge_schema=judge_mode if req.provider == "gemini" else None,
+                               prompt=prompt, max_output_tokens=1024,
                                timeout_s=req.timeout_s, approved=req.approved)
     except ValueError:
         return reply(status="failed", error=Error(code="schema", message="평가 입력 형식을 확인해 주세요."))

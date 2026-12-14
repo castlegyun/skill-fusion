@@ -242,3 +242,11 @@ def test_rubric_only_with_no_explicit_criteria_cannot_pass():
     assert failed.error.code == "schema" and failed.semantic_passed is None
     original = evaluate_result(request(), invoke=lambda _: stub())
     assert original.status == "success" and original.criteria == original.notes == []
+
+
+def test_identical_markdown_url_is_one_even_in_table_or_before_suffix():
+    url = "https://ops.example.org/april"
+    document = case(url, source=url)
+    for output in (f"[{url}]({url})", f"|[{url}]({url})|", f"[{url}]({url})Suffix"):
+        assert checks(document, output)["urls"]
+    assert not checks(document, f"|[{url}](https://ops.example.org/other)|")["urls"]
