@@ -8,15 +8,15 @@
       <button type="button" id="example" class="text" hidden>예시 넣기</button>
     </div>
     <textarea id="goal" name="goal" maxlength="1000" rows="3" placeholder="예: 어려운 설명서를 처음 보는 사람도 알아듣게 쉽게 바꿔 줘." required>{{ plan.goal if plan else '' }}</textarea>
-    <p class="small hint">준비된 예시 문서(설치 안내·측정 보고서)를 AI가 어떻게 고치면 좋을지 <b>한 문장</b>으로 적어 주세요. 같은 일을 스킬을 넣은 AI와 안 넣은 AI에게 똑같이 시켜서 결과를 비교합니다. 아래 버튼을 눌러도 됩니다.</p>
+    <p class="small hint">준비된 예시 문서(설치 안내·측정 보고서)를 AI가 어떻게 고칠지 <b>한 문장</b>으로 적거나 아래 버튼을 누르세요. 같은 일을 스킬을 넣은 AI와 안 넣은 AI에게 똑같이 시켜 비교합니다. 내 문서는 넣지 않아요.</p>
     <div class="chips" aria-label="예시 목표">
       <button type="button" data-goal="숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘.">숫자·링크 유지하며 쉽게</button>
       <button type="button" data-goal="출처와 모든 수치는 남기고, 휴대폰 공지처럼 짧게 줄여 줘.">휴대폰 공지로 짧게</button>
       <button type="button" data-goal="인용과 제한 조건은 지키면서 초보자용 설치 안내로 바꿔 줘.">초보자용 설치 안내로</button>
     </div>
+    <p class="scored"><b>채점하는 것</b> 고친 글에 숫자·링크·인용·제한 조건이 그대로 있는지, 뜻이 바뀌지 않았는지. 읽기 쉬운 정도는 참고 점수예요. <b>말투나 길이 요청은 점수에 들어가지 않아요.</b></p>
     {% if trial %}
       <p class="notice">체험판은 미리 확인한 스킬 1개(plain-language)로 비교해요. 내 스킬을 고르려면 <a href="https://github.com/castlegyun/skill-fusion#1-로컬에서-열어-보기" rel="noopener noreferrer" target="_blank">로컬 버전</a>을 쓰세요.</p>
-      <p class="small">고칠 방향 <b>한 문장</b>만 적으면 됩니다. 문서는 넣지 않습니다. 시험 재료는 준비된 예시 기술 문서 2개(숫자·링크가 많은 설치 안내·측정 보고)이고, 시험받는 스킬은 공개 저장소의 plain-language 스킬(MIT, 출처 확인됨)입니다. 설치나 실행은 하지 않습니다.</p>
     {% else %}
     <label for="candidate_urls">공개 스킬 주소 <span class="optional">선택</span></label>
     <textarea id="candidate_urls" name="candidate_urls" rows="{{ 1 if trial else 2 }}" spellcheck="false"

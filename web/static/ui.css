@@ -272,3 +272,8 @@ footer { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 32px 0 48px; bo
 .criteria li { display: grid; gap: 2px; font-size: .86rem; border-left: 3px solid var(--ok); padding-left: 8px }
 .criteria li.bad { border-color: var(--bad) } .criteria li.bad b { color: var(--bad) }
 @media (max-width: 540px) { .verdict-hero { padding: 18px } .verdict-hero h1 { padding-right: 0 } .verdict-hero .new { position: static; margin-top: 14px } }
+.scored { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); font-size: .86rem; color: var(--body) }
+.scored b:first-child { display: block; color: var(--ink); margin-bottom: 2px }
+.caution { margin: 12px 0 0; padding: 8px 12px; border-radius: 8px; background: #fff8e6; color: #7a5200; font-size: .9rem }
+.use .howto { margin-top: 8px } .use .howto .button { margin-top: 6px }
+.use code { font: .8rem var(--mono); background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere }
