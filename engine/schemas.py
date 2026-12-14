@@ -169,6 +169,8 @@ class Evaluation(Reply):
     passed: bool | None = None
     evidence: list[str] = []
     semantic_passed: bool | None = None
+    criteria: list[dict[str, Any]] = []
+    notes: list[str] = []
     readability: int | None = Field(None, ge=1, le=5)
 
 
