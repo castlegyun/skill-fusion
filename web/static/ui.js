@@ -5,7 +5,7 @@ if (example) {
   const goal = document.querySelector("#goal");
   example.hidden = false;
   example.onclick = () => {
-    goal.value = goal.placeholder;
+    goal.value = goal.placeholder.replace(/^예: /, "");
     goal.focus();
   };
 }
