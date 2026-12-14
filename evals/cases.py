@@ -61,10 +61,10 @@ def _real(name: str) -> Pair:
     return Pair(case, reference, bad)
 
 
-def load_cases(split: str) -> list[Case]:
+def load_cases(split: str, *, archived_v1: bool = False) -> list[Case]:
     """Development never reads final or calibration files, including at import."""
     if split == "dev":
-        rows = yaml.safe_load(_read("dev.yaml"))
+        rows = yaml.safe_load(_read("dev_v1.yaml" if archived_v1 else "dev.yaml"))
         if [r["case_id"] for r in rows] != ["d1", "d2", "d3"]:
             raise ValueError("Development set is incomplete")
         return [

@@ -39,7 +39,7 @@ def main():
             raise PermissionError("폴더 경계 오류")
     owner = "local-pilot"
     store = Store("sqlite:///" + (ROOT / ".work" / "pilot.sqlite3").as_posix())
-    cases = load_cases("dev")
+    cases = load_cases("dev", archived_v1=True)
     s = store.create(owner, plan)
     eid = s.experiment_id
     run = root / eid

@@ -59,7 +59,7 @@ def main():
     raw = source.read_bytes()
     bench = json.loads(raw)
     plan = bench["plan"]
-    cases = {c.case_id: c for c in load_cases("dev")}
+    cases = {c.case_id: c for c in load_cases("dev", archived_v1=True)}
     if (bench["experiment_id"] != PILOT or len(bench["outputs"]) != 6
             or {r["key"] for r in bench["outputs"]} !=
             {f"dev:{key}:{v}" for key in cases for v in ("none", "p1")}

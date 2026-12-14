@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.1",
+  "experiment_id": "503e6e1c59e14cc7855ed424e3a35ee3",
+  "state": "FAILED",
+  "plan": {
+    "goal": "수치·URL·인용·제한 조건은 유지하고 기술 문서를 초보자도 쉽게 읽도록 편집해 줘.",
+    "provider": "claude_cli",
+    "model_id": "claude-haiku-5-5",
+    "candidate_urls": [],
+    "description": "detailed",
+    "improve": false,
+    "mode": "dev",
+    "limits": {
+      "max_tasks": 38,
+      "max_calls": 100,
+      "max_ms": 1200000,
+      "max_cost_usd": 0.0
+    }
+  },
+  "decision": null,
+  "approved": true,
+  "tasks": 1,
+  "calls": 1,
+  "elapsed_ms": 26,
+  "observed_incremental_cost_usd": null,
+  "known_cost_subtotal_usd": 0.0,
+  "known_tokens": null,
+  "token_measurements": 0,
+  "trace": [
+    {
+      "key": "edit:dev:d1:none",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d1 · 무스킬 · 369자",
+      "output_summary": "isolation_unverified",
+      "status": "failed",
+      "attempt": 1,
+      "error": {
+        "code": "isolation_unverified",
+        "message": "로컬 CLI의 접근 범위와 격리 설정을 먼저 확인하세요.",
+        "retryable": false
+      },
+      "duration_ms": 13,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null,
+        "model_id": null
+      },
+      "started_at": 1797217993.005168,
+      "finished_at": 1797217993.018032
+    }
+  ],
+  "outputs": [],
+  "dev_file_sha256": "761474add9d6645370bac4171ecf8109ab3bd3d302b3692ccad5a68fe21f03a1",
+  "cases": [
+    {
+      "case_id": "d1",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "5b9095d8c20313e7b1fea823a258c7ae548abdd0f68b4a725a8b7f2fdbe0dd81"
+    },
+    {
+      "case_id": "d2",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "40d1a0af1efc68bc19fe881a6fff15eb18b3e0ba3b0c4fb50f41ea93949153c3"
+    },
+    {
+      "case_id": "d3",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "28d60c8debc815e3b53ebfb008705fc20f36a038e0db6f35d8a9864c36c274c4"
+    }
+  ],
+  "execution_kind": "실제 구독 CLI · 개발 무스킬 기준선",
+  "judge": {
+    "provider": "codex_cli",
+    "model_id": "gpt-6.3-astra"
+  },
+  "judge_mode": "rubric-only",
+  "warnings": [
+    "새 개발 문제의 난이도 점검입니다. 후보 순위·최종 판정으로 쓰지 않습니다.",
+    "전역 지침 혼입 가능성이 있어 깨끗한 기준선은 아닙니다."
+  ],
+  "stop_reason": "로컬 CLI의 접근 범위와 격리 설정을 먼저 확인하세요."
+}
