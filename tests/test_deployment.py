@@ -1,6 +1,9 @@
 """Deployment design, not a claim of a live Supabase or Gemini transaction."""
 from __future__ import annotations
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.dialects import postgresql
@@ -20,7 +23,7 @@ def test_postgres_tables_and_quota_upsert_compile_without_a_connection():
     assert "ON CONFLICT DO NOTHING" in str(query.compile(dialect=dialect))
 
 
-def test_hosted_startup_requires_secret_and_supports_sqlite(monkeypatch, tmp_path):
+def test_hosted_startup_requires_secret_and_supports_sqlite(monkeypatch):
     monkeypatch.setenv("RENDER", "true")
     monkeypatch.delenv("SECRET_KEY", raising=False)
     with pytest.raises(RuntimeError, match="SECRET_KEY"):
@@ -29,13 +32,19 @@ def test_hosted_startup_requires_secret_and_supports_sqlite(monkeypatch, tmp_pat
     monkeypatch.setenv("GEMINI_API_KEY", "fixture")
     monkeypatch.setenv("GEMINI_FREE_VERIFIED", "1")
     monkeypatch.setenv("GEMINI_MODEL", "gemini-fixture")
-    db = tmp_path / "new-demo.db"
-    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{db.as_posix()}")
-    with TestClient(create_app(), base_url="https://testserver") as client:
-        assert client.get("/healthz").json() == {"status": "ok"}
-        assert 'id="goal"' in client.get("/").text
-        assert client.app.state.service is not None
-    assert db.exists()
+    # The application rejects databases outside the checkout; pytest's
+    # default tmp_path lives outside it on many machines.
+    scratch = Path(__file__).resolve().parents[1] / "tmp"
+    assert scratch.resolve() == scratch, "The test scratch directory must not be redirected"
+    scratch.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=scratch, prefix="pytest-hosted-sqlite-") as folder:
+        db = Path(folder) / "new-demo.db"
+        monkeypatch.setenv("DATABASE_URL", f"sqlite:///{db.as_posix()}")
+        with TestClient(create_app(), base_url="https://testserver") as client:
+            assert client.get("/healthz").json() == {"status": "ok"}
+            assert 'id="goal"' in client.get("/").text
+            assert client.app.state.service is not None
+        assert db.exists()
 
 
 def test_hosted_no_key_displays_saved_archive_and_never_starts_an_experiment(monkeypatch):
