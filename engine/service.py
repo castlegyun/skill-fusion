@@ -78,6 +78,8 @@ class Service:
             raise FlowError("mode", "로컬 실험과 공개 체험을 바꿔 실행할 수 없습니다.", 403)
         plan = Plan.model_validate(plan.model_dump(mode="json"))
         if self.trial:
+            if plan.candidate_urls and plan.candidate_urls != [next(iter(PINS))]:
+                raise FlowError("url", "공개 체험에서는 지정된 공개 원본만 사용합니다.", 422)
             plan.model_id = os.getenv("GEMINI_MODEL", "")
             plan.candidate_urls = [next(iter(PINS))]
             plan.limits.max_tasks = min(4, plan.limits.max_tasks)

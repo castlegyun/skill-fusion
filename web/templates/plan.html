@@ -8,10 +8,14 @@
       <button type="button" id="example" class="text" hidden>예시 넣기</button>
     </div>
     <textarea id="goal" name="goal" maxlength="1000" rows="3" placeholder="수치와 인용을 유지하며 설치 안내를 쉽게 고쳐 줘." required>{{ plan.goal if plan else '' }}</textarea>
+    {% if trial %}
+      <p class="small">체험에서는 검증된 plain-language 원본 한 개와 스킬 없는 방식을 개발 문서 두 개로 비교합니다. 별도 설치는 하지 않습니다.</p>
+    {% else %}
     <label for="candidate_urls">공개 스킬 주소 <span class="optional">선택</span></label>
     <textarea id="candidate_urls" name="candidate_urls" rows="{{ 1 if trial else 2 }}" spellcheck="false"
               placeholder="https://github.com/…/SKILL.md">{{ plan.candidate_urls|join('\n') if plan else '' }}</textarea>
-    <p class="small">GitHub 또는 Skills.sh 주소를 {{ '한 개만' if trial else '한 줄에 하나씩, 최대 세 개까지' }} 적으세요. 비워 두면 기본 후보로 시작합니다.</p>
+    <p class="small">GitHub 또는 Skills.sh 주소를 한 줄에 하나씩, 최대 세 개까지 적으세요. 비워 두면 승인 후 공개 후보를 탐색합니다.</p>
+    {% endif %}
     {% if trial %}
       <input id="provider" name="provider" type="hidden" value="gemini">
     {% else %}
@@ -19,8 +23,8 @@
         <div>
           <label for="provider">실행 모델</label>
           <select id="provider" name="provider">
-            <option value="codex_cli">Codex CLI</option>
-            <option value="claude_cli" {% if plan and plan.provider == "claude_cli" %}selected{% endif %}>Claude CLI</option>
+            <option value="codex_cli">Codex CLI · 6.3 Astra</option>
+            <option value="claude_cli" {% if plan and plan.provider == "claude_cli" %}selected{% endif %}>Claude CLI · Haiku 5.5</option>
           </select>
         </div>
         <div>

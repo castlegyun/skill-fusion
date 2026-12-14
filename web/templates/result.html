@@ -42,6 +42,8 @@
       {% endfor %}
     {% endif %}
     <p class="small">미판정은 통과율에서 제외합니다. 가독성은 5점 만점 평균입니다. {{ '두 문제로 진행한 체험 결과이며 전체 검증이 아닙니다.' if trial else '이 모델과 소수의 기술 문서에 한정된 결과입니다.' }}</p>
+    <p class="small">비용은 승인된 추가 지출 기준입니다. 구독료와 실제 청구액은 확인하지 않습니다. 입력·출력 토큰은 공급자가 반환한 범위만 셉니다.</p>
+    {% if data.frozen %}<a class="small" href="/experiments/{{ snap.experiment_id }}/files/freeze.json" download>최종 후보와 평가 조건 확인</a>{% endif %}
     <h2>실제 출력과 평가 근거</h2>
     <div id="outputs">
       {% for o in data.outputs %}

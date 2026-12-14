@@ -182,3 +182,106 @@ def test_trial_fixed_model_quotas_and_no_other_cli(monkeypatch, model):
     with pytest.raises(FlowError):
         create(engine, mode="trial", provider="gemini", improve=False)
     engine.close()
+
+
+def test_raw_trial_without_key_fails_without_charging(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_FREE_VERIFIED", raising=False)
+    engine = Service("sqlite:///:memory:", trial=True)
+    s = create(engine, mode="trial", provider="gemini", improve=False)
+    s = drive(engine, engine.approve(s.experiment_id, OWNER))
+    assert s.state == State.FAILED and s.trace[-1].error.code == "missing_key"
+    assert s.spent_usd == 0 and not s.data["outputs"]
+    result = json.loads(engine.download(s.experiment_id, OWNER, "benchmark.json")[0])
+    assert result["observed_incremental_cost_usd"] is None
+    engine.close()
+
+
+def test_browser_local_approval_chain(service, synthetic_final, monkeypatch):
+    """Real Chromium + uvicorn + service, mock model and non-held-out final cases."""
+    import os
+    import socket
+    import threading
+    import time
+
+    from web.main import create_app
+    import uvicorn
+
+    browsers = os.getenv("PLAYWRIGHT_BROWSERS_PATH")
+    if not browsers or not Path(browsers).is_dir():
+        pytest.skip("Set PLAYWRIGHT_BROWSERS_PATH to the local Chromium installation for UI verification.")
+    ply = pytest.importorskip("playwright.sync_api")
+    monkeypatch.setenv("SKILL_FUSION_MODE", "local")
+    with socket.socket() as http:
+        http.bind(("127.0.0.1", 0))
+        port = http.getsockname()[1]
+        base = f"http://127.0.0.1:{port}"
+        app = create_app(service, trial=False)
+        server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, workers=1,
+                                                access_log=False, log_level="error", ws="none"))
+        t = threading.Thread(target=server.run, kwargs={"sockets": [http]}, daemon=True)
+        t.start()
+        try:
+            for _ in range(150):
+                if server.started:
+                    break
+                time.sleep(.1)
+            assert server.started
+            with ply.sync_playwright() as runtime:
+                browser = runtime.chromium.launch(headless=True)
+                page = browser.new_page(accept_downloads=True, viewport={"width": 390, "height": 850})
+                page.set_default_timeout(65000)
+                errors = []
+                page.on("pageerror", lambda e: errors.append(type(e).__name__))
+                page.on("response", lambda r: errors.append(r.status) if r.status >= 400 else None)
+                page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base + "/") else r.abort())
+                assert page.goto(base + "/").status == 200
+                print("fixture Chromium", browser.version, "NEW width 390", flush=True)
+                page.locator("#example").click()
+                page.locator("#candidate_urls").fill("\n".join(URLS))
+                page.locator("#provider").select_option("claude_cli")
+                page.locator("#fixed_control").check()
+                page.locator("#plan").click()
+                page.locator("main[data-state=WAITING_APPROVAL]").wait_for()
+                print("fixture WAITING_APPROVAL", flush=True)
+                assert page.locator("body").bounding_box()["width"] <= 390
+                page.locator("#approve").click()
+                page.locator("#trace li").first.wait_for()
+                page.locator("#pause").click()
+                page.locator("main[data-state=PAUSED]").wait_for()
+                print("fixture PAUSED, reloading and resuming", flush=True)
+                page.reload()
+                page.locator("#resume").click()
+                page.locator("#manifest").wait_for()
+                assert "final" not in synthetic_final
+                with page.expect_download() as manifest:
+                    page.locator("#manifest").click()
+                frozen = json.loads(manifest.value.path().read_bytes())
+                assert len(frozen["candidates"]) == 5
+                print("fixture frozen before final", len(frozen["candidates"]), "candidates", flush=True)
+                page.locator('#freeze input[name="confirm"]').check()
+                page.locator("#confirm_final").click()
+                page.locator("main[data-state=VALIDATING]").wait_for()
+                page.set_viewport_size({"width": 1280, "height": 900})
+                page.locator("main[data-state=WAITING_REVIEW]").wait_for()
+                page.locator("#outputs summary").first.click()
+                assert page.locator("#outputs pre").first.is_visible()
+                assert page.locator("#outputs .advisory").first.is_visible()
+                print("fixture WAITING_REVIEW width 1280; notes visible", flush=True)
+                with page.expect_download() as download:
+                    page.locator('#downloads a[href$="bundle.zip"]').click()
+                with ZipFile(download.value.path()) as z:
+                    raw = json.loads(z.read("benchmark.json"))
+                    assert raw["frozen"] == frozen
+                    assert raw["tasks"] == 38 and raw["decision"] is None
+                    assert z.testzip() is None
+                    print("fixture ZIP OK", raw["tasks"], "tasks", raw["calls"], "calls", flush=True)
+                page.locator("#adopt").click()
+                page.locator("main[data-state=COMPLETED]").wait_for()
+                assert not errors
+                print("fixture COMPLETED, JS/HTTP errors:", errors, flush=True)
+                browser.close()
+        finally:
+            server.should_exit = True
+            t.join(10)
+            assert not t.is_alive()

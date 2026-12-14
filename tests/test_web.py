@@ -222,6 +222,10 @@ def test_render_forces_trial(monkeypatch):
     with TestClient(create_app(engine, trial=False), base_url="https://testserver") as c:
         data = {"csrf": token(c), "goal": GOAL}
         assert "codex_cli" not in c.get("/").text
+        assert 'id="candidate_urls"' not in c.get("/").text
+        for opposite in ({"candidate_urls": "https://github.com/example/elsewhere"},
+                         {"fixed_control": "on"}):
+            assert c.post("/experiments", data={**data, **opposite}).status_code == 422
         for override in ({"provider": "claude_cli"}, {"improve": "on"}, {"mode": "full"},
                          {"candidate_urls": "https://github.com/a/b\nhttps://github.com/b/c"}):
             assert c.post("/experiments", data={**data, **override}).status_code == 422

@@ -54,7 +54,9 @@ async function run() {
       body: new URLSearchParams(new FormData(form)),
       redirect: "error"
     }).then(response => {
-      if (response.status !== 204 && response.status !== 409) throw new Error();
+      // The server returns 204 for an already active step. A 409 requires
+      // review; do not resubmit the same failed version forever.
+      if (response.status !== 204) throw new Error();
     }).finally(() => { pending = false; });
     do {
       await Promise.race([step, wait(1500)]);

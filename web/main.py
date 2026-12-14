@@ -51,6 +51,8 @@ def parse_plan(form, trial: bool) -> Plan:
         raise FlowError("URL", "쿼리나 인증 정보가 없는 공개 GitHub 또는 Skills.sh HTTPS 주소를 입력하세요.", 422)
     provider = form.get("provider", "gemini" if trial else "codex_cli")
     improve = form.get("improve", "") in {"on", "1", "true"}
+    if trial and urls:
+        raise FlowError("TRIAL", "공개 체험은 사전 검증한 고정 스킬 한 개만 사용합니다.", 422)
     fixed = form.get("fixed_control") in {"on", "true", "1"}
     if trial and (provider != "gemini" or improve or fixed or form.get("mode", "trial") != "trial"):
         raise FlowError("TRIAL", "체험에서는 Gemini로 원본 한 개만 비교할 수 있습니다.", 422)

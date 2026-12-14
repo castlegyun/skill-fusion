@@ -38,7 +38,7 @@
     <div><dt>작업 실행</dt><dd>{{ snap.tasks }}<small> / {{ plan.limits.max_tasks }}회</small></dd></div>
     <div><dt>전체 호출</dt><dd>{{ snap.calls }}<small> / {{ plan.limits.max_calls }}회</small></dd></div>
     <div><dt>소요 시간</dt><dd>{{ (snap.elapsed_ms / 1000)|round(1) }}<small> / {{ plan.limits.max_ms // 1000 }}초</small></dd></div>
-    <div><dt>추가 비용</dt><dd>{{ cost(snap.spent_usd) if cost_known else "미확인" }}</dd></div>
+    <div><dt>추가 비용 설정</dt><dd>{{ cost(snap.spent_usd) if cost_known else "미확인" }}</dd></div>
   </dl>
 {% endmacro %}
 {% macro observations() %}
