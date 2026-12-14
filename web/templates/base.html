@@ -64,6 +64,15 @@
   <script src="/static/ui.js" defer></script>
 </head>
 <body>
+{% if trial %}
+<div class="trial-banner" role="note">
+  <div class="wrap">
+    <strong>테스트 버전 · 과제용 데모</strong>
+    <span>체험 실행은 Google Gemini 무료 등급을 씁니다. 무료 등급 입력은 Google 제품 개선에 쓰일 수 있으니 민감한 문서는 넣지 마세요. 만 18세 이상만 이용할 수 있습니다.</span>
+    <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noreferrer">Gemini 가격표</a>
+  </div>
+</div>
+{% endif %}
 <header>
   <div class="wrap bar">
     <a class="wordmark" href="/"><i aria-hidden="true"></i>Skill Fusion</a>

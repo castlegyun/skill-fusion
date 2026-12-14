@@ -31,6 +31,9 @@ button:disabled { opacity: .55; cursor: wait }
 .text:hover { text-decoration: underline }
 .wrap { width: min(1060px, 92%); margin-inline: auto }
 header { background: var(--paper); border-bottom: 1px solid var(--line) }
+.trial-banner { position: sticky; top: 0; z-index: 3; background: #fff5e2; color: #522f0e; border-bottom: 1px solid #e3c792; font-size: .87rem }
+.trial-banner .wrap { padding-block: 9px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px }
+.trial-banner a { color: inherit; text-decoration: underline }
 .bar, .line, .toolbar, .steps, .steps li, .wordmark, .file { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
 .bar { height: 70px; gap: 18px }
 .wordmark { gap: 9px; font: 750 1.32rem/1.2 system-ui, sans-serif; letter-spacing: -.05em; text-decoration: none; color: var(--ink) }

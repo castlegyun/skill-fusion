@@ -393,3 +393,62 @@ fixture COMPLETED, JS/HTTP errors: []
 ```
 
 [배포 설정 검사](../tests/test_deployment.py)는 로컬 구성 및 SQL 구조를 검증한다. 실제 Gemini API, Supabase 연결, 공개 접속, 원격 제출과 배포 후 재검증은 하지 않았다.
+
+## 우편함 #4–#9 후속 · 2026-12-14
+
+### 개발 d2의 승인된 단일 호출
+
+```powershell
+# 개인 구독·필수 캐시에 이번 진단만 승인된 환경에서 수행.
+.\.venv\Scripts\python.exe -B -m experiments.claude_d2 --approved-live-d2
+```
+
+```text
+case d2, variant v-bc961b786cdf76e6, reported claude-haiku-5-5
+start 2026-12-14T04:06:29.890605+00:00, 7830 ms
+success, num_turns=1, stop_reason=end_turn
+permission_denials=[], structured_tool_trace=false
+record runs/private/claude-d2/baseline.json
+```
+
+같은 파일로 재실행할 수 없다. 별도 승인받아 최대 두 호출을 허용했으나 실패가 재현되지 않아 **1회**만 사용했다. 문서와 로그에는 가린 요약만 적었다. 최종을 다시 실행하지 않았고 옛 B·최종 원본 SHA-256은 일치한다.
+
+### 모의 EXAONE과 전체 회귀 검사
+
+```powershell
+$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.work\pw"
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider --basetemp=.work/mailbox-all-final2 --tb=short
+```
+
+```text
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 91%]
+...................                                                      [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  .\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+235 passed, 1 warning in 61.88s (0:01:01)
+```
+
+EXAONE의 정상 6회·429 차단·분/일 한도 헤더는 HTTP 모의 시험이다. **실제 호출 0회**. `python -B -m experiments.exaone`도 계획만 표시했다. 방문자·모델·최종 자료의 실제 외부 전송은 없다.
+
+### SQLite와 키 없는 안내의 Chromium 화면 확인
+
+로컬 uvicorn 테스트 서버, Gemini 자격 증명 미설정, 외부 URL 차단 후 실제 Chromium으로 폼 미노출과 고정 띠를 검증했다. 별도 HTTP 회귀 시험은 `tests/test_deployment.py`에 있다.
+
+```text
+Chromium no-key 390 width, banner sticky read-only, JS errors 0
+Chromium no-key 1280 width, banner sticky read-only, JS errors 0
+```
+
+### 키 안전장치
+
+공개 예시의 키는 빈칸, `.env`는 미추적·무열람, 원격 변경 없음. 실제 훅의 가짜 문자열 거부를 프로젝트의 별도 임시 Git 저장소에서 확인했다. 정상 변경은 기존 훅을 켠 채로 커밋한다.
+
+```text
+pre-commit blocks synthetic key-like line in isolated project scratch; no real secrets used
+```

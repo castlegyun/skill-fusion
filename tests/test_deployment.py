@@ -48,6 +48,9 @@ def test_hosted_no_key_displays_saved_archive_and_never_starts_an_experiment(mon
         assert home.status_code == 200
         assert 'id="trial-archive"' in home.text
         assert "체험 실행 불가 — 저장된 실험 기록 보기" in home.text
+        assert "테스트 버전 · 과제용 데모" in home.text
+        assert "무료 등급 입력은 Google 제품 개선에 쓰일 수 있으니" in home.text
+        assert 'href="https://ai.google.dev/gemini-api/docs/pricing"' in home.text
         assert 'id="goal"' not in home.text
         assert "9개 통과" in home.text and "5개 미판정" in home.text
         assert client.get("/archive").status_code == 200
