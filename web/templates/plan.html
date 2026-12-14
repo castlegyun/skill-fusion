@@ -15,6 +15,7 @@
       <button type="button" data-goal="인용과 제한 조건은 지키면서 초보자용 설치 안내로 바꿔 줘.">초보자용 설치 안내로</button>
     </div>
     {% if trial %}
+      <p class="notice">체험판은 미리 확인한 스킬 1개(plain-language)로 비교해요. 내 스킬을 고르려면 <a href="https://github.com/castlegyun/skill-fusion#1-로컬에서-열어-보기" rel="noopener noreferrer" target="_blank">로컬 버전</a>을 쓰세요.</p>
       <p class="small">고칠 방향 <b>한 문장</b>만 적으면 됩니다. 문서는 넣지 않습니다. 시험 재료는 준비된 예시 기술 문서 2개(숫자·링크가 많은 설치 안내·측정 보고)이고, 시험받는 스킬은 공개 저장소의 plain-language 스킬(MIT, 출처 확인됨)입니다. 설치나 실행은 하지 않습니다.</p>
     {% else %}
     <label for="candidate_urls">공개 스킬 주소 <span class="optional">선택</span></label>
