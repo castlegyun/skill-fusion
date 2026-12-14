@@ -110,7 +110,17 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.work\pw"
 
 1회차 실패 두 가지는 [실험과 실패](docs/EXPERIMENTS.md)에 원인 단계와 함께 남기고, 2회차 전에 고쳤습니다(JSON 응답 형식 강제·1회 보정, 마크다운 링크 URL 정규화). 표본은 개발 문제 2개뿐이라 잠정 추천입니다.
 
-![배포판 결과 화면](docs/screens/deployed-result.jpg)
+### 배포판 화면 (2026-12-14, 배포 사이트에서 체험 1회 실행하며 캡처)
+
+| 첫 화면 | 계획 확인 | 실행 중 |
+|---|---|---|
+| ![첫 화면](docs/screens/01-home.png) | ![계획 확인](docs/screens/02-plan.png) | ![실행 중](docs/screens/03-run.png) |
+
+결과 화면: 추천 plain-language(스킬 2/2 통과, 스킬 없이 1/2), 채점 안 된 칸 0, 스킬 쓰는 법 3단계.
+
+![결과 화면](docs/screens/04-result.png)
+
+휴대폰 폭(390px) 첫 화면: [05-home-mobile.png](docs/screens/05-home-mobile.png)
 
 ## 과제 평가 문항별 근거
 
