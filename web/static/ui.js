@@ -80,8 +80,9 @@ async function run() {
 if (document.getElementById("poll")) {
   run().catch(() => {
     if (stopped) return;
-    document.getElementById("progress").textContent =
-      "서버 응답을 확인하지 못했습니다. 중복 호출을 피하려면 저장된 상태를 먼저 확인하세요.";
+    const note = document.getElementById("progress");
+    note.textContent = "진행 상황을 불러오지 못했습니다. 같은 호출이 두 번 나가지 않게 멈췄어요. 저장된 상태를 먼저 확인하세요.";
+    note.hidden = false;
     document.getElementById("refresh").hidden = false;
   });
 }

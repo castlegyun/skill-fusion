@@ -224,7 +224,10 @@ def evaluate_result(req: EvaluateIn, *, invoke: Invoke,
                       "matching the requested schema, with each required criterion exactly once.\n" + prompt)
         request = ModelRequest(provider=req.provider, model_id=req.model_id, role="judge",
                                judge_schema=judge_mode if req.provider == "gemini" else None,
-                               prompt=prompt, max_output_tokens=1024,
+                               prompt=prompt,
+                               # CLI verdicts with Korean evidence reach ~1.6k tokens; a lower cap makes
+                               # Claude CLI auto-continue (2 turns) and every verdict becomes unverified.
+                               max_output_tokens=1024 if req.provider == "gemini" else 4096,
                                timeout_s=req.timeout_s, approved=req.approved)
     except ValueError:
         return reply(status="failed", error=Error(code="schema", message="평가 입력 형식을 확인해 주세요."))

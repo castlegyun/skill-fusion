@@ -95,8 +95,12 @@
     <section class="paper summary">
       <h2>최종 선택</h2>
       <p>추천과 실제 출력을 확인하세요. 선택만 기록하며 자동으로 설치하거나 전송하지 않습니다.</p>
-      {{ action("adopt", "보류 결론 확인" if choice == "hold" else "추천 채택", "primary wide") }}
-      {{ action("reject", "채택하지 않기", "text wide") }}
+      {% if choice == "hold" %}
+        {{ action("reject", "채택 없이 검토 마치기", "primary wide") }}
+      {% else %}
+        {{ action("adopt", "추천 채택", "primary wide") }}
+        {{ action("reject", "채택하지 않기", "text wide") }}
+      {% endif %}
     </section>
     {% elif snap.decision %}
       <p class="notice">{{ '검토 결론을 확인했습니다.' if snap.decision == 'adopt' else '채택하지 않았습니다.' }}</p>

@@ -1,55 +1,79 @@
 {% extends "base.html" %}
 {% block title %}실험 실행{% endblock %}
 {% block content %}
+{% set confirming = data.final_confirmation_pending and not running %}
 <div class="toolbar">
-  <div><h1>{{ states[snap.state] }}</h1><p class="lead">{{ plan.goal }}</p></div>
+  <div>
+    <div class="eyebrow">목표 · {{ plan.goal }}</div>
+    <h1>{% if confirming %}연습 비교 끝 · 최종 확인을 기다려요{% elif running %}비교하는 중이에요{% else %}{{ states[snap.state] }}{% endif %}</h1>
+  </div>
   <div class="line">
-    {% if running %}{{ action("pause", "일시중단") }}
+    {% if running %}{{ action("pause", "잠시 멈추기") }}
     {% elif not unresolved and not data.final_confirmation_pending %}{{ action("resume", "이어서 실행", "primary") }}{% endif %}
-    {{ action("cancel", "실행 취소", "text") }}
+    {{ action("cancel", "실험 취소", "text") }}
   </div>
 </div>
-{{ counters() }}
-{{ warnings() }}
+
+{{ stepper() }}
+
+{% if running %}
+<section class="live" role="status" aria-live="polite">
+  <span class="pulse" aria-hidden="true"></span>
+  <div>
+    <strong>{{ now_doing() }}</strong>
+    {% set done = (data.outputs or [])|selectattr("judge_status", "ne", "pending")|list|length %}
+    <p class="small">{{ (snap.elapsed_ms // 60000) }}분 {{ (snap.elapsed_ms // 1000) % 60 }}초 지남 (최대 {{ plan.limits.max_ms // 60000 }}분) · 채점까지 끝난 칸 {{ done }}개 · 호출 {{ snap.calls }}/{{ plan.limits.max_calls }}회</p>
+    <p class="small">자리를 비우려면 <b>잠시 멈추기</b>를 누르세요. 탭만 닫으면 시간 한도는 계속 줄어듭니다.</p>
+  </div>
+</section>
+{% endif %}
 {% if data.reason %}<p class="notice">{{ data.reason }}</p>{% endif %}
 {% if running %}
   <form id="poll" method="post" action="/experiments/{{ snap.experiment_id }}/step">
     {{ hidden() }}
-    <p class="small" id="progress" role="status">탭을 열어 두세요. 화면을 닫으면 현재 호출까지만 처리합니다. 다시 열면 저장된 지점부터 이어집니다.</p>
+    <p class="small" id="progress" hidden></p>
     <a class="button" id="refresh" href="/experiments/{{ snap.experiment_id }}" hidden>상태 다시 확인</a>
     <noscript>진행하려면 자바스크립트를 켠 뒤 이 페이지를 새로고침하세요.</noscript>
   </form>
 {% else %}
   {% if data.final_confirmation_pending %}
-    <section class="paper" id="freeze">
-      <h2>최종 평가 전 확인</h2>
-      <p>개발을 마쳤습니다. 아래 지침과 모델을 고정한 뒤에만 최종 4개를 한 번씩 비교합니다. 최종 평가를 시작하면 결과를 보고 지침을 다시 고치지 않습니다.</p>
-      <ul>{% for v in data.frozen.candidates %}<li>{{ v.name }} · {{ v.sha256[:12] }}</li>{% endfor %}</ul>
-      <p>편집: {{ plan.model_id }} · 판정: {{ plan.control_model_id or plan.model_id }}</p>
-      <a id="manifest" download href="/experiments/{{ snap.experiment_id }}/files/freeze.json">고정 내역 내려받기</a>
+    <section class="paper decide" id="freeze">
+      <h2>실제 사례 4개로 최종 확인할까요?</h2>
+      <p>아래 표가 연습 문서 결과입니다. 지금 방식(스킬 원문과 모델)을 그대로 고정하고, 처음 보는 실제 사례 4개로 한 번씩만 비교해 추천을 냅니다. 고정한 뒤에는 결과를 보고 스킬을 다시 고치지 않아요.</p>
+      <p class="small">고정한 방식: {% for v in data.frozen.candidates %}{{ v.name }}{{ ', ' if not loop.last }}{% endfor %} · 고치는 모델 {{ plan.model_id }} · 채점 모델 {{ plan.control_model_id or plan.model_id }} · <a id="manifest" download href="/experiments/{{ snap.experiment_id }}/files/freeze.json">고정 내역 파일</a></p>
       <form method="post" action="/experiments/{{ snap.experiment_id }}/confirm_final">
         {{ hidden() }}<input type="hidden" name="manifest_sha256" value="{{ data.frozen.manifest_sha256 }}">
-        <label class="check"><input type="checkbox" name="confirm" required value="1">위 조건의 최종 자료 전송과 평가를 확인했습니다.</label>
-        <button type="submit" id="confirm_final" class="primary">최종 4문제 평가 시작</button>
+        <label class="check"><input type="checkbox" name="confirm" required value="1">실제 사례를 모델에 보내 채점하는 데 동의합니다.</label>
+        <button type="submit" id="confirm_final" class="primary">최종 확인 시작</button>
       </form>
     </section>
   {% else %}
   {% for item in unresolved %}
     <form class="notice" method="post" action="/experiments/{{ snap.experiment_id }}/acknowledge_unknown">
       {{ hidden() }}<input type="hidden" name="key" value="{{ item.key }}">
-      <strong>응답 불명 · {{ item.tool }}</strong>
-      <p>실행 여부를 확인할 수 없어 재호출하지 않습니다. 공급자 기록을 먼저 확인하세요.</p>
-      <label class="check"><input type="checkbox" required name="confirm" value="1">재시도 없이 이 호출을 건너뛰는 데 동의합니다.</label>
-      <button>확인 기록</button>
+      <strong>응답을 확인하지 못한 호출 · {{ TOOL.get(item.tool, item.tool) }}</strong>
+      <p>실제로 실행됐는지 알 수 없어 같은 호출을 다시 보내지 않았습니다. 건너뛰면 그 칸은 미판정으로 남습니다.</p>
+      <label class="check"><input type="checkbox" required name="confirm" value="1">다시 보내지 않고 이 호출을 건너뜁니다.</label>
+      <button>건너뛰고 계속</button>
     </form>
   {% else %}
-    <p class="notice">저장된 호출 기록을 유지합니다. 한도나 설정 문제를 해결한 뒤 이어서 실행하세요.</p>
+    <p class="notice">지금까지의 기록은 저장돼 있어요. 한도나 설정 문제를 해결한 뒤 이어서 실행하세요.</p>
   {% endfor %}
   {% endif %}
 {% endif %}
-{{ observations() }}
-<section class="paper">
-  <div class="line split"><h2>도구 호출 기록</h2><span class="small">시작 시각 순 · 한국 시간</span></div>
+
+{{ board() }}
+
+{{ warnings(show_stop=not confirming) }}
+{% if data.observations %}
+<details class="fine-print" id="observations">
+  <summary>AI가 남긴 판단 메모 {{ data.observations|length }}개</summary>
+  <ul>{% for item in data.observations %}<li>{{ item }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
+<details class="fine-print">
+  <summary>자세한 호출 기록 {{ snap.trace|length }}건 · 시각, 입출력 요약, 토큰</summary>
+  {{ counters() }}
   {{ trace() }}
-</section>
+</details>
 {% endblock %}
