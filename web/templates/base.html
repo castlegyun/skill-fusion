@@ -100,7 +100,7 @@
     <div class="line split"><h2>지금까지 결과</h2>
       <span class="legend"><i class="pass">통과</i><i class="fail">위반</i><i class="unk">채점 안 됨</i><i class="busy">진행 중</i><i class="wait">대기</i></span></div>
     <div class="board-scroll"><table>
-      <thead><tr><th>문서</th>{% for v in variants %}<th>{{ v.name }}{% if v.kind == 'improved' %}<small>개선안</small>{% endif %}</th>{% endfor %}</tr></thead>
+      <thead><tr><th>문서</th>{% for v in variants %}<th>{{ v.name }}{% if v.kind == 'improved' and not v.name.startswith('개선안') %}<small>개선안</small>{% endif %}</th>{% endfor %}</tr></thead>
       <tbody>
       {% for c in cases %}
         {% if loop.first or c.split != loop.previtem.split %}<tr class="split-row"><th colspan="{{ variants|length + 1 }}">{{ '실제 사례 (최종 확인)' if c.split == 'final' else '연습 문서' }}</th></tr>{% endif %}
@@ -108,6 +108,7 @@
         {% for v in variants %}
           {% set o = (data.outputs or [])|selectattr("case_id", "eq", c.case_id)|selectattr("variant_id", "eq", v.variant_id)|first %}
           {% if not o and editing|length >= 2 and editing[0] == c.case_id and editing[1] in (v.name, '무스킬' if v.variant_id == 'none' else v.name) %}<td class="busy">고치는 중</td>
+          {% elif not o and c.split == "final" and data.frozen and v.variant_id not in (data.frozen.candidates or [])|map(attribute="id")|list %}<td class="wait" title="최종 비교에 고르지 않은 방식">비교 안 함</td>
           {% elif not o %}<td class="wait">·</td>
           {% elif o.judge_status == "pending" %}<td class="busy">채점 중</td>
           {% elif o.judge_status == "not_run" %}<td class="unk" title="모델이 고친 글을 돌려주지 못했어요">미실행</td>

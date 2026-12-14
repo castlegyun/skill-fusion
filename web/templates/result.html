@@ -64,7 +64,7 @@
       <h3>개선안에서 바꾼 점</h3>
       {% if data.changes %}<p>{{ data.changes }}</p>{% endif %}
       {% for rev in data.revisions or [] %}
-        {% if rev is mapping %}<p><strong>{{ rev.variant_id }}</strong> {{ rev.reason or rev.summary }}</p>
+        {% if rev is mapping %}{% set rv = ranking|selectattr("variant_id", "eq", rev.variant_id)|first %}<p><strong>{{ rv.name if rv else rev.variant_id }}</strong> {{ rev.reason or rev.summary }}</p>
         {% else %}<p>{{ rev }}</p>{% endif %}
       {% endfor %}
     {% endif %}

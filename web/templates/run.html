@@ -47,7 +47,7 @@
     <section class="paper decide" id="freeze">
       <h2>실제 사례 4개로 최종 확인할까요?</h2>
       <p>아래 표가 연습 문서 결과입니다. 지금 방식(스킬 원문과 모델)을 그대로 고정하고, 처음 보는 실제 사례 4개로 한 번씩만 비교해 추천을 냅니다. 고정한 뒤에는 결과를 보고 스킬을 다시 고치지 않아요.</p>
-      <p class="small">고정한 방식: {% for v in data.frozen.candidates %}{{ v.name }}{{ ', ' if not loop.last }}{% endfor %} · 고치는 모델 {{ plan.model_id }} · 채점 모델 {{ plan.control_model_id or plan.model_id }} · <a id="manifest" download href="/experiments/{{ snap.experiment_id }}/files/freeze.json">고정 내역 파일</a></p>
+      <p class="small">고정한 방식: {% for v in data.frozen.candidates %}{{ '스킬 없이' if v.id == 'none' else v.name }}{{ ', ' if not loop.last }}{% endfor %} · 고치는 모델 {{ plan.model_id }} · 채점 모델 {{ plan.control_model_id or plan.model_id }} · <a id="manifest" download href="/experiments/{{ snap.experiment_id }}/files/freeze.json">고정 내역 파일</a></p>
       <form method="post" action="/experiments/{{ snap.experiment_id }}/confirm_final">
         {{ hidden() }}<input type="hidden" name="manifest_sha256" value="{{ data.frozen.manifest_sha256 }}">
         <label class="check"><input type="checkbox" name="confirm" required value="1">실제 사례를 모델에 보내 채점하는 데 동의합니다.</label>
