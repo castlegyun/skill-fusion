@@ -1,0 +1,133 @@
+{
+  "source_id": "dd2e3241cddb468cb81d6b07c4fe2afc",
+  "source_sha256": "d7157725e486f0fda60ef353929455b0ed63a0d918b3c7540eeb36a02f0f512f",
+  "rule": "matched quote delimiters may differ; preserve enclosed text and boundaries",
+  "new_provider_calls": 0,
+  "rows": [
+    {
+      "key": "dev:d1:none",
+      "answer_sha256": "c31b58957609cb7ee41693d24bb12eded849b8c88086f8e635ce73f207464840",
+      "original_passed": false,
+      "semantic_passed_unchanged": true,
+      "old_quote": false,
+      "new_quote": false,
+      "passed": false,
+      "new_checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": false,
+          "evidence": [
+            "인용 변경: “제한된 시험”"
+          ]
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "key": "dev:d2:none",
+      "answer_sha256": "003b4f00843e057733be668075ae033631972d4e4e67543306df951721657944",
+      "original_passed": true,
+      "semantic_passed_unchanged": true,
+      "old_quote": true,
+      "new_quote": true,
+      "passed": true,
+      "new_checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "key": "dev:d3:none",
+      "answer_sha256": "499483b73d43c3c47a17867e9e6271f4642b2d2b78d7cf499d57c41ebd979339",
+      "original_passed": false,
+      "semantic_passed_unchanged": true,
+      "old_quote": false,
+      "new_quote": true,
+      "passed": true,
+      "new_checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

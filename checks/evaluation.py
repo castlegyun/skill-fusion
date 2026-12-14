@@ -14,8 +14,18 @@ from engine.schemas import (Case, Check, Error, EvaluateIn, Evaluation, FlowErro
 JudgeMode = Literal["original", "rubric-only"]
 JUDGE_MODES = ("original", "rubric-only")
 
-_URL = re.compile(r"""https?://[^\s<>\[\]'"“”\x60]+""")
-_QUOTE = re.compile(r'“[^”\n]+”|"[^"\n]+"')
+_URL = re.compile(r"""https?://[^\s<>\[\]'"“”‘’\x60]+""")
+_QUOTE = re.compile(
+    r"""“[^”\n]+”|"[^"\n]+"|"""
+    r"""‘(?:[^’\n]|(?<=[A-Za-z])’(?=[A-Za-z]))+’|"""
+    r"""(?<![A-Za-z])'(?:[^'\n]|(?<=[A-Za-z])'(?=[A-Za-z]))+'(?![A-Za-z])"""
+)
+
+
+def _quoted_payloads(text: str) -> set[str]:
+    # Remove the delimiters only AFTER finding a paired quotation. Erasure,
+    # shifted boundaries, changed words and whitespace remain distinguishable.
+    return {match[1:-1] for match in _QUOTE.findall(text)}
 _NUMBER = re.compile(r"[+$−-]?\$?\d+(?:,\d{3})*(?:\.\d+)?(?:~\d+(?:\.\d+)?)?%?")
 
 
@@ -88,7 +98,7 @@ def run_checks(case: Case, output: str) -> list[Check]:
         check("nonempty", [] if output.strip() else ["빈 출력"]),
         check("numbers", missing(numbers)),
         check("urls", links),
-        check("quotes", [f"인용 변경: {v}" for v in sorted(quotes - set(_QUOTE.findall(output)))]),
+        check("quotes", [f"인용 변경: {v}" for v in sorted(q for q in quotes if q[1:-1] not in _quoted_payloads(output))]),
         check("must_preserve", missing(words)),
         check("forbidden_terms", [f"금지 표현: {v}" for v in _forbidden(case, clean)]),
     ]
