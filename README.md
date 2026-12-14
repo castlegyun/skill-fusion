@@ -112,6 +112,16 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.work\pw"
 
 ![배포판 결과 화면](docs/screens/deployed-result.jpg)
 
+## 과제 평가 문항별 근거
+
+| 평가 문항 | 이 저장소에서 확인할 곳 |
+|---|---|
+| 1. 도메인 워크플로 기획 | [PRD](PRD.md) 2절 문제와 사용자, 5절 워크플로 9단계(에이전트 판단과 도구 처리 구분), 6절 도구 계획, 7절 "사용자 개입과 종료"(승인 지점) |
+| 2. 도구 연결·스키마·실패 처리·권한 최소화 | 도구 6개(search_skills, fetch_skill, run_task, evaluate_result, save_variant, export_result)의 입출력·권한: [PRD 6절](PRD.md), 코드 [engine/schemas.py](engine/schemas.py). 실패 처리: 응답을 success·failed·unknown으로 나누고 인증 오류(401·403)·사용 한도(429)·스키마 오류를 따로 분류([engine/providers.py](engine/providers.py)), 결과가 불명확한 호출은 다시 부르지 않고 사람 확인까지 멈춤([tests/test_runner.py](tests/test_runner.py)), Gemini 판정 형식 오류는 1회만 보정. 중복 호출과 비용을 막으려고 모델 호출은 자동 재시도하지 않습니다(PRD 8절의 '재시도 2회'와 다른 점). 권한 최소화(외부 스킬은 텍스트로만 읽고 실행 안 함, 키는 서버 환경변수만): [engine/policy.py](engine/policy.py), [engine/confinement.py](engine/confinement.py) |
+| 3. 에이전트 루프·상태·종료 조건 | 계획 → 도구 호출 → 결과 관찰 → 다음 행동(수정·추가 검색·중단): [engine/workflow.py](engine/workflow.py). 상태 머신과 호출 전후 DB 체크포인트: [PRD 8절](PRD.md), [tests/test_state.py](tests/test_state.py). 종료 조건: 작업 38회·호출 100회·20분·추가 지출 0원 상한, 개선 근거 없음, 사람 확인 필요(unknown) |
+| 4. 사람 개입·관찰 가능성·평가 | 승인 지점 3곳: 실행 전 계획 승인, 개발 조건을 고정한 뒤 최종 문제 실행 확인([engine/workflow.py](engine/workflow.py)), 결과 화면의 추천 채택/거절([web/templates/result.html](web/templates/result.html)). 실행 로그: 실행 화면에 도구 이름·목적·입출력 요약·상태·토큰·시간을 시간순 표시. 세팅 변화 비교표(도구 설명 길이, 실행 모델, 개선 단계 유무): [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) 6절. 실패 사례 표: 같은 문서 4·5절, 검사기 정상 5/오답 5 보정은 1절 |
+| 5. 배포·수용 기준 재확인·확장 | 배포 URL: https://skill-fusion.onrender.com (위 "배포 후 실측" 2회). 수용 시나리오 5개(정상 2, 예외 3) 자동 검사 5/5: [docs/EVIDENCE.md](docs/EVIDENCE.md) 3일차. 확장으로 시도한 것: 역할 분리 다중 에이전트(탐색·편집·익명 평가·개선을 별도 호출로 나누고, 평가자는 후보 이름·인기도를 모름)와 강제 종료 뒤 체크포인트 재개([PRD 5절](PRD.md)). **MCP 서버 제작과 자동 트리거는 이번에 하지 않았습니다.** |
+
 ## 알려진 문제
 
 - 두 CLI에서 전역 사용자 지침이 보일 수 있습니다. 사용자 측 리드가 두 실행 방식에서 `WORKING_PRINCIPLES`, `hermes`, `D-20`을 관찰했다고 전달했습니다. 이 프로젝트는 해당 검사를 다시 실행하지 않았습니다. 같은 공급자의 각 비교군에는 같은 모델·설정·도구 제한을 적용했지만 오염 없는 기준선이나 공급자 간 동등성을 뜻하지 않습니다.
