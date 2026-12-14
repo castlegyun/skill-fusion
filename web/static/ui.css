@@ -1,0 +1,126 @@
+:root {
+  --bg: #f6f7f4; --paper: #fff; --ink: #182522; --muted: #55645f;
+  --line: #dce3dd; --accent: #08634f; --tint: #e3f2e8; --warn: #88451b;
+  font: 16px/1.62 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  letter-spacing: -.025em; color: var(--ink); background: var(--bg);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, dl, dd, ul, ol { margin: 0 }
+body { word-break: keep-all; overflow-wrap: anywhere }
+h1, h2, h3 { line-height: 1.3; letter-spacing: -.045em }
+h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); font-weight: 750 }
+h2 { font-size: 1.23rem }
+h3 { font-size: 1rem; margin-top: 18px }
+p { margin-block: 10px }
+a { color: var(--accent); text-underline-offset: .2em }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid #169879; outline-offset: 3px }
+button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit }
+button, .button {
+  display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+  cursor: pointer; border: 1px solid #ced8d2; border-radius: 9px; text-decoration: none;
+  font-weight: 700; background: var(--paper); min-height: 44px; padding: 10px 18px;
+}
+button:hover, .button:hover { background: #f1f6f2; border-color: #9cb3a8 }
+button:disabled { opacity: .55; cursor: wait }
+.primary { background: var(--accent); color: white; border-color: transparent }
+.primary:hover { background: #084a3e; border-color: transparent }
+.wide { width: 100%; margin-top: 10px }
+.text, .text:hover { background: none; color: var(--accent); padding: 4px 0; min-height: 32px; font-size: .9rem; border: 0 }
+.text:hover { text-decoration: underline }
+.wrap { width: min(1060px, 92%); margin-inline: auto }
+header { background: var(--paper); border-bottom: 1px solid var(--line) }
+.bar, .line, .toolbar, .steps, .steps li, .wordmark, .file { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+.bar { height: 70px; gap: 18px }
+.wordmark { gap: 9px; font: 750 1.32rem/1.2 system-ui, sans-serif; letter-spacing: -.05em; text-decoration: none; color: var(--ink) }
+.wordmark i { width: 11px; height: 23px; background: var(--accent); transform: skew(-22deg); box-shadow: 9px 0 #76cba7; margin: 0 13px 0 4px }
+.chip { display: inline-flex; align-items: center; border-radius: 6px; padding: 3px 8px; font-size: .8rem; background: #eef1ee; color: #41534c; font-weight: 660 }
+.success, .winner { background: var(--tint); color: var(--accent) }
+.failed, .unknown { color: var(--warn); background: #fff0db }
+.pending { color: #235b91; background: #e4f1ff }
+.history { margin-left: auto; position: relative; font-size: .9rem }
+.history div { background: var(--paper); padding: 8px; position: absolute; top: 100%; right: 0; width: 174px; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 22px #112b2010; z-index: 1 }
+.history a { display: block; padding: 9px 14px; text-decoration: none; font-variant-numeric: tabular-nums }
+.history a:hover { background: var(--tint) }
+.steps { list-style: none; padding: 36px 0 24px; gap: 16px; color: var(--muted); font-size: .88rem }
+.steps li { gap: 7px }
+.steps li + li::before { content: ""; width: 35px; margin-right: 8px; height: 1px; background: #bacac2 }
+.steps b { font: 700 .87rem/1.1 ui-monospace, monospace; letter-spacing: -.05em }
+.steps [aria-current] { color: var(--accent); font-weight: 750 }
+.steps [aria-current] b { color: white; background: var(--accent); border-radius: 5px; padding: 4px 5px }
+.lead { font-size: 1.04rem; color: var(--muted); margin: 9px 0 0 }
+.layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); align-items: start; gap: 22px; margin-top: 26px }
+.paper, .counters { background: var(--paper); border: 1px solid var(--line); border-radius: 17px; padding: clamp(20px, 3vw, 30px); min-width: 0 }
+.paper + .paper, .layout + .paper, .error { margin-top: 20px }
+.small, small, .optional, footer, time { font-size: .86rem; color: var(--muted); font-weight: 450 }
+.split, .toolbar, .file { justify-content: space-between }
+.toolbar > div:first-child { flex: 1 1 68% }
+label { display: block; font-weight: 700 }
+textarea, input[type="number"], select {
+  display: block; width: 100%; background: #fcfdfc; border: 1px solid #cbd6d0;
+  border-radius: 9px; padding: 10px 12px; margin: 7px 0 0;
+}
+textarea { resize: vertical }
+textarea::placeholder { color: #6b7871 }
+.form > label, .pair, .form > details { margin-top: 19px }
+.form .small { margin: 7px 0 6px }
+.form details + .small { margin-top: 18px }
+.pair { display: grid; gap: 14px; grid-template-columns: 1fr 1fr }
+.check { display: flex; align-items: center; gap: 9px; font-size: .95rem; margin-block: 12px; cursor: pointer; font-weight: 540 }
+.check input { flex-shrink: 0; width: 18px; height: 18px; margin: 0; accent-color: var(--accent) }
+summary { cursor: pointer; font-weight: 650; padding-block: 8px }
+.form details, #edit, #outputs details { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 13px }
+.form summary { font-size: .92rem; color: var(--muted) }
+.summary { background: var(--tint); border-color: #d2e8d9 }
+.summary p, .consent p { font-size: .94rem; color: #364d43 }
+.eyebrow { color: var(--accent); font-size: .83rem; font-weight: 750; margin-bottom: 9px }
+.spec, .io { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 9px 13px; font-size: .92rem }
+.spec { border-top: 1px solid #c3d9cd; border-bottom: 1px solid #c3d9cd; padding-block: 17px; margin: 20px 0 }
+.spec dd { text-align: right; font-weight: 700 }
+.spec dt, .io dt, .counters dt { color: var(--muted) }
+.consent, .footnote { margin: 22px 9px 0 }
+.candidates { list-style: none; padding: 0; margin-block: 16px }
+.candidates li { padding-block: 12px; border-top: 1px solid var(--line) }
+.candidates li > * { display: block }
+.candidates a { font-size: .9rem }
+.notice { background: #fff5e2; color: #6d4214; padding: 15px 18px; border-radius: 10px; margin: 16px 0 }
+.counters { display: grid; grid-template-columns: repeat(4, 1fr); margin-block: 20px; gap: 16px; padding-block: 18px }
+.counters dt { font-size: .9rem }
+.counters dd { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums }
+#poll { margin-block: 16px }
+.trace { list-style: none; padding: 0 0 0 9px; margin-top: 20px }
+.trace li { border-left: 2px solid var(--line); position: relative; padding: 0 0 25px 23px }
+.trace li:last-child { padding-bottom: 0 }
+.trace li::before { content: ""; position: absolute; top: 7px; left: -6px; width: 10px; height: 10px; border-radius: 100%; background: var(--accent); box-shadow: 0 0 0 4px white }
+.trace strong { display: block; margin-top: 6px }
+.io { margin: 7px 0; row-gap: 3px }
+.failure { color: var(--warn); font-size: .9rem }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; text-align: right; margin-top: 15px }
+th, td { padding: 12px 7px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums }
+th:first-child { text-align: left }
+table ~ h2 { margin-top: 26px }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); padding: 13px; border-radius: 8px; font: inherit; font-size: .93rem }
+.file { text-decoration: none; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .93rem }
+.file:hover { text-decoration: underline }
+footer { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 28px 0 45px }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0,1fr); gap: 17px }
+  .counters { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 540px) {
+  .bar { height: auto; min-height: 60px; gap: 9px; padding-block: 9px }
+  .wordmark { font-size: 1.08rem }
+  .history, .chip { font-size: .75rem }
+  .steps { padding: 25px 0 18px; font-size: .79rem; gap: 12px }
+  .steps li { gap: 4px }
+  .steps li + li::before { display: none }
+  .steps b { font-size: .74rem }
+  .layout { margin-top: 18px }
+  .lead { font-size: .95rem }
+  .paper { padding: 17px }
+  .pair { gap: 10px }
+  .trace li { padding-left: 13px }
+  .trace .line { gap: 5px 8px }
+  th, td { padding: 9px 4px; font-size: .8rem }
+}

@@ -1,0 +1,76 @@
+"use strict";
+
+const example = document.querySelector("#example");
+if (example) {
+  const goal = document.querySelector("#goal");
+  example.hidden = false;
+  example.onclick = () => {
+    goal.value = goal.placeholder;
+    goal.focus();
+  };
+}
+
+let stopped = false;
+document.addEventListener("submit", (event) => {
+  if (event.submitter?.id === "cancel" && !confirm("이 실험을 취소할까요?")) {
+    event.preventDefault();
+    return;
+  }
+  stopped = true;
+  if (event.submitter) event.submitter.disabled = true;
+});
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) location.reload();
+});
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function refresh() {
+  const response = await fetch(location.pathname, {cache: "no-store"});
+  if (!response.ok) throw new Error();
+  const page = new DOMParser().parseFromString(await response.text(), "text/html");
+  if (stopped) return;
+  const current = document.querySelector("main");
+  const next = page.querySelector("main");
+  if (!next || next.dataset.id !== current.dataset.id) throw new Error();
+  if (!next.querySelector("#poll")) {
+    stopped = true;
+    location.reload();
+  } else if (next.dataset.version !== current.dataset.version ||
+             next.dataset.state !== current.dataset.state) {
+    const focused = document.activeElement.id;
+    current.replaceWith(next);
+    if (focused) document.getElementById(focused)?.focus({preventScroll: true});
+  }
+}
+
+// Only one step can be outstanding. Keep displaying pending traces during long model calls.
+async function run() {
+  while (!stopped) {
+    const form = document.getElementById("poll");
+    let pending = true;
+    const step = fetch(form.action, {
+      method: "POST",
+      body: new URLSearchParams(new FormData(form)),
+      redirect: "error"
+    }).then(response => {
+      if (response.status !== 204 && response.status !== 409) throw new Error();
+    }).finally(() => { pending = false; });
+    do {
+      await Promise.race([step, wait(1500)]);
+      if (stopped) return;
+      await refresh();
+    } while (pending && !stopped);
+    await step;
+    await wait(450);
+  }
+}
+
+if (document.getElementById("poll")) {
+  run().catch(() => {
+    if (stopped) return;
+    document.getElementById("progress").textContent =
+      "서버 응답을 확인하지 못했습니다. 중복 호출을 피하려면 저장된 상태를 먼저 확인하세요.";
+    document.getElementById("refresh").hidden = false;
+  });
+}

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: skill-fusion
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python -m uvicorn web.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /healthz
+    envVars:
+      - key: SKILL_FUSION_MODE
+        value: trial
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: GEMINI_FREE_VERIFIED
+        sync: false
+      - key: TRIAL_MAX_RUNS_PER_VISITOR
+        value: "3"
+      - key: TRIAL_GLOBAL_DAILY_LIMIT
+        value: "20"

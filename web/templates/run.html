@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}실험 실행{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <div><h1>{{ states[snap.state] }}</h1><p class="lead">{{ plan.goal }}</p></div>
+  <div class="line">
+    {% if running %}{{ action("pause", "일시중단") }}
+    {% elif not unresolved %}{{ action("resume", "이어서 실행", "primary") }}{% endif %}
+    {{ action("cancel", "실행 취소", "text") }}
+  </div>
+</div>
+{{ counters() }}
+{{ warnings() }}
+{% if data.reason %}<p class="notice">{{ data.reason }}</p>{% endif %}
+{% if running %}
+  <form id="poll" method="post" action="/experiments/{{ snap.experiment_id }}/step">
+    {{ hidden() }}
+    <p class="small" id="progress" role="status">탭을 열어 두세요. 화면을 닫으면 현재 호출까지만 처리합니다. 다시 열면 저장된 지점부터 이어집니다.</p>
+    <a class="button" id="refresh" href="/experiments/{{ snap.experiment_id }}" hidden>상태 다시 확인</a>
+    <noscript>진행하려면 자바스크립트를 켠 뒤 이 페이지를 새로고침하세요.</noscript>
+  </form>
+{% else %}
+  {% for item in unresolved %}
+    <form class="notice" method="post" action="/experiments/{{ snap.experiment_id }}/acknowledge_unknown">
+      {{ hidden() }}<input type="hidden" name="key" value="{{ item.key }}">
+      <strong>응답 불명 · {{ item.tool }}</strong>
+      <p>실행 여부를 확인할 수 없어 재호출하지 않습니다. 공급자 기록을 먼저 확인하세요.</p>
+      <label class="check"><input type="checkbox" required name="confirm" value="1">재시도 없이 이 호출을 건너뛰는 데 동의합니다.</label>
+      <button>확인 기록</button>
+    </form>
+  {% else %}
+    <p class="notice">저장된 호출 기록을 유지합니다. 한도나 설정 문제를 해결한 뒤 이어서 실행하세요.</p>
+  {% endfor %}
+{% endif %}
+{{ observations() }}
+<section class="paper">
+  <div class="line split"><h2>도구 호출 기록</h2><span class="small">시작 시각 순 · 한국 시간</span></div>
+  {{ trace() }}
+</section>
+{% endblock %}

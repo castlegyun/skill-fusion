@@ -1,0 +1,110 @@
+{% macro hidden() -%}
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% if snap %}<input type="hidden" name="version" value="{{ snap.version }}">{% endif %}
+{%- endmacro %}
+{% macro action(name, label, kind="") -%}
+  <form method="post" action="/experiments/{{ snap.experiment_id }}/{{ name }}">
+    {{ hidden() }}<button id="{{ name }}" class="{{ kind }}">{{ label }}</button>
+  </form>
+{%- endmacro %}
+{% macro metric(value) %}{{ value if value is not none else '미측정' }}{% endmacro %}
+{% macro cost(value) %}{{ ('$%.4f'|format(value)) if value is not none else '미측정' }}{% endmacro %}
+{% macro trace() %}
+  <ol class="trace" id="trace">
+    {% for t in snap.trace|sort(attribute="started_at") %}
+    <li>
+      <div class="line">
+        <time>{{ t.started_at|kst }}</time>
+        <code>{{ t.tool }}</code>
+        <span class="chip {{ t.status }}">{{ {"success":"성공","pending":"진행 중","failed":"실패","unknown":"응답 불명"}[t.status] }}</span>
+        <span class="small">{{ t.attempt }}차 · {{ t.duration_ms }} ms</span>
+      </div>
+      <strong>{{ t.purpose }}</strong>
+      <dl class="io">
+        <dt>입력</dt><dd>{{ t.input_summary or '기록 없음' }}</dd>
+        <dt>출력</dt><dd>{{ t.output_summary or ('대기 중' if t.status == 'pending' else '기록 없음') }}</dd>
+      </dl>
+      {% if t.error %}<p class="failure">{{ t.error.code }} · {{ t.error.message }}</p>{% endif %}
+      <div class="small">토큰 입력 {{ metric(t.usage.input_tokens) }} / 출력 {{ metric(t.usage.output_tokens) }} · 비용 {{ cost(t.usage.cost_usd) }}
+        {% if t.usage.model_id %} · {{ t.usage.model_id }}{% endif %}</div>
+    </li>
+    {% else %}<li>첫 호출을 준비하고 있습니다.</li>{% endfor %}
+  </ol>
+{% endmacro %}
+{% macro counters() %}
+  {% set model_calls = snap.trace|selectattr("tool", "in", ["run_task", "evaluate_result", "plan", "optimize"])|list %}
+  {% set cost_known = model_calls and not model_calls|selectattr("usage.cost_usd", "none")|list %}
+  <dl class="counters">
+    <div><dt>작업 실행</dt><dd>{{ snap.tasks }}<small> / {{ plan.limits.max_tasks }}회</small></dd></div>
+    <div><dt>전체 호출</dt><dd>{{ snap.calls }}<small> / {{ plan.limits.max_calls }}회</small></dd></div>
+    <div><dt>소요 시간</dt><dd>{{ (snap.elapsed_ms / 1000)|round(1) }}<small> / {{ plan.limits.max_ms // 1000 }}초</small></dd></div>
+    <div><dt>추가 비용</dt><dd>{{ cost(snap.spent_usd) if cost_known else "미확인" }}</dd></div>
+  </dl>
+{% endmacro %}
+{% macro observations() %}
+  {% if data.observations %}
+  <details class="paper" id="observations" open>
+    <summary>관찰 결과와 다음 행동</summary>
+    {% for item in data.observations %}<p>{{ item }}</p>{% endfor %}
+  </details>
+  {% endif %}
+{% endmacro %}
+{% macro warnings() %}
+  {% if data.execution_kind %}<p class="small">실행 유형 · {{ data.execution_kind }}</p>{% endif %}
+  {% if data.stop_reason and data.stop_reason != data.reason %}<p class="notice">{{ data.stop_reason }}</p>{% endif %}
+  {% for message in data.warnings or [] %}<p class="notice">{{ message }}</p>{% endfor %}
+{% endmacro %}
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}실험 안내{% endblock %} · Skill Fusion</title>
+  <link rel="stylesheet" href="/static/ui.css">
+  <script src="/static/ui.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="wordmark" href="/"><i aria-hidden="true"></i>Skill Fusion</a>
+    <span class="chip">{{ 'Gemini 체험' if trial else '로컬 실험' }}</span>
+    {% if history %}
+    <details class="history">
+      <summary>최근 실험</summary>
+      <div>
+        {% for item in history %}
+        <a href="/experiments/{{ item }}">{{ '최근' if loop.first else '이전' }} · {{ item[:8] }}</a>
+        {% endfor %}
+      </div>
+    </details>
+    {% endif %}
+  </div>
+</header>
+<main class="wrap" data-state="{{ snap.state.value if snap else 'NEW' }}"
+      {% if snap %}data-version="{{ snap.version }}" data-id="{{ snap.experiment_id }}"{% endif %}>
+  {% if error %}
+    <section class="paper error">
+      <h1>요청을 처리하지 못했어요</h1>
+      <p role="alert">{{ error }}</p>
+      <div class="line">
+        {% if experiment and status_code != 404 %}<a class="button" href="/experiments/{{ experiment }}">실험 다시 확인</a>{% endif %}
+        <a class="button primary" href="/">처음으로</a>
+      </div>
+    </section>
+  {% else %}
+    {% set stage = 1 if not snap or snap.state == "WAITING_APPROVAL" else 2 if running or snap.state == "PAUSED" else 3 %}
+    <ol class="steps" aria-label="진행 단계">
+      {% for step in ["목표와 계획", "실험 실행", "결과 검토"] %}
+        <li {% if stage == loop.index %}aria-current="step"{% endif %}><b>0{{ loop.index }}</b>{{ step }}</li>
+      {% endfor %}
+    </ol>
+    {% block content %}{% endblock %}
+  {% endif %}
+</main>
+<footer class="wrap">
+  {% if snap %}<span>실험 {{ snap.experiment_id[:8] }} · {{ providers[plan.provider] }}{% if plan.model_id %} · {{ plan.model_id }}{% endif %}</span>{% endif %}
+  <span>최근 실험은 같은 브라우저에서만 확인할 수 있어요.</span>
+  {% if transient %}<span>임시 세션입니다. 서버를 다시 시작해도 기록을 열려면 처음부터 고정 SECRET_KEY를 설정하세요.</span>{% endif %}
+</footer>
+</body>
+</html>

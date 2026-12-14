@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}목표와 계획{% endblock %}
+{% macro fields() %}
+  <form action="/experiments" method="post" class="form">
+    {{ hidden() }}
+    <div class="line split">
+      <label for="goal">편집 목표</label>
+      <button type="button" id="example" class="text" hidden>예시 넣기</button>
+    </div>
+    <textarea id="goal" name="goal" maxlength="1000" rows="3" placeholder="수치와 인용을 유지하며 설치 안내를 쉽게 고쳐 줘." required>{{ plan.goal if plan else '' }}</textarea>
+    <label for="candidate_urls">공개 스킬 주소 <span class="optional">선택</span></label>
+    <textarea id="candidate_urls" name="candidate_urls" rows="{{ 1 if trial else 2 }}" spellcheck="false"
+              placeholder="https://github.com/…/SKILL.md">{{ plan.candidate_urls|join('\n') if plan else '' }}</textarea>
+    <p class="small">GitHub 또는 Skills.sh 주소를 {{ '한 개만' if trial else '한 줄에 하나씩, 최대 세 개까지' }} 적으세요. 비워 두면 기본 후보로 시작합니다.</p>
+    {% if trial %}
+      <input id="provider" name="provider" type="hidden" value="gemini">
+    {% else %}
+      <div class="pair">
+        <div>
+          <label for="provider">실행 모델</label>
+          <select id="provider" name="provider">
+            <option value="codex_cli">Codex CLI</option>
+            <option value="claude_cli" {% if plan and plan.provider == "claude_cli" %}selected{% endif %}>Claude CLI</option>
+          </select>
+        </div>
+        <div>
+          <label for="description">도구 설명</label>
+          <select name="description" id="description">
+            <option value="detailed">자세히</option>
+            <option value="short" {% if plan and plan.description == "short" %}selected{% endif %}>짧게</option>
+          </select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="improve" name="improve" {% if not plan or plan.improve %}checked{% endif %}>원본의 약점을 찾으면 개선안도 비교</label>
+      <details>
+        <summary>실행 한도 조정</summary>
+        <div class="pair">
+          <label>작업 횟수<input type="number" name="max_tasks" min="1" max="38" value="{{ plan.limits.max_tasks if plan else 38 }}" required></label>
+          <label>전체 호출 횟수<input type="number" name="max_calls" min="1" max="100" value="{{ plan.limits.max_calls if plan else 100 }}" required></label>
+        </div>
+      </details>
+    {% endif %}
+    <p class="small">개인정보나 비밀 키는 입력하지 마세요. 계획을 승인하기 전에는 외부로 보내지 않습니다.{% if trial %} 계획을 만들 때마다 체험 1회가 차감됩니다.{% endif %}</p>
+    <button id="plan" class="primary wide">{{ '수정한 계획 다시 보기' if snap else '비교 계획 보기' }} <span aria-hidden="true">→</span></button>
+  </form>
+{% endmacro %}
+
+{% block content %}
+<h1>{{ '이 계획으로 비교할까요?' if snap else '어떤 문서 편집을 비교할까요?' }}</h1>
+<p class="lead">{{ plan.goal if snap else '같은 기술 문서를 스킬 없이, 그리고 공개 스킬을 적용해 고친 뒤 결과를 비교합니다.' }}</p>
+<div class="layout">
+  <section class="paper">
+    {% if not snap %}
+      {{ fields() }}
+    {% else %}
+      <h2>비교 대상</h2>
+      <p>{{ data.plan_summary }}</p>
+      <ul class="candidates">
+        <li><strong>스킬 없음</strong><span class="small">같은 모델과 문제로 비교하는 기준선</span></li>
+        {% for c in data.candidates %}
+          <li>
+            <strong>{{ c.name or '공개 후보' }}</strong>
+            {% if public_url(c.url) %}<a href="{{ c.url }}" rel="noopener noreferrer" target="_blank">{{ c.url }}</a>
+            {% else %}<span>{{ c.url }}</span>{% endif %}
+            <span class="small">라이선스 {{ c.license_id or '미확인' }} · 버전 {{ c.sha[:10] if c.sha else '미확인' }} ·
+              {{ c.metric_type or '인기도' }} {{ c.popularity if c.popularity is defined and c.popularity is not none else '미확인' }}</span>
+          </li>
+        {% else %}
+          {% for url in plan.candidate_urls %}<li>{{ url }}</li>
+          {% else %}<li>승인 후 기본 후보의 출처와 라이선스를 확인합니다.</li>{% endfor %}
+        {% endfor %}
+      </ul>
+      <p class="small">인기도는 탐색에만 씁니다. 사용 권한이 불분명한 후보는 제외합니다.</p>
+      {{ warnings() }}
+      <details id="edit"><summary>목표와 계획 수정</summary>
+        <p class="small">변경한 계획은 새 실험으로 저장됩니다. 기존 계획은 실행하지 않습니다.</p>
+        {{ fields() }}
+      </details>
+    {% endif %}
+  </section>
+
+  <aside>
+    <section class="paper summary">
+      <div class="eyebrow">{{ '체험 조건' if trial else '실험 조건' }}</div>
+      <h2>{{ '원본 1개 × 문서 2개' if trial else '개발 3문제 · 최종 4문제' }}</h2>
+      <p>숫자·URL·인용과 제한 조건이 남았는지 검사하고, 의미와 읽기 쉬운 정도를 익명으로 평가합니다.</p>
+      <dl class="spec">
+        {% if plan %}
+          <dt>공급자</dt><dd>{{ providers[plan.provider] }}</dd>
+          {% if plan.model_id %}<dt>모델</dt><dd>{{ plan.model_id }}</dd>{% endif %}
+          <dt>도구 설명</dt><dd>{{ '자세히' if plan.description == 'detailed' else '짧게' }}</dd>
+          <dt>개선안</dt><dd>{{ '포함' if plan.improve else '제외' }}</dd>
+        {% endif %}
+        {% if trial %}<dt>익명 판정</dt><dd>최대 4회</dd><dt>방문자당 체험</dt><dd>{{ trial_limit }}회</dd>{% endif %}
+        <dt>작업 / 전체 상한</dt><dd>{{ plan.limits.max_tasks if plan else 4 if trial else 38 }} / {{ plan.limits.max_calls if plan else 16 }}회</dd>
+        <dt>최대 시간</dt><dd>20분</dd>
+        <dt>추가 비용 상한</dt><dd>$0</dd>
+      </dl>
+      <p class="small">{{ '무료 범위가 확인된 Gemini만 사용합니다.' if trial else '로컬 구독 CLI의 추가 결제와 실행 격리 여부를 먼저 확인해야 합니다.' }}</p>
+    </section>
+    {% if snap %}
+      <section class="consent">
+        <h2>외부 전송 범위</h2>
+        <p>공개 후보 조회에 검색어와 주소를, {{ providers[plan.provider] }}에 목표·문제·스킬 텍스트와 평가할 출력을 보냅니다. 스킬을 설치하거나 명령을 실행하지 않습니다.</p>
+        {{ action("approve", "계획을 승인하고 실행", "primary wide") }}
+        {{ action("cancel", "이 계획 취소", "text wide") }}
+      </section>
+    {% else %}
+      <p class="small footnote">기술 문서 편집 이외의 능력은 검증하지 않습니다. 스킬 설치와 스크립트 실행은 하지 않습니다.</p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

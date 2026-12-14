@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}결과 검토{% endblock %}
+{% block content %}
+{% set partial = snap.state in ["BUDGET_EXHAUSTED", "CANCELLED", "FAILED"] %}
+{% set choice = data.recommendation or "hold" %}
+{% set winner = (data.ranking or [])|selectattr("variant_id", "eq", choice)|first %}
+<div class="toolbar">
+  <div>
+    <div class="eyebrow">{{ states[snap.state] }}{% if partial %} · 부분 보고서{% endif %} · {{ '제한 체험' if trial else '로컬 실험' }}</div>
+    <h1>{% if choice == "hold" %}판단 보류{% else %}추천: {{ winner.name if winner else choice }}{% endif %}</h1>
+    <p class="lead">{{ data.reason or "추천에 필요한 근거가 부족합니다." }}</p>
+  </div>
+  <a href="/" class="button">새 실험</a>
+</div>
+{{ warnings() }}
+{{ counters() }}
+<div class="layout">
+  <section class="paper">
+    <h2>후보별 결과</h2>
+    <p class="small">{{ plan.goal }}</p>
+    {% if data.ranking %}
+    <table>
+      <thead><tr><th>후보</th><th>통과 / 판정</th><th>미판정</th><th>가독성</th><th>작업 비용</th></tr></thead>
+      <tbody>
+        {% for r in data.ranking %}
+        <tr {% if choice == r.variant_id %}class="winner"{% endif %}>
+          <th>{{ r.name or r.variant_id }}</th>
+          <td>{{ r.passed }} / {{ r.total - r.unknown }}</td>
+          <td>{{ r.unknown }}</td><td>{{ r.mean_readability|round(2) if r.mean_readability is number else '미판정' }}</td>
+          <td>{{ cost(r.task_cost_usd) if r.task_cost_usd is number else '미확인' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p>비교할 수 있는 판정이 아직 없습니다.</p>{% endif %}
+    {% if data.changes or data.revisions %}
+      <h3>원본 대비 변경</h3>
+      {% if data.changes %}<p>{{ data.changes }}</p>{% endif %}
+      {% for rev in data.revisions or [] %}
+        {% if rev is mapping %}<p><strong>{{ rev.variant_id }}</strong> {{ rev.reason or rev.summary }}</p>
+        {% else %}<p>{{ rev }}</p>{% endif %}
+      {% endfor %}
+    {% endif %}
+    <p class="small">미판정은 통과율에서 제외합니다. 가독성은 5점 만점 평균입니다. {{ '두 문제로 진행한 체험 결과이며 전체 검증이 아닙니다.' if trial else '이 모델과 소수의 기술 문서에 한정된 결과입니다.' }}</p>
+    <h2>실제 출력과 평가 근거</h2>
+    <div id="outputs">
+      {% for o in data.outputs %}
+        <details>
+          <summary><span class="chip {{ 'success' if o.passed else 'failed' if o.passed is false else '' }}">{{ '통과' if o.passed else '위반' if o.passed is false else '미판정' }}</span>
+            {{ {"dev":"개발", "final":"최종"}.get(o.split, o.split) }} · {{ o.case_id }} · {{ o.variant_id }}</summary>
+          {% if o.source %}<h3>원문</h3><pre>{{ o.source }}</pre>{% endif %}
+          <h3>출력</h3><pre>{{ o.output or '출력 없음' }}</pre>
+          {% if o.evidence or not o.criteria %}
+            <h3>평가 근거</h3>
+            {% for item in o.evidence %}<p>{{ item }}</p>{% else %}<p>기록 없음</p>{% endfor %}
+          {% endif %}
+          {% if o.criteria %}
+            <section class="criteria">
+              <h3>세부 기준 판정</h3>
+              <ul>
+                {% for item in o.criteria %}
+                  <li>
+                    <p>
+                      <strong>{{ {"must_keep_meaning":"의미 보존", "must_not_add":"추가 금지"}.get(item.category, item.category) }} {{ item.index }}</strong>
+                      <span class="chip {{ 'success' if item.status == '지킴' else 'failed' if item.status == '위반' else '' }}">{{ item.status }}</span>
+                    </p>
+                    <p>{{ item.rule }}</p>
+                    <p class="small">근거: {{ item.evidence }}</p>
+                  </li>
+                {% endfor %}
+              </ul>
+            </section>
+          {% endif %}
+          {% if o.notes %}
+            <section class="advisory">
+              <h3>참고(감점 없음)</h3>
+              <ul>{% for note in o.notes %}<li>{{ note }}</li>{% endfor %}</ul>
+            </section>
+          {% endif %}
+        </details>
+      {% else %}<p>완료된 출력이 없습니다.</p>{% endfor %}
+    </div>
+  </section>
+  <aside>
+    {% if snap.state == "WAITING_REVIEW" %}
+    <section class="paper summary">
+      <h2>최종 선택</h2>
+      <p>추천과 실제 출력을 확인하세요. 선택만 기록하며 자동으로 설치하거나 전송하지 않습니다.</p>
+      {{ action("adopt", "보류 결론 확인" if choice == "hold" else "추천 채택", "primary wide") }}
+      {{ action("reject", "채택하지 않기", "text wide") }}
+    </section>
+    {% elif snap.decision %}
+      <p class="notice">{{ '검토 결론을 확인했습니다.' if snap.decision == 'adopt' else '채택하지 않았습니다.' }}</p>
+    {% endif %}
+    <section class="paper" id="downloads">
+      <h2>파일 다운로드</h2>
+      {% for name in data.artifacts %}
+        <a class="file" download href="/experiments/{{ snap.experiment_id }}/files/{{ name|urlencode }}">{{ name }} <span aria-hidden="true">↓</span></a>
+      {% else %}<p class="small">{{ '최종 검토 후 생성된 파일이 여기에 표시됩니다.' if snap.state == "WAITING_REVIEW" else '내려받을 파일이 없습니다.' }}</p>{% endfor %}
+    </section>
+    {% if data.excluded %}
+    <section class="paper">
+      <h2>제외한 후보</h2>
+      {% for x in data.excluded %}
+        {% if x is mapping %}<p>{{ x.name or x.url }}<br><span class="failure">{{ x.reason or x.error or '처리 권한 미확인' }}</span></p>
+        {% else %}<p>{{ x }}</p>{% endif %}
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% if data.candidates %}
+    <section class="paper">
+      <h2>공개 후보 출처</h2>
+      {% for c in data.candidates %}
+      <p>{% if public_url(c.url) %}<a href="{{ c.url }}" rel="noopener noreferrer" target="_blank">{{ c.name or c.url }}</a>{% else %}{{ c.name }}{% endif %}
+        <br><span class="small">{{ c.license_id or '라이선스 미확인' }} · {{ c.sha[:10] if c.sha else '버전 미확인' }}</span>
+        {% if c.reason %}<br>{{ c.reason }}{% endif %}
+        {% if c.observed_at %}<br><span class="small">확인 시각 {{ c.observed_at }}</span>{% endif %}
+        {% if c.content_sha256 %}<br><span class="small">SHA-256 {{ c.content_sha256 }}</span>{% endif %}
+      </p>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{{ observations() }}
+<details class="paper"><summary>도구 호출 기록 · {{ snap.trace|length }}건</summary>{{ trace() }}</details>
+{% endblock %}

@@ -1,0 +1,1 @@
+"""Skill Fusion web interface."""
