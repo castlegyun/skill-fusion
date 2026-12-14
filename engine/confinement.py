@@ -26,8 +26,8 @@ def _check_cwd(cwd: Path) -> Path:
 
 
 def run_cli(argv: list[str], *, cwd: Path, env: dict[str, str], input: bytes,
-            timeout: float) -> subprocess.CompletedProcess[bytes]:
-    """Launch only one of the two fixed, tool-disabled command templates."""
+            timeout: float, allow_dev_append=False) -> subprocess.CompletedProcess[bytes]:
+    """Launch only a fixed, tool-disabled native CLI template."""
     from .providers import DEFAULT_MODELS, build_cli
 
     if (os.getenv("SKILL_FUSION_ALLOW_NATIVE_CACHE") != "1"
@@ -39,8 +39,9 @@ def run_cli(argv: list[str], *, cwd: Path, env: dict[str, str], input: bytes,
     if not argv or argv[0] not in {"claude", "codex"} or not 0 < timeout <= 1200:
         raise PermissionError("Unsupported CLI request.")
     provider = argv[0] + "_cli"
+    permit_append = allow_dev_append and provider == "claude_cli"
     if (os.getenv(provider.upper() + "_VERIFIED") != "1"
-            or argv != build_cli(provider, DEFAULT_MODELS[provider], cwd)):
+            or argv != build_cli(provider, DEFAULT_MODELS[provider], cwd, append_no_tools=permit_append)):
         raise PermissionError("A verified, pinned provider is required.")
     if any(any(a in t for a in "\x00\r\n&|><%!^") for t in argv):
         raise PermissionError("Unsafe shell metacharacters in CLI options.")

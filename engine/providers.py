@@ -14,10 +14,12 @@ import stat
 import subprocess
 from tempfile import TemporaryDirectory
 from time import monotonic
+from typing import Callable
 
 import httpx
 
-from .schemas import Error, ModelRequest, ModelResult, Usage
+from .claude_diagnostics import claude_summary
+from .schemas import ClaudeResponseDiagnostic, Error, ModelRequest, ModelResult, Usage
 
 ROOT = Path(__file__).absolute().parents[1]
 DEFAULT_MODELS = {"claude_cli": "claude-haiku-5-5", "codex_cli": "gpt-6.3-astra"}
@@ -30,7 +32,8 @@ _ERRORS = {
     "auth": "모델 인증 또는 접근 권한을 확인하세요.",
     "rate_limit": "모델 사용 한도에 도달했습니다. 한도 회복 후 재개하세요.",
     "provider_unavailable": "모델을 실행할 수 없습니다. 설치 또는 서비스 상태를 확인하세요.",
-    "tool_use_detected": "모델 출력에 도구 호출 흔적이 있어 실험에서 제외했습니다.",
+    "tool_use_detected": "모델 응답에서 구조화된 도구 신호가 보여 실험에서 제외했습니다.",
+    "turn_count_unverified": "한 번의 모델 응답인지 확인할 수 없어 미판정으로 남겼습니다.",
     "schema": "입력 형식 또는 모델의 최종 응답이 허용 범위를 벗어났습니다.",
     "timeout": "모델 응답이 제한 시간을 넘었습니다. 전송 여부를 확인하세요.",
 }
@@ -44,18 +47,23 @@ def failure(code: str, *, unknown=False, retryable=False, usage=None) -> ModelRe
     )
 
 
-def build_cli(provider: str, model_id: str, cwd: Path) -> list[str]:
+def build_cli(provider: str, model_id: str, cwd: Path, *, append_no_tools=False) -> list[str]:
     """Static argv only. Never put prompt text, API keys or secrets in argv."""
     if provider not in DEFAULT_MODELS or not _MODEL.fullmatch(model_id):
         raise ValueError("invalid CLI or model ID")
     if provider == "claude_cli":
-        return [
+        argv = [
             "claude", "-p", "--setting-sources", "project", "--output-format", "json",
             "--model", model_id, "--safe-mode", "--no-session-persistence", "--tools", "",
             "--strict-mcp-config", "--system-prompt-snapshot", "off", "--permission-prompts",
             "none", "--disallowedTools", "Bash", "Read", "Write", "Edit", "Glob", "Grep",
             "WebFetch", "WebSearch", "Agent", "mcp__*",
         ]
+        if append_no_tools:
+            argv.extend(["--append-system-prompt", "도구를 쓰지 말고 편집한 글만 출력"])
+        return argv
+    if append_no_tools:
+        raise ValueError("Claude dev diagnostic only")
     scratch = (cwd.parent / "local").as_posix()
     options = [
         "features.shell_tool=false", "features.view_image=false", "features.multi_agent=false",
@@ -137,6 +145,8 @@ def _tool_trace(data) -> bool:
                 "mcp_tool_use", "mcp_tool_result", "code_execution", "custom_tool_call",
                 "mcp_tool_call", "tool_call", "web_search_call", "computer_call"):
         return True
+    if data.get("stop_reason") in ("tool_use", "tool_calls"):
+        return True
     if any(data.get(k) for k in (
         "tool_calls", "tool_use_id", "permission_denials", "web_search_requests",
         "tool_call", "tools_used", "toolCalls", "tool_use", "function_call",
@@ -171,8 +181,8 @@ def _claude(raw: bytes, cap: int) -> ModelResult:
         return _cli_error(raw)
     if data.get("type") != "result" or data.get("subtype") != "success":
         return failure("schema")
-    if data.get("num_turns", 1) != 1:
-        return failure("tool_use_detected")
+    if type(data.get("num_turns")) is not int or data["num_turns"] != 1:
+        return failure("turn_count_unverified")
     counters = data.get("usage", {})
     inputs = _count(counters, "input_tokens")
     if inputs is not None:
@@ -209,7 +219,8 @@ def _codex(raw: bytes, cap: int) -> ModelResult:
     return _final(text, usage, cap)
 
 
-def _cli(req: ModelRequest) -> ModelResult:
+def _cli(req: ModelRequest, *, claude_observer: Callable[[dict], None] | None = None,
+         claude_fixture: str | None = None, append_no_tools=False) -> ModelResult:
     if (os.getenv("RENDER") or os.getenv("SKILL_FUSION_DEPLOYED") == "1"
             or os.getenv("SKILL_FUSION_LOCAL_CLI") != "1"
             or os.getenv(f"{req.provider.upper()}_VERIFIED") != "1"):
@@ -232,8 +243,10 @@ def _cli(req: ModelRequest) -> ModelResult:
         scratch.mkdir()
         try:
             completed = run_cli(
-                build_cli(req.provider, model, cwd), cwd=cwd, env=_env(req, scratch),
+                build_cli(req.provider, model, cwd, append_no_tools=append_no_tools),
+                cwd=cwd, env=_env(req, scratch),
                 input=req.prompt.encode("utf-8"), timeout=req.timeout_s,
+                **({"allow_dev_append": True} if append_no_tools else {}),
             )
         except PermissionError:
             return failure("isolation_unverified")
@@ -242,12 +255,24 @@ def _cli(req: ModelRequest) -> ModelResult:
         except subprocess.TimeoutExpired:
             return failure("timeout", unknown=True)
         stdout, stderr = completed.stdout or b"", completed.stderr or b""
-        if _stream_tool_trace(stdout) or _stream_tool_trace(stderr):
-            return failure("tool_use_detected")
-        if completed.returncode:
-            return _cli_error(stderr + b"\n" + stdout)
-        parse = _claude if req.provider == "claude_cli" else _codex
-        return parse(stdout, req.max_output_tokens)
+        structured = _stream_tool_trace(stdout) or _stream_tool_trace(stderr)
+        if structured:
+            result = failure("tool_use_detected")
+        elif completed.returncode:
+            result = _cli_error(stderr + b"\n" + stdout)
+        else:
+            parse = _claude if req.provider == "claude_cli" else _codex
+            result = parse(stdout, req.max_output_tokens)
+        if claude_observer is not None or (req.provider == "claude_cli" and req.role == "edit"
+                                            and result.status != "success"):
+            summary = claude_summary(stdout, tool_trace=structured, fixture=claude_fixture)
+            if req.role == "edit" and result.status != "success":
+                result.claude_diagnostic = ClaudeResponseDiagnostic(**{
+                    k: summary[k] for k in ClaudeResponseDiagnostic.model_fields
+                })
+            if claude_observer is not None:
+                claude_observer(summary)
+        return result
 
 
 def gemini_trial_ready() -> bool:
@@ -306,16 +331,22 @@ def _gemini(req: ModelRequest) -> ModelResult:
     return _final(text, usage, req.max_output_tokens)
 
 
-def invoke(req: ModelRequest) -> ModelResult:
-    """One attempt. Unknown means do not retry until a human checks the send."""
+def invoke(req: ModelRequest, *, claude_observer: Callable[[dict], None] | None = None,
+           claude_fixture: str | None = None, append_no_tools=False) -> ModelResult:
+    """One attempt. Only the explicit local d2 helper requests a masked trace."""
     start = monotonic()
     try:
         if not req.approved:
             result = failure("consent_required")
+        elif (claude_observer is not None or claude_fixture is not None or append_no_tools) and (
+            req.provider != "claude_cli" or req.role != "edit" or claude_observer is None
+        ):
+            result = failure("schema")
         elif req.provider == "gemini":
             result = _gemini(req)
         else:
-            result = _cli(req)
+            result = _cli(req, claude_observer=claude_observer, claude_fixture=claude_fixture,
+                          append_no_tools=append_no_tools)
     except (httpx.TimeoutException, TimeoutError):
         result = failure("timeout", unknown=True)
     except httpx.ConnectError:

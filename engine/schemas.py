@@ -81,8 +81,20 @@ class ModelRequest(Wire):
     approved: bool = False
 
 
+class ClaudeResponseDiagnostic(Wire):
+    """Allowed protocol fields only; no paths, tool args, answer text, or reasoning."""
+    num_turns: int | None = Field(None, ge=0, lt=1000)
+    stop_reason: Literal["end_turn", "stop_sequence", "max_tokens", "tool_use", "pause_turn",
+                         "refusal", "model_context_window_exceeded", "stop"] | None = None
+    permission_denials: list[Literal["Bash", "Read", "Write", "Edit", "Glob", "Grep",
+                                     "WebFetch", "WebSearch", "Agent", "MCP", "unknown"]] | None = Field(None, max_length=32)
+    permission_denials_total: int | None = Field(None, ge=0)
+    structured_tool_trace: bool | None = None
+
+
 class ModelResult(Reply):
     output: str = ""
+    claude_diagnostic: ClaudeResponseDiagnostic | None = None
 
 
 Invoke = Callable[[ModelRequest], ModelResult]

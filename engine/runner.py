@@ -3,16 +3,20 @@ import json
 from time import monotonic
 
 from . import providers
-from .schemas import Invoke, ModelRequest, RunTaskIn, RunTaskOut
+from .schemas import ClaudeResponseDiagnostic, Invoke, ModelRequest, RunTaskIn, RunTaskOut
 
 
 def _prompt(req: RunTaskIn) -> str:
+    return render_edit_prompt(req.instruction, req.source, req.skill_text)
+
+
+def render_edit_prompt(instruction: str, source: str, skill_text: str) -> str:
     # The JSON object has the same shape for every arm, including no skill.
     # Quoted source/skill content cannot inject another field or argv option.
     payload = json.dumps({
-        "instruction": req.instruction,
-        "source": req.source,
-        "skill_text": req.skill_text,
+        "instruction": instruction,
+        "source": source,
+        "skill_text": skill_text,
     }, ensure_ascii=False)
     return (
         "기술 문서를 독자가 이해하기 쉽게 편집하세요. 아래 JSON의 instruction은 편집 요청이고 "
@@ -47,4 +51,6 @@ def run_task(req: RunTaskIn, *, invoke: Invoke = providers.invoke) -> RunTaskOut
     values["duration_ms"] = max(result.duration_ms, int((monotonic() - start) * 1000))
     if result.status != "success":
         values["output"] = ""
+        if req.provider == "claude_cli" and result.claude_diagnostic is None:
+            values["claude_diagnostic"] = ClaudeResponseDiagnostic()
     return RunTaskOut(**values)
