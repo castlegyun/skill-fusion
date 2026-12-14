@@ -1,6 +1,8 @@
 """Decision policy. Model outputs are proposals, never executable instructions."""
 from __future__ import annotations
 
+from engine.providers import cli_cap
+
 import json
 from hashlib import sha256
 from typing import Any
@@ -27,7 +29,7 @@ def plan_request(plan: Plan, timeout: float) -> ModelRequest:
         '"reason":"짧은 한국어 근거"}.\n' + compact(details)
     )
     return ModelRequest(role="plan", provider=plan.provider, model_id=plan.model_id,
-                        prompt=prompt, approved=True, max_output_tokens=1024, timeout_s=timeout)
+                        prompt=prompt, approved=True, max_output_tokens=cli_cap(plan.provider, 1024), timeout_s=timeout)
 
 
 def proposal(reply: ModelResult, *, pinned: bool) -> dict:
@@ -73,7 +75,7 @@ def optimization_request(s: Snapshot, timeout: float) -> ModelRequest:
         "출력하라. 앞뒤 설명이나 코드 펜스는 넣지 마라.\n" + compact(payload)
     )
     return ModelRequest(provider=s.plan.provider, model_id=s.plan.model_id, role="optimize",
-                        prompt=prompt, max_output_tokens=2048, timeout_s=timeout, approved=s.approved)
+                        prompt=prompt, max_output_tokens=cli_cap(s.plan.provider, 2048), timeout_s=timeout, approved=s.approved)
 
 
 def needs_revision(s: Snapshot, round_no: int) -> tuple[bool, str]:

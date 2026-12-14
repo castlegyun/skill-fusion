@@ -80,7 +80,7 @@
     {% elif live.tool == "plan" %}지금까지 결과를 보고 다음에 할 일을 정하는 중
     {% elif live.tool == "optimize" %}떨어진 항목을 보완한 개선 스킬을 만드는 중
     {% else %}{{ TOOL.get(live.tool, live.tool) }} 중{% endif %}
-  {% else %}{% set last = snap.trace|sort(attribute="started_at")|last %}{% if last %}방금 끝남: {{ TOOL.get(last.tool, last.tool) }} · 다음 단계를 준비하는 중{% else %}첫 단계를 준비하는 중{% endif %}{% endif %}
+  {% else %}{% set waiting = (data.outputs or [])|selectattr("judge_status", "eq", "pending")|list|first %}{% if waiting %}{{ doc_label(waiting.case_id) }}의 고친 글을 채점하러 가는 중{% else %}{% set last = snap.trace|sort(attribute="started_at")|last %}{% if last %}방금 끝남: {{ TOOL.get(last.tool, last.tool) }} · 다음 단계를 준비하는 중{% else %}첫 단계를 준비하는 중{% endif %}{% endif %}{% endif %}
 {% endmacro %}
 {% macro board() %}
   {% set ns = namespace(cols=[{"variant_id": "none", "name": "스킬 없이", "kind": "baseline"}], seen=["none"]) %}
@@ -91,23 +91,29 @@
   {% for c in data.candidates or [] %}{% if c.name and c.name not in ns.cols|map(attribute="name")|list and c.status == "success" %}
     {% set ns.cols = ns.cols + [{"variant_id": "pending:" ~ c.name, "name": c.name, "kind": "original"}] %}{% endif %}{% endfor %}
   {% set variants = ns.cols %}
-  {% set cases = data.cases or [] %}
+  {% set live = snap.trace|selectattr("status", "eq", "pending")|selectattr("tool", "eq", "run_task")|list|last %}
+  {% set editing = (live.input_summary or "").split(" · ") if live else [] %}
+  {% set has_final = (data.outputs or [])|selectattr("split", "eq", "final")|list %}
+  {% set cases = (data.cases or [])|selectattr("split", "eq", "dev")|list + ((data.cases or [])|selectattr("split", "eq", "final")|list if has_final or data.frozen else []) %}
   {% if variants and cases %}
   <section class="board" aria-label="문서별 결과">
     <div class="line split"><h2>지금까지 결과</h2>
-      <span class="legend"><i class="pass">통과</i><i class="fail">위반</i><i class="unk">미판정</i><i class="busy">진행 중</i><i class="wait">대기</i></span></div>
+      <span class="legend"><i class="pass">통과</i><i class="fail">위반</i><i class="unk">채점 안 됨</i><i class="busy">진행 중</i><i class="wait">대기</i></span></div>
     <div class="board-scroll"><table>
       <thead><tr><th>문서</th>{% for v in variants %}<th>{{ v.name }}{% if v.kind == 'improved' %}<small>개선안</small>{% endif %}</th>{% endfor %}</tr></thead>
       <tbody>
       {% for c in cases %}
+        {% if loop.first or c.split != loop.previtem.split %}<tr class="split-row"><th colspan="{{ variants|length + 1 }}">{{ '실제 사례 (최종 확인)' if c.split == 'final' else '연습 문서' }}</th></tr>{% endif %}
         <tr><th>{{ doc_label(c.case_id) }}</th>
         {% for v in variants %}
           {% set o = (data.outputs or [])|selectattr("case_id", "eq", c.case_id)|selectattr("variant_id", "eq", v.variant_id)|first %}
-          {% if not o %}<td class="wait">·</td>
+          {% if not o and editing|length >= 2 and editing[0] == c.case_id and editing[1] in (v.name, '무스킬' if v.variant_id == 'none' else v.name) %}<td class="busy">고치는 중</td>
+          {% elif not o %}<td class="wait">·</td>
           {% elif o.judge_status == "pending" %}<td class="busy">채점 중</td>
+          {% elif o.judge_status == "not_run" %}<td class="unk" title="모델이 고친 글을 돌려주지 못했어요">미실행</td>
           {% elif o.passed %}<td class="pass">통과</td>
           {% elif o.passed is false %}<td class="fail">위반</td>
-          {% else %}<td class="unk" title="{{ o.judge_error or o.error or '' }}">미판정</td>{% endif %}
+          {% else %}<td class="unk" title="{{ o.judge_error or o.error or '' }}">채점 안 됨</td>{% endif %}
         {% endfor %}</tr>
       {% endfor %}
       </tbody>
@@ -116,7 +122,7 @@
         {% set judged = rows|selectattr("passed", "ne", none)|list %}
         <td>{{ judged|selectattr("passed")|list|length }} / {{ judged|length }}</td>{% endfor %}</tr></tfoot>
     </table></div>
-    <p class="small">통과 = 숫자·링크·인용·제한 조건을 지켰고, 뜻도 바뀌지 않았다는 뜻입니다. 미판정은 채점이 안 된 칸이라 계산에서 뺍니다.</p>
+    <p class="small">통과 = 숫자·링크·인용·제한 조건을 지켰고, 뜻도 바뀌지 않았다는 뜻입니다. 채점 안 됨·미실행 칸은 통과 계산에서 뺍니다.</p>
   </section>
   {% endif %}
 {% endmacro %}
@@ -127,11 +133,11 @@
   {% if st in ("CREATED", "DISCOVERING") %}{% set at = 0 %}
   {% elif st == "BENCHMARKING" %}{% set at = 1 if outs or (snap.trace|selectattr("tool", "eq", "run_task")|list) else 0 %}
   {% elif st == "OPTIMIZING" %}{% set at = 2 %}
-  {% elif st == "VALIDATING" or data.final_confirmation_pending or has_final %}{% set at = 3 %}
+  {% elif st == "VALIDATING" or data.final_confirmation_pending or has_final or data.frozen %}{% set at = 3 %}
   {% elif st == "PAUSED" %}{% set at = 1 if outs else 0 %}
   {% else %}{% set at = 4 %}{% endif %}
   <ol class="journey">
-    {% set steps = [("스킬 찾기", "공개 스킬과 라이선스 확인"), ("연습 문서로 비교", "스킬 없이 vs 넣고 고친 글 채점"), ("개선안 만들기", "떨어진 항목 보완" if plan.improve else "이번엔 건너뜀"), ("실제 사례로 확인", "고정한 방식으로 한 번만"), ("추천", "쓸지 말지 결론")] %}
+    {% set steps = [("스킬 찾기", "준비된 공개 스킬 확인" if plan.mode == "trial" else "공개 스킬과 라이선스 확인"), ("연습 문서로 비교", "스킬 없이 vs 넣고 고친 글 채점"), ("개선안 만들기", "떨어진 항목 보완" if plan.improve else "이번엔 건너뜀"), ("실제 사례로 확인", "고정한 방식으로 한 번만"), ("추천", "쓸지 말지 결론")] %}
     {% for label, hint in steps if not (plan.mode == "trial" and label in ("개선안 만들기", "실제 사례로 확인")) %}
       {% set i = steps.index((label, hint)) %}
       <li class="{{ 'done' if i < at else 'now' if i == at else '' }}{{ ' skip' if i == 2 and not plan.improve else '' }}"><b>{{ label }}</b><span>{{ hint }}</span></li>
@@ -147,8 +153,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="/static/ui.css?v=4">
-  <script src="/static/ui.js?v=4" defer></script>
+  <link rel="stylesheet" href="/static/ui.css?v=5">
+  <script src="/static/ui.js?v=5" defer></script>
 </head>
 <body>
 {% if trial %}

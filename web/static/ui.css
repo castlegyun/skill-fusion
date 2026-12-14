@@ -237,3 +237,38 @@ footer { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 32px 0 48px; bo
 .advanced { margin-top: 18px }
 .advanced > summary .optional { margin-left: 6px }
 .advanced .pair { margin-top: 10px }
+
+/* round 2 */
+.split-row th { background: var(--soft); font-size: .78rem; color: var(--muted); font-weight: 600; text-align: left }
+.howto { list-style: none; counter-reset: h; padding: 0; margin: 12px 0 14px; display: grid; gap: 10px }
+.howto li { counter-increment: h; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 2px 8px }
+.howto li::before { content: counter(h); grid-row: span 2; width: 24px; height: 24px; border-radius: 99px; background: var(--ink); color: #fff; font: 600 .8rem/24px var(--mono); text-align: center }
+.howto b { font-weight: 600 } .howto span { color: var(--body); font-size: .92rem } .howto em { font-style: normal; font-weight: 600; color: var(--ink) }
+.flow { margin: 18px 0 0; font-size: .88rem; color: var(--body); display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.flow b { font: 600 .72rem/18px var(--mono); width: 18px; height: 18px; text-align: center; border-radius: 99px; background: var(--ink); color: #fff }
+.flow i { font-style: normal; color: var(--muted) }
+.why { margin-top: 8px } .why summary { font-size: .84rem; color: var(--body); font-weight: 500; padding-block: 4px }
+.verdict-hero { position: relative; margin-top: 28px; border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; background: #fff }
+.verdict-hero.go { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok) }
+.verdict-hero.hold { border-color: #e6c46a; box-shadow: inset 4px 0 0 #e6c46a }
+.verdict-hero h1 { margin-top: 6px; padding-right: 110px }
+.verdict-hero .new { position: absolute; top: 22px; right: 24px }
+.verdict-hero .next { margin-top: 14px; gap: 8px }
+.scoreline { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px }
+.scoreline li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; display: flex; align-items: baseline; gap: 8px; font-size: .9rem; color: var(--body) }
+.scoreline li b { color: var(--ink) } .scoreline .mono { font: 600 1.05rem var(--mono); color: var(--ink) }
+.scoreline li.win { border-color: var(--ok); background: var(--ok-bg) }
+.scoreline em { font-style: normal; font-size: .78rem; color: var(--warn) }
+#outputs .group { margin: 18px 0 6px; font-size: .85rem; color: var(--muted) }
+.doc { border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px; margin-top: 8px }
+.doc > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-block: 10px }
+.doc > summary b { margin-right: 6px }
+.side { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 4px 0 14px }
+.side article { border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0 }
+.side h4 { margin: 0 0 8px; font-size: .92rem; display: flex; gap: 6px; align-items: center; flex-wrap: wrap }
+.side h5 { margin: 8px 0 4px; font-size: .8rem; color: var(--muted) }
+.side pre { font-size: .86rem; max-height: 320px; overflow: auto }
+.criteria { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px }
+.criteria li { display: grid; gap: 2px; font-size: .86rem; border-left: 3px solid var(--ok); padding-left: 8px }
+.criteria li.bad { border-color: var(--bad) } .criteria li.bad b { color: var(--bad) }
+@media (max-width: 540px) { .verdict-hero { padding: 18px } .verdict-hero h1 { padding-right: 0 } .verdict-hero .new { position: static; margin-top: 14px } }

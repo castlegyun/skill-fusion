@@ -16,23 +16,30 @@
 
 {{ stepper() }}
 
-{% if running %}
+{% if running and not watch %}
 <section class="live" role="status" aria-live="polite">
   <span class="pulse" aria-hidden="true"></span>
   <div>
     <strong>{{ now_doing() }}</strong>
-    {% set done = (data.outputs or [])|selectattr("judge_status", "ne", "pending")|list|length %}
-    <p class="small">{{ (snap.elapsed_ms // 60000) }}분 {{ (snap.elapsed_ms // 1000) % 60 }}초 지남 (최대 {{ plan.limits.max_ms // 60000 }}분) · 채점까지 끝난 칸 {{ done }}개 · 호출 {{ snap.calls }}/{{ plan.limits.max_calls }}회</p>
+    {% set judged = (data.outputs or [])|selectattr("passed", "ne", none)|list|length %}
+    {% set missed = (data.outputs or [])|rejectattr("judge_status", "in", ["pending"])|selectattr("passed", "none")|list|length %}
+    <p class="small">{{ (snap.elapsed_ms // 60000) }}분 {{ (snap.elapsed_ms // 1000) % 60 }}초 지남 (최대 {{ plan.limits.max_ms // 60000 }}분) · 판정 끝난 칸 {{ judged }}개{% if missed %} · 채점 안 된 칸 {{ missed }}개{% endif %} · 호출 {{ snap.calls }}/{{ plan.limits.max_calls }}회</p>
     <p class="small">자리를 비우려면 <b>잠시 멈추기</b>를 누르세요. 탭만 닫으면 시간 한도는 계속 줄어듭니다.</p>
   </div>
 </section>
 {% endif %}
 {% if data.reason %}<p class="notice">{{ data.reason }}</p>{% endif %}
-{% if running %}
+{% if running and watch %}
+  <section class="paper decide">
+    <h2>저장된 상태만 보고 있어요</h2>
+    <p>이 화면은 아무것도 실행하지 않아요. 아래 표가 지금까지 저장된 결과입니다.</p>
+    <a class="button primary" href="/experiments/{{ snap.experiment_id }}">이어서 진행하기</a>
+  </section>
+{% elif running %}
   <form id="poll" method="post" action="/experiments/{{ snap.experiment_id }}/step">
     {{ hidden() }}
     <p class="small" id="progress" hidden></p>
-    <a class="button" id="refresh" href="/experiments/{{ snap.experiment_id }}" hidden>상태 다시 확인</a>
+    <a class="button" id="refresh" href="/experiments/{{ snap.experiment_id }}?watch=1" hidden>저장된 상태만 보기 (실행 안 함)</a>
     <noscript>진행하려면 자바스크립트를 켠 뒤 이 페이지를 새로고침하세요.</noscript>
   </form>
 {% else %}

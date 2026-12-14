@@ -80,6 +80,12 @@ def build_cli(provider: str, model_id: str, cwd: Path, *, append_no_tools=False)
     return [*argv, "-"]
 
 
+def cli_cap(provider: str, base: int) -> int:
+    """Claude CLI counts long hidden output; a low cap makes it auto-continue into a
+    second turn, which is then rejected as turn_count_unverified. Others keep base."""
+    return 8192 if provider == "claude_cli" else base
+
+
 def _env(req: ModelRequest, scratch: Path) -> dict[str, str]:
     # Let only the native CLI discover its own normal sign-in. No API keys,
     # cloud profiles, endpoint overrides, proxies, debugging or startup hooks.

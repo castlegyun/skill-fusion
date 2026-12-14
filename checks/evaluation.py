@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, StrictBool, StrictInt, StringConstraints
 
+from engine.providers import cli_cap
 from engine.schemas import (Case, Check, Error, EvaluateIn, Evaluation, FlowError,
                             Invoke, ModelRequest, Wire)
 
@@ -227,7 +228,7 @@ def evaluate_result(req: EvaluateIn, *, invoke: Invoke,
                                prompt=prompt,
                                # CLI verdicts with Korean evidence reach ~1.6k tokens; a lower cap makes
                                # Claude CLI auto-continue (2 turns) and every verdict becomes unverified.
-                               max_output_tokens=1024 if req.provider == "gemini" else 4096,
+                               max_output_tokens=1024 if req.provider == "gemini" else cli_cap(req.provider, 4096),
                                timeout_s=req.timeout_s, approved=req.approved)
     except ValueError:
         return reply(status="failed", error=Error(code="schema", message="평가 입력 형식을 확인해 주세요."))

@@ -156,16 +156,18 @@ def test_result_displays_advisory_and_criteria_without_rescoring(web):
                                        rule="새 주장을 추가하지 않는다", evidence="출처 없는 효과 주장")]))
     page = c.get(PATH)
     assert page.status_code == 200
-    cards = re.findall(r"<details>(.*?)</details>", page.text.split('id="outputs">', 1)[1], flags=re.S)
+    # One card per document; each card shows every condition side by side.
+    body = page.text.split('id="outputs">', 1)[1].split("</section>", 1)[0]
+    cards = body.split('<details class="doc"')[1:]
     assert len(cards) == 2
-    assert 'class="chip success">통과<' in cards[0]
-    assert 'class="chip failed">위반<' in cards[1]
-    for label in ("참고(감점 없음)", "의미 보존 1", "지킴", "&lt;rule&gt;분모를 유지한다",
+    assert 'class="chip success">' in cards[0] and "통과</span>" in cards[0]
+    assert 'class="chip failed">' in cards[1] and "위반</span>" in cards[1]
+    for label in ("참고(감점 없음)", "뜻 지키기 1", "지킴", "&lt;rule&gt;분모를 유지한다",
                   "근거: &lt;evidence&gt;대상 24명 유지", "&lt;advisory&gt;독자에게 낯선 단어"):
         assert label in cards[0]
-    assert all(tag not in cards[0] for tag in ("<rule>", "<evidence>", "<advisory>"))
+    assert all(tag not in body for tag in ("<rule>", "<evidence>", "<advisory>"))
     assert "참고(감점 없음)" not in cards[1]
-    for label in ("추가 금지 1", "새 주장을 추가하지 않는다", "근거: 출처 없는 효과 주장"):
+    for label in ("없는 말 넣지 않기 1", "새 주장을 추가하지 않는다", "근거: 출처 없는 효과 주장"):
         assert label in cards[1]
     assert "추천: 스킬 없음" in page.text and "2 / 2" in page.text
 
@@ -249,3 +251,13 @@ def test_render_blueprint_contains_no_credentials():
     assert "EXAONE_API_KEY" not in env
     for key in ["GEMINI_API_KEY", "GEMINI_MODEL", "GEMINI_FREE_VERIFIED"]:
         assert env[key]["sync"] is False and "value" not in env[key]
+
+
+def test_watch_only_view_never_starts_polling(web):
+    c, engine, auth = web
+    c.post("/experiments", data={**auth, "goal": GOAL})
+    running = c.post(PATH + "/approve", data={**auth, "version": 0})
+    assert 'id="poll"' in running.text
+    watch = c.get(PATH + "?watch=1").text
+    assert 'id="poll"' not in watch and "이어서 진행하기" in watch and not engine.calls
+    assert 'href="' + PATH + '?watch=1"' in running.text  # error link opens the read-only view

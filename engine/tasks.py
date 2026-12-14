@@ -1,6 +1,8 @@
 """One observed edit or judgment per checkpoint; no benchmark answer fed to an editor."""
 from __future__ import annotations
 
+from engine.providers import cli_cap
+
 from collections.abc import Callable
 from hashlib import sha256
 from typing import Any
@@ -44,7 +46,7 @@ def work_one(store: Store, s: Snapshot, owner: str, case: Case,
         req = RunTaskIn(
             case_id=case.case_id, variant_id=vid, provider=plan.provider, model_id=plan.model_id,
             source=case.source, instruction=instruction, skill_text=variant["content"],
-            timeout_s=limit, approved=s.approved,
+            timeout_s=limit, approved=s.approved, max_output_tokens=cli_cap(plan.provider, 2048),
         )
         raw = checkpoint(store, s, owner, CallSpec(
             key="edit:" + key, tool="run_task", purpose="같은 편집 요청에서 지침의 효과 측정",

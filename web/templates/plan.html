@@ -55,6 +55,7 @@
       </details>
     {% endif %}
     <p class="small">개인정보나 비밀 키는 입력하지 마세요. 계획을 승인하기 전에는 외부로 보내지 않습니다.{% if trial %} 계획을 만들 때마다 체험 1회가 차감됩니다.{% endif %}</p>
+    {% if not snap %}<p class="flow"><b>1</b> 할 일 한 문장 <i>→</i> <b>2</b> 계획 확인 <i>→</i> <b>3</b> 시작 누르면 비교 ({{ '30초 안팎' if trial else '5~10분' }})</p>{% endif %}
     <button id="plan" class="primary wide">{{ '수정한 계획 다시 보기' if snap else '비교 계획 보기' }}</button>
   </form>
 {% endmacro %}
@@ -74,10 +75,19 @@
     {% if not snap %}
       {{ fields() }}
     {% else %}
-      <h2>비교 대상</h2>
-      <p>{{ data.plan_summary }}</p>
+      <h2>이렇게 비교해요</h2>
+      <ol class="howto">
+        <li><b>스킬 고르기</b><span>{% if trial %}미리 확인해 둔 공개 스킬 plain-language(MIT) 1개를 씁니다.{% elif plan.candidate_urls %}넣은 주소 {{ plan.candidate_urls|length }}개의 원문을 읽고 MIT 라이선스인지 확인해요. 아니면 빼요.{% else %}GitHub에서 목표에 맞는 MIT 스킬을 최대 3개 찾아요.{% endif %}</span></li>
+        <li><b>연습 문서로 비교</b><span>예시 문서 {{ 2 if trial else 3 }}개를 <em>스킬 없이</em> 한 번, <em>스킬 넣고</em> 한 번 고쳐요. 채점하는 AI는 어느 쪽 글인지 모르는 채로 채점해요.</span></li>
+        {% if not trial and plan.improve %}<li><b>개선안 만들기</b><span>조건을 어긴 칸이 있으면 스킬을 보완한 개선안도 만들어 다시 비교해요.</span></li>{% endif %}
+        {% if not trial %}<li><b>실제 사례로 최종 확인</b><span>중간에 한 번 더 확인을 받고, 처음 보는 실제 사례 4개로 비교해요.</span></li>{% endif %}
+        <li><b>결과 보기</b><span>어느 방식이 숫자·링크·인용·뜻을 더 잘 지켰는지 표와 실제 고친 글로 보여 드려요.</span></li>
+      </ol>
+      <p class="small">고치는 AI: {{ providers[plan.provider] }}{% if plan.model_id %} ({{ plan.model_id }}){% endif %} · 채점하는 AI: {{ 'Codex CLI (' ~ plan.control_model_id ~ ')' if plan.control_model_id else providers[plan.provider] }} · 예상 시간 {{ '30초 안팎' if trial else '5~10분' }}</p>
+      <details class="why"><summary>계획 자세히 보기</summary><p class="small">{{ data.plan_summary }}</p></details>
+      <h3>비교할 스킬</h3>
       <ul class="candidates">
-        <li><strong>스킬 없음</strong><span class="small">같은 모델과 문제로 비교하는 기준선</span></li>
+        <li><strong>스킬 없이</strong><span class="small">비교 기준: 스킬을 넣지 않은 같은 AI</span></li>
         {% for c in data.candidates %}
           <li>
             <strong>{{ c.name or '공개 후보' }}</strong>
@@ -88,10 +98,10 @@
           </li>
         {% else %}
           {% for url in plan.candidate_urls %}<li>{{ url }}</li>
-          {% else %}<li>승인 후 기본 후보의 출처와 라이선스를 확인합니다.</li>{% endfor %}
+          {% else %}<li>{{ "체험용으로 미리 확인해 둔 plain-language 스킬을 씁니다." if trial else "시작하면 GitHub에서 찾아 여기에 채워져요." }}</li>{% endfor %}
         {% endfor %}
       </ul>
-      <p class="small">인기도는 탐색에만 씁니다. 사용 권한이 불분명한 후보는 제외합니다.</p>
+      <p class="small">인기도는 찾을 때만 참고하고 채점에는 쓰지 않아요. 사용 권한이 불분명한 스킬은 뺍니다.</p>
       {{ warnings() }}
       <details id="edit"><summary>목표와 계획 수정</summary>
         <p class="small">변경한 계획은 새 실험으로 저장됩니다. 기존 계획은 실행하지 않습니다.</p>
@@ -102,28 +112,31 @@
 
   <aside>
     <section class="paper summary">
-      <div class="eyebrow">{{ '체험 조건' if trial else '실험 조건' }}</div>
-      <h2>{{ '원본 1개 × 문서 2개' if trial else '개발 3문제 · 최종 4문제' }}</h2>
-      <p>숫자·URL·인용과 제한 조건이 남았는지 검사하고, 의미와 읽기 쉬운 정도를 익명으로 평가합니다.</p>
+      <div class="eyebrow">{{ '체험 한 번에' if trial else '한 번 비교할 때' }}</div>
+      <h2>{{ '예시 문서 2개로 비교' if trial else '예시 문서 3개 + 실제 사례 4개' }}</h2>
+      <p>고친 글마다 숫자·링크·인용·제한 조건이 그대로 남았는지 기계로 검사하고, 뜻이 바뀌지 않았는지는 어느 쪽 글인지 가린 AI가 채점합니다.</p>
       <dl class="spec">
         {% if plan %}
-          <dt>공급자</dt><dd>{{ providers[plan.provider] }}</dd>
-          {% if plan.model_id %}<dt>모델</dt><dd>{{ plan.model_id }}</dd>{% endif %}
-          <dt>도구 설명</dt><dd>{{ '자세히' if plan.description == 'detailed' else '짧게' }}</dd>
-          <dt>개선안</dt><dd>{{ '포함' if plan.improve else '제외' }}</dd>
+          <dt>고치는 AI</dt><dd>{{ providers[plan.provider] }}{% if plan.model_id %}<br>{{ plan.model_id }}{% endif %}</dd>
+          <dt>개선안 시도</dt><dd>{{ '함' if plan.improve else '안 함' }}</dd>
         {% endif %}
-        {% if trial %}<dt>익명 판정</dt><dd>최대 4회</dd><dt>방문자당 체험</dt><dd>{{ trial_limit }}회</dd>{% endif %}
-        <dt>작업 / 전체 상한</dt><dd>{{ plan.limits.max_tasks if plan else 4 if trial else 38 }} / {{ plan.limits.max_calls if plan else 16 if trial else 100 }}회</dd>
-        <dt>최대 시간</dt><dd>20분</dd>
-        <dt>추가 비용 상한</dt><dd>$0</dd>
+        {% if trial %}<dt>방문자당 체험</dt><dd>{{ trial_limit }}회</dd>{% endif %}
+        <dt>걸리는 시간</dt><dd>{{ '30초 안팎' if trial else '5~10분 (최대 20분)' }}</dd>
+        <dt>AI 호출 최대</dt><dd>{{ plan.limits.max_calls if plan else 16 if trial else 100 }}회</dd>
+        <dt>추가 비용</dt><dd>0원</dd>
       </dl>
-      <p class="small">{{ '무료 범위가 확인된 Gemini만 사용합니다.' if trial else '로컬 구독 CLI의 추가 결제와 실행 격리 여부를 먼저 확인해야 합니다.' }}</p>
+      <p class="small">{{ '무료 범위가 확인된 Gemini만 씁니다.' if trial else '내 PC에 로그인된 Claude·Codex 구독으로 돌립니다. 구독 사용량이 듭니다.' }}</p>
     </section>
     {% if snap %}
       <section class="consent">
-        <h2>외부 전송 범위</h2>
-        <p>공개 후보 조회에 검색어와 주소를, {{ providers[plan.provider] }}에 목표·문제·스킬 텍스트와 평가할 출력을 보냅니다. 스킬을 설치하거나 명령을 실행하지 않습니다.</p>
-        {{ action("approve", "계획을 승인하고 실행", "primary wide") }}
+        <h2>시작하면 보내는 것</h2>
+        {% if trial %}
+        <p>GitHub에서 정해 둔 공개 스킬 주소 1개를 읽고, Google Gemini에 목표·예시 문서·스킬 글·고친 글을 보내 고치고 채점합니다. 민감한 내용은 넣지 마세요.</p>
+        {% else %}
+        <p>{{ 'GitHub에 검색어를 보내 스킬을 찾고, ' if not plan.candidate_urls else 'GitHub에서 넣은 주소를 읽고, ' }}{{ providers[plan.provider] }}{{ '와 Codex CLI' if plan.control_model_id else '' }}에 목표·예시 문서·스킬 글·고친 글을 보내 고치고 채점합니다.</p>
+        {% endif %}
+        <p class="small">스킬을 설치하거나 그 안의 명령을 실행하지 않아요.</p>
+        {{ action("approve", "이 계획으로 비교 시작", "primary wide") }}
         {{ action("cancel", "이 계획 취소", "text wide") }}
       </section>
     {% else %}

@@ -152,7 +152,7 @@ def create_app(service=None, *, trial=None) -> FastAPI:
             transient=not getenv("SECRET_KEY"), public_url=public_url,
             trial_limit=getenv("TRIAL_MAX_RUNS_PER_VISITOR", "3"),
             running=bool(snap and snap.state in RUNNING),
-            plan=snap.plan if snap else None, data=snap.data if snap else {}, **extra,
+            plan=snap.plan if snap else None, data=snap.data if snap else {}, **({"watch": False} | extra),
         )
         return templates.TemplateResponse(request=request, name=name + ".html",
                                           context=context, status_code=status)
@@ -204,7 +204,7 @@ def create_app(service=None, *, trial=None) -> FastAPI:
             screen = "run"
         else:
             screen = "result"
-        return page(request, screen, snap=snap)
+        return page(request, screen, snap=snap, watch=request.query_params.get("watch") == "1")
 
     @app.post("/experiments/{eid}/{action}")
     def transition(request: Request, eid: str, action: str, form=Depends(checked_form)):
