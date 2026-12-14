@@ -275,5 +275,6 @@ def test_stopped_run_says_what_happened_and_what_to_do(web):
     stuck = c.get(PATH).text
     assert "AI 응답을 받지 못해 멈췄어요" in stuck and "지금 상태" in stuck and "할 일" in stuck
     assert "연습 문서 1의" in stuck and "응답 없음" in stuck and "채점 중" not in stuck
+    assert "AI 서비스의 일시 오류일 수 있어요" in stuck and "무료 Gemini" not in stuck  # local wording
     done = c.post(PATH + "/acknowledge_unknown", data={**auth, "key": "j", "confirm": "1"}).text
     assert "잠시 멈춰 있어요" in done and "이어서 실행" in done and "지금 상태" in done

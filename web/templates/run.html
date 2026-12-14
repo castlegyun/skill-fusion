@@ -59,7 +59,7 @@
   {% for item in unresolved %}
     {% set part = (item.input_summary or "").split(" · ")[0] %}
     <section class="status-box stuck">
-      <p class="state"><b>지금 상태</b> {{ doc_label(part) if part else "한 단계" }}의 <b>{{ TOOL.get(item.tool, item.tool) }}</b> 요청에 AI가 답을 주지 않았어요. AI 서비스(예: Gemini)의 일시 오류일 수 있어요. 같은 요청이 두 번 나가지 않도록 여기서 멈췄습니다. 지금까지 결과는 저장돼 있어요.</p>
+      <p class="state"><b>지금 상태</b> {{ doc_label(part) if part else "한 단계" }}의 <b>{{ TOOL.get(item.tool, item.tool) }}</b> 요청에 AI가 답을 주지 않았어요. {% if trial %}체험판은 무료 Gemini를 써서, 사용자가 몰리거나 무료 한도에 닿으면 이렇게 답이 끊길 수 있어요(서비스 고장이 아니에요).{% else %}AI 서비스의 일시 오류일 수 있어요.{% endif %} 같은 요청이 두 번 나가지 않도록 여기서 멈췄습니다. 지금까지 결과는 저장돼 있어요.</p>
       <p class="todo"><b>할 일</b> ① 아래에서 이 칸을 건너뛰고 ② 위의 <b>이어서 실행</b>을 누르세요. 건너뛴 칸은 "채점 안 됨"으로 남고, 빈칸이 있으면 마지막에 추천을 보류할 수 있어요.</p>
       <form method="post" action="/experiments/{{ snap.experiment_id }}/acknowledge_unknown">
         {{ hidden() }}<input type="hidden" name="key" value="{{ item.key }}">
