@@ -20,7 +20,7 @@ import httpx
 from .schemas import Error, ModelRequest, ModelResult, Usage
 
 ROOT = Path(__file__).absolute().parents[1]
-DEFAULT_MODELS = {"claude_cli": "claude-opus-5-5", "codex_cli": "gpt-6.3-astra"}
+DEFAULT_MODELS = {"claude_cli": "claude-haiku-5-5", "codex_cli": "gpt-6.3-astra"}
 _MODEL = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
 _ERRORS = {
     "consent_required": "외부 모델로 보내기 전에 실험 계획 승인이 필요합니다.",

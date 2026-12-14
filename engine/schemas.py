@@ -236,6 +236,8 @@ class Plan(Wire):
     description: Literal["detailed", "short"] = "detailed"
     improve: bool = True
     mode: Literal["full", "dev", "trial"] = "full"
+    # Explicit local opt-in. Never route a judge/plan to a second CLI silently.
+    control_model_id: Literal["gpt-6.3-astra"] | None = None
     limits: Limits = Field(default_factory=Limits)
 
     @model_validator(mode="after")
@@ -246,7 +248,7 @@ class Plan(Wire):
             raise ValueError("Candidate URL too long.")
         if (self.provider == "gemini") != (self.mode == "trial"):
             raise ValueError("Use Gemini only in trial mode and CLI only in local modes.")
-        if self.mode == "trial" and (len(self.candidate_urls) > 1 or self.improve):
+        if self.mode == "trial" and (len(self.candidate_urls) > 1 or self.improve or self.control_model_id):
             raise ValueError("Trial supports one public candidate and no optimization.")
         return self
 

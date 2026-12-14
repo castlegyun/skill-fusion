@@ -31,6 +31,7 @@
           </select>
         </div>
       </div>
+      <label class="check"><input type="checkbox" id="fixed_control" name="fixed_control" {% if plan and plan.control_model_id %}checked{% endif %}>계획·익명 판정·개선만 Codex로 고정 (Claude 편집 시 두 공급자 사용)</label>
       <label class="check"><input type="checkbox" id="improve" name="improve" {% if not plan or plan.improve %}checked{% endif %}>원본의 약점을 찾으면 개선안도 비교</label>
       <details>
         <summary>실행 한도 조정</summary>

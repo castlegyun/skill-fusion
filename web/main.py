@@ -51,7 +51,8 @@ def parse_plan(form, trial: bool) -> Plan:
         raise FlowError("URL", "쿼리나 인증 정보가 없는 공개 GitHub 또는 Skills.sh HTTPS 주소를 입력하세요.", 422)
     provider = form.get("provider", "gemini" if trial else "codex_cli")
     improve = form.get("improve", "") in {"on", "1", "true"}
-    if trial and (provider != "gemini" or improve or form.get("mode", "trial") != "trial"):
+    fixed = form.get("fixed_control") in {"on", "true", "1"}
+    if trial and (provider != "gemini" or improve or fixed or form.get("mode", "trial") != "trial"):
         raise FlowError("TRIAL", "체험에서는 Gemini로 원본 한 개만 비교할 수 있습니다.", 422)
     try:
         limits = Limits(max_tasks=4, max_calls=16) if trial else Limits(
@@ -59,6 +60,7 @@ def parse_plan(form, trial: bool) -> Plan:
         )
         return Plan(goal=form.get("goal", "").strip(), provider=provider,
                     candidate_urls=urls, improve=improve, limits=limits,
+                    control_model_id="gpt-6.3-astra" if fixed else None,
                     mode="trial" if trial else "full",
                     model_id=getenv("GEMINI_MODEL", "").strip() if trial else "",
                     description=form.get("description", "detailed"))
@@ -105,7 +107,11 @@ def create_app(service=None, *, trial=None) -> FastAPI:
             if render and not database.startswith(("postgresql://", "postgresql+psycopg://")):
                 raise RuntimeError("Set DATABASE_URL to the Supabase Postgres connection URL.")
             app.state.service = Service(database, trial=trial)
-        yield
+        try:
+            yield
+        finally:
+            if service is None:
+                app.state.service.close()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.service = service
