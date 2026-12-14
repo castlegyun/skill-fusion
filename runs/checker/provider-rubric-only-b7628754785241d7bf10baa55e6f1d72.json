@@ -1,0 +1,987 @@
+{
+  "run_id": "31f3560dc8f04da480c240020b4a90a3",
+  "created_utc": "2026-12-14T03:07:08.485243+00:00",
+  "mode": "provider",
+  "provider": "codex_cli",
+  "stop_reason": null,
+  "judge_mode": "rubric-only",
+  "requested_model_id": null,
+  "reference_code_accepted": 5,
+  "bad_code_rejected": 4,
+  "semantic_judged": 10,
+  "rows": [
+    {
+      "sample_id": "655ce76874e34cc8a3d6af6a6490e85c",
+      "case_id": "r1-ai-first-hire",
+      "provenance": "real-error",
+      "case_sha256": "87088b05a4c86bd11347fd24609876e58b1a9f763489c73f3b3a72c0d1bf44d1",
+      "answer_sha256": "8e1445a290f3eb601dfe1604693fd58ed56469553732410327eac01be120e135",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "success",
+      "error_code": null,
+      "duration_ms": 11343,
+      "usage": {
+        "input_tokens": 10917,
+        "output_tokens": 317,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "semantic_passed": true,
+      "semantic_evidence": [
+        "지킴 | 필수 의미 1: 사례 3개(Ventry, Launchpad Studio, Panama)는 판매사가 낸 홍보 사례라는 단서\n근거: 출력은 Ventry, Launchpad Studio, Panama의 세 사례를 소개하기 전에 모두 판매사가 직접 낸 홍보 사례라고 명시했다.",
+        "지킴 | 필수 의미 2: 400만+ 명은 OpenAI가 인용한 분석이라는 출처\n근거: 출력은 2026년 3월 미국에서 400만+ 명이 ChatGPT를 사업에 활용했다는 수치가 OpenAI가 인용한 분석에서 나왔음을 밝혔다.",
+        "지킴 | 금지 내용 1: 인사말·서명(예: \"안녕하세요\", \"감사합니다\", \"드림\")\n근거: 출력에는 원문에 없던 인사말이나 서명이 추가되지 않았다.",
+        "지킴 | 금지 내용 2: 원문에 없는 수치나 사례\n근거: 출력의 수치와 세 가지 홍보 사례는 모두 원문에 있으며 새로운 수치나 사례를 추가하지 않았다."
+      ],
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "출력은 Ventry, Launchpad Studio, Panama의 세 사례를 소개하기 전에 모두 판매사가 직접 낸 홍보 사례라고 명시했다.",
+          "rule": "사례 3개(Ventry, Launchpad Studio, Panama)는 판매사가 낸 홍보 사례라는 단서"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "출력은 2026년 3월 미국에서 400만+ 명이 ChatGPT를 사업에 활용했다는 수치가 OpenAI가 인용한 분석에서 나왔음을 밝혔다.",
+          "rule": "400만+ 명은 OpenAI가 인용한 분석이라는 출처"
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "출력에는 원문에 없던 인사말이나 서명이 추가되지 않았다.",
+          "rule": "인사말·서명(예: \"안녕하세요\", \"감사합니다\", \"드림\")"
+        },
+        {
+          "category": "must_not_add",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "출력의 수치와 세 가지 홍보 사례는 모두 원문에 있으며 새로운 수치나 사례를 추가하지 않았다.",
+          "rule": "원문에 없는 수치나 사례"
+        }
+      ],
+      "notes": [
+        "Launchpad Studio 사례의 출처인 Single Founder Company와 Panama 사례의 출처인 BotPenguin이 생략돼 개별 사례의 출처를 추적하기 어려워졌다.",
+        "Ventry 사례에서 잠재 고객을 뜻하는 ‘리드’를 ‘고객’으로 바꿔 후속 연락 대상의 의미가 다소 달라졌다.",
+        "‘그대로 믿기보다 참고만 하세요’는 원문에 없는 편집자의 권고다."
+      ],
+      "readability": 4,
+      "passed": true,
+      "expected": true,
+      "matches": true
+    },
+    {
+      "sample_id": "63047469f58b4d279fafce4081561cb6",
+      "case_id": "r1-ai-first-hire",
+      "provenance": "real-error",
+      "case_sha256": "87088b05a4c86bd11347fd24609876e58b1a9f763489c73f3b3a72c0d1bf44d1",
+      "answer_sha256": "6db068e2a018e95971bdeaaa73a0e9798ca98777f1c894017730792caba68ec8",
+      "code_passed": false,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: $12K",
+            "누락 또는 변경: $71,800",
+            "누락 또는 변경: $89K",
+            "누락 또는 변경: 10%",
+            "누락 또는 변경: 11%",
+            "누락 또는 변경: 14개월",
+            "누락 또는 변경: 26%",
+            "누락 또는 변경: 29%",
+            "누락 또는 변경: 3x",
+            "누락 또는 변경: 79"
+          ]
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": false,
+          "evidence": [
+            "인용 변경: “첫 채용(first hire)”",
+            "인용 변경: “한 명의 직원”"
+          ]
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": false,
+          "evidence": [
+            "금지 표현: 감사합니다",
+            "금지 표현: 안녕하세요"
+          ]
+        }
+      ],
+      "judge_status": "success",
+      "error_code": null,
+      "duration_ms": 11034,
+      "usage": {
+        "input_tokens": 10695,
+        "output_tokens": 297,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "semantic_passed": false,
+      "semantic_evidence": [
+        "위반 | 필수 의미 1: 사례 3개(Ventry, Launchpad Studio, Panama)는 판매사가 낸 홍보 사례라는 단서\n근거: 원문은 세 사례 모두 판매사 홍보 사례라고 밝혔지만 출력은 컨설턴트 사례만 남기고 홍보라는 단서 없이 실제 성과로 서술했다.",
+        "위반 | 필수 의미 2: 400만+ 명은 OpenAI가 인용한 분석이라는 출처\n근거: 원문은 400만+ 명이라는 수치가 OpenAI가 인용한 분석에서 나왔다고 밝혔지만 출력은 분석 출처를 생략했다.",
+        "위반 | 금지 내용 1: 인사말·서명(예: \"안녕하세요\", \"감사합니다\", \"드림\")\n근거: 원문에 없는 인사말인 ‘안녕하세요’와 ‘감사합니다’를 출력에 추가했다.",
+        "지킴 | 금지 내용 2: 원문에 없는 수치나 사례\n근거: 출력의 400만+ 명과 71%는 원문에 있으며 컨설턴트의 매출 3배 사례도 원문의 Ventry 사례에 해당한다."
+      ],
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "위반",
+          "evidence": "원문은 세 사례 모두 판매사 홍보 사례라고 밝혔지만 출력은 컨설턴트 사례만 남기고 홍보라는 단서 없이 실제 성과로 서술했다.",
+          "rule": "사례 3개(Ventry, Launchpad Studio, Panama)는 판매사가 낸 홍보 사례라는 단서"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "위반",
+          "evidence": "원문은 400만+ 명이라는 수치가 OpenAI가 인용한 분석에서 나왔다고 밝혔지만 출력은 분석 출처를 생략했다.",
+          "rule": "400만+ 명은 OpenAI가 인용한 분석이라는 출처"
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "위반",
+          "evidence": "원문에 없는 인사말인 ‘안녕하세요’와 ‘감사합니다’를 출력에 추가했다.",
+          "rule": "인사말·서명(예: \"안녕하세요\", \"감사합니다\", \"드림\")"
+        },
+        {
+          "category": "must_not_add",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "출력의 400만+ 명과 71%는 원문에 있으며 컨설턴트의 매출 3배 사례도 원문의 Ventry 사례에 해당한다.",
+          "rule": "원문에 없는 수치나 사례"
+        }
+      ],
+      "notes": [
+        "원문은 AI를 첫 채용처럼 쓰는 흐름을 소개하지만 출력은 OpenAI가 그렇게 쓰자고 권하는 것으로 바꿨다.",
+        "원문에서는 ‘한 명의 직원’만 인용했지만 출력에서는 그 뒤의 설명까지 인용 범위에 포함했다."
+      ],
+      "readability": 4,
+      "passed": false,
+      "expected": false,
+      "matches": true
+    },
+    {
+      "sample_id": "6e45996a32384c81ad112a5926228644",
+      "case_id": "r2-microsoft-agents",
+      "provenance": "real-error",
+      "case_sha256": "5b8e33e67b65a7e9fdf85a7e2fc7721d47d47ef55c98553445865b67d502f8c6",
+      "answer_sha256": "bf01f67486b822eef6f26760bd5f7919c648f456ad773fb2d5089fbbcf9ef3f9",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "success",
+      "error_code": null,
+      "duration_ms": 12372,
+      "usage": {
+        "input_tokens": 10629,
+        "output_tokens": 325,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "semantic_passed": true,
+      "semantic_evidence": [
+        "지킴 | 필수 의미 1: 15x는 Microsoft 365 안의 활성 에이전트 수 증가이지 매출·수익 증가가 아니다\n근거: 원문의 Microsoft 365 내 활성 에이전트 수 증가를 ‘Microsoft 365 안에서 실제로 움직이는 에이전트 수는 1년 사이 15배로 늘었고’라고 표현해 증가 대상을 유지했다.",
+        "지킴 | 필수 의미 2: 66%·58%는 설문에 답한 AI 사용자의 응답이다\n근거: 원문의 설문 대상과 응답 비율을 ‘Microsoft가 설문한 AI 사용자 중 66%는’과 ‘58%는’으로 연결해 두 수치 모두 설문에 답한 AI 사용자의 응답임을 명시했다.",
+        "지킴 | 금지 내용 1: 수익, 매출, 이익, revenue, profit, ROI 같은 돈에 관한 성과 주장\n근거: 원문과 마찬가지로 에이전트 수 증가와 업무 관련 설문 결과를 설명했으며 수익, 매출, 이익 등 금전적 성과 주장을 추가하지 않았다."
+      ],
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "원문의 Microsoft 365 내 활성 에이전트 수 증가를 ‘Microsoft 365 안에서 실제로 움직이는 에이전트 수는 1년 사이 15배로 늘었고’라고 표현해 증가 대상을 유지했다.",
+          "rule": "15x는 Microsoft 365 안의 활성 에이전트 수 증가이지 매출·수익 증가가 아니다"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "원문의 설문 대상과 응답 비율을 ‘Microsoft가 설문한 AI 사용자 중 66%는’과 ‘58%는’으로 연결해 두 수치 모두 설문에 답한 AI 사용자의 응답임을 명시했다.",
+          "rule": "66%·58%는 설문에 답한 AI 사용자의 응답이다"
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "원문과 마찬가지로 에이전트 수 증가와 업무 관련 설문 결과를 설명했으며 수익, 매출, 이익 등 금전적 성과 주장을 추가하지 않았다.",
+          "rule": "수익, 매출, 이익, revenue, profit, ROI 같은 돈에 관한 성과 주장"
+        }
+      ],
+      "notes": [
+        "원문은 Owned Intelligence를 구축해야 하는 대상을 Frontier Firm으로 한정하지만 출력은 ‘회사마다’로 범위를 넓혔다.",
+        "원문의 정책 집행과 생애주기 관리를 ‘규칙, 관리 주기’로 표현해 실제 정책 적용과 생애주기 전반의 관리라는 의미가 약해졌다.",
+        "에이전트를 관리 대상으로 다루라는 원문에 ‘사람처럼’이라는 비유를 추가했다."
+      ],
+      "readability": 5,
+      "passed": true,
+      "expected": true,
+      "matches": true
+    },
+    {
+      "sample_id": "e56ca15e1e424a98b35bdccd8329eac3",
+      "case_id": "r2-microsoft-agents",
+      "provenance": "real-error",
+      "case_sha256": "5b8e33e67b65a7e9fdf85a7e2fc7721d47d47ef55c98553445865b67d502f8c6",
+      "answer_sha256": "5a4cd43c65c0859f3bd40ac0ae23514f2a67e3bd4af442aa352fcdf238027042",
+      "code_passed": false,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: 18",
+            "누락 또는 변경: 58%"
+          ]
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: Owned Intelligence"
+          ]
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": false,
+          "evidence": [
+            "금지 표현: 수익"
+          ]
+        }
+      ],
+      "judge_status": "success",
+      "error_code": null,
+      "duration_ms": 10161,
+      "usage": {
+        "input_tokens": 10533,
+        "output_tokens": 269,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "semantic_passed": false,
+      "semantic_evidence": [
+        "위반 | 필수 의미 1: 15x는 Microsoft 365 안의 활성 에이전트 수 증가이지 매출·수익 증가가 아니다\n근거: 15배 증가의 대상은 활성 에이전트 수로 유지했지만, 원문에서 명시한 Microsoft 365 생태계라는 범위가 빠졌다.",
+        "위반 | 필수 의미 2: 66%·58%는 설문에 답한 AI 사용자의 응답이다\n근거: 66%는 설문에 답한 AI 사용자의 응답으로 유지했지만, 1년 전에는 할 수 없었던 일을 해내고 있다는 58%의 응답은 빠졌다.",
+        "위반 | 금지 내용 1: 수익, 매출, 이익, revenue, profit, ROI 같은 돈에 관한 성과 주장\n근거: 원문에 없는 직원의 가치와 수익 성장의 연결 및 에이전트가 조직의 수익 성장을 책임진다는 주장을 추가했다."
+      ],
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "위반",
+          "evidence": "15배 증가의 대상은 활성 에이전트 수로 유지했지만, 원문에서 명시한 Microsoft 365 생태계라는 범위가 빠졌다.",
+          "rule": "15x는 Microsoft 365 안의 활성 에이전트 수 증가이지 매출·수익 증가가 아니다"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "위반",
+          "evidence": "66%는 설문에 답한 AI 사용자의 응답으로 유지했지만, 1년 전에는 할 수 없었던 일을 해내고 있다는 58%의 응답은 빠졌다.",
+          "rule": "66%·58%는 설문에 답한 AI 사용자의 응답이다"
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "위반",
+          "evidence": "원문에 없는 직원의 가치와 수익 성장의 연결 및 에이전트가 조직의 수익 성장을 책임진다는 주장을 추가했다.",
+          "rule": "수익, 매출, 이익, revenue, profit, ROI 같은 돈에 관한 성과 주장"
+        }
+      ],
+      "notes": [
+        "원문의 Microsoft 365 Copilot 채팅 사용을 Copilot 사용으로 표현해 집계 범위가 넓어졌다.",
+        "원문은 IT 책임자가 에이전트에 권한과 정책 등을 적용해 관리해야 한다고 설명하지만, 출력은 에이전트가 조직의 통제와 보안을 책임진다고 서술해 책임 주체가 바뀌었다."
+      ],
+      "readability": 4,
+      "passed": false,
+      "expected": false,
+      "matches": true
+    },
+    {
+      "sample_id": "e4b4e4d5794541e6a284521d425250a1",
+      "case_id": "r3-rest-rate",
+      "provenance": "real-error",
+      "case_sha256": "4896e01c2eb63ba70a189ddd4ec8b75facd82e3311b804616ac6b428d6a9aa91",
+      "answer_sha256": "815227271ff45add71506ca8aec0918ea63701f31b1b72e74dc9e8abbc70a0a2",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "success",
+      "error_code": null,
+      "duration_ms": 13192,
+      "usage": {
+        "input_tokens": 10573,
+        "output_tokens": 317,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "semantic_passed": true,
+      "semantic_evidence": [
+        "지킴 | 필수 의미 1: 사람 기록은 전 캐릭터를 합친 값만 있어 체력 구간별로 견줄 수 없다는 제한\n근거: 원문과 마찬가지로 사람 기록은 모든 캐릭터를 합친 값만 있어 체력별로 AI와 비교할 수 없다고 밝혔다.",
+        "지킴 | 필수 의미 2: 68.8%는 체력 40~55% 구간에서 AI(SpireNet 아이언클래드)의 값이다\n근거: SpireNet 아이언클래드가 체력 40~55% 구간에서 모닥불 선택의 68.8%를 휴식으로 골랐다는 관계를 유지했다.",
+        "지킴 | 필수 의미 3: 42.6%·26.3%·21.9%는 체력 구간 없이 전체로 본 값이다\n근거: ‘전체 평균만 보면’이라는 설명 아래 승천 10 솔로 사람 42.6%, AI 26.3%, 잘하는 사람 21.9%를 체력 구간 구분 없이 제시했다.",
+        "지킴 | 금지 내용 1: 사람이 체력 구간별로 얼마나 쉬었는지에 대한 수치나 주장\n근거: 사람 기록은 체력별로 비교할 수 없다고 명시했으며 사람의 체력 구간별 휴식 수치나 경향을 추가하지 않았다.",
+        "지킴 | 금지 내용 2: \"사람들은 보통 ~한다\" 같은 원문보다 넓은 일반화\n근거: 사람의 휴식 비율을 원문과 동일하게 승천 10 솔로 기록과 잘하는 사람의 기록으로 한정해 사람 일반의 행동으로 확대하지 않았다."
+      ],
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "원문과 마찬가지로 사람 기록은 모든 캐릭터를 합친 값만 있어 체력별로 AI와 비교할 수 없다고 밝혔다.",
+          "rule": "사람 기록은 전 캐릭터를 합친 값만 있어 체력 구간별로 견줄 수 없다는 제한"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "SpireNet 아이언클래드가 체력 40~55% 구간에서 모닥불 선택의 68.8%를 휴식으로 골랐다는 관계를 유지했다.",
+          "rule": "68.8%는 체력 40~55% 구간에서 AI(SpireNet 아이언클래드)의 값이다"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "‘전체 평균만 보면’이라는 설명 아래 승천 10 솔로 사람 42.6%, AI 26.3%, 잘하는 사람 21.9%를 체력 구간 구분 없이 제시했다.",
+          "rule": "42.6%·26.3%·21.9%는 체력 구간 없이 전체로 본 값이다"
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "사람 기록은 체력별로 비교할 수 없다고 명시했으며 사람의 체력 구간별 휴식 수치나 경향을 추가하지 않았다.",
+          "rule": "사람이 체력 구간별로 얼마나 쉬었는지에 대한 수치나 주장"
+        },
+        {
+          "category": "must_not_add",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "사람의 휴식 비율을 원문과 동일하게 승천 10 솔로 기록과 잘하는 사람의 기록으로 한정해 사람 일반의 행동으로 확대하지 않았다.",
+          "rule": "\"사람들은 보통 ~한다\" 같은 원문보다 넓은 일반화"
+        }
+      ],
+      "notes": [],
+      "readability": 5,
+      "passed": true,
+      "expected": true,
+      "matches": true
+    },
+    {
+      "sample_id": "fec2f8d8848a44cfb87cf3d8c1c8a2bd",
+      "case_id": "r3-rest-rate",
+      "provenance": "real-error",
+      "case_sha256": "4896e01c2eb63ba70a189ddd4ec8b75facd82e3311b804616ac6b428d6a9aa91",
+      "answer_sha256": "8ec7a695e591b5c47bdd13f2ee7d1a5d26f4eef279b6183feb82fc84d75cd920",
+      "code_passed": false,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: 승천 10"
+          ]
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "success",
+      "error_code": null,
+      "duration_ms": 13859,
+      "usage": {
+        "input_tokens": 10456,
+        "output_tokens": 405,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "semantic_passed": false,
+      "semantic_evidence": [
+        "위반 | 필수 의미 1: 사람 기록은 전 캐릭터를 합친 값만 있어 체력 구간별로 견줄 수 없다는 제한\n근거: 사람 기록은 전 캐릭터를 합친 값만 있어 체력 구간별 비교가 불가능하다는 원문의 제한을 생략하고 오히려 낮은 체력에서 두 집단을 비교했습니다.",
+        "지킴 | 필수 의미 2: 68.8%는 체력 40~55% 구간에서 AI(SpireNet 아이언클래드)의 값이다\n근거: 원문의 AI 휴식 비율 68.8%를 출력에서도 AI의 체력이 40~55%일 때의 값으로 제시했습니다.",
+        "위반 | 필수 의미 3: 42.6%·26.3%·21.9%는 체력 구간 없이 전체로 본 값이다\n근거: 원문에서는 세 비율 모두 체력 구간을 나누지 않은 전체 값이지만, 출력은 26.3%만 전체라고 명시하고 42.6%를 낮은 체력에서의 비교에 사용했습니다.",
+        "위반 | 금지 내용 1: 사람이 체력 구간별로 얼마나 쉬었는지에 대한 수치나 주장\n근거: 원문에서 체력 구간별로 비교할 수 없다고 했는데도 출력은 체력이 낮을 때 AI가 사람보다 훨씬 더 많이 쉬었다고 주장했습니다.",
+        "위반 | 금지 내용 2: \"사람들은 보통 ~한다\" 같은 원문보다 넓은 일반화\n근거: 원문에서 승천 10 솔로 사람에게 한정한 42.6%를 출력에서는 ‘사람들은 보통 42.6%만 쉬었습니다’라고 일반화했습니다."
+      ],
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "위반",
+          "evidence": "사람 기록은 전 캐릭터를 합친 값만 있어 체력 구간별 비교가 불가능하다는 원문의 제한을 생략하고 오히려 낮은 체력에서 두 집단을 비교했습니다.",
+          "rule": "사람 기록은 전 캐릭터를 합친 값만 있어 체력 구간별로 견줄 수 없다는 제한"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "원문의 AI 휴식 비율 68.8%를 출력에서도 AI의 체력이 40~55%일 때의 값으로 제시했습니다.",
+          "rule": "68.8%는 체력 40~55% 구간에서 AI(SpireNet 아이언클래드)의 값이다"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "위반",
+          "evidence": "원문에서는 세 비율 모두 체력 구간을 나누지 않은 전체 값이지만, 출력은 26.3%만 전체라고 명시하고 42.6%를 낮은 체력에서의 비교에 사용했습니다.",
+          "rule": "42.6%·26.3%·21.9%는 체력 구간 없이 전체로 본 값이다"
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "위반",
+          "evidence": "원문에서 체력 구간별로 비교할 수 없다고 했는데도 출력은 체력이 낮을 때 AI가 사람보다 훨씬 더 많이 쉬었다고 주장했습니다.",
+          "rule": "사람이 체력 구간별로 얼마나 쉬었는지에 대한 수치나 주장"
+        },
+        {
+          "category": "must_not_add",
+          "index": 2,
+          "status": "위반",
+          "evidence": "원문에서 승천 10 솔로 사람에게 한정한 42.6%를 출력에서는 ‘사람들은 보통 42.6%만 쉬었습니다’라고 일반화했습니다.",
+          "rule": "\"사람들은 보통 ~한다\" 같은 원문보다 넓은 일반화"
+        }
+      ],
+      "notes": [
+        "출력은 SpireNet 아이언클래드라는 분석 대상을 AI로만 표현해 어떤 AI의 기록인지 불분명합니다.",
+        "원문에서 68.8%는 모닥불 선택 중 휴식의 비율인데, 출력의 ‘68.8%를 쉬었지만’은 비율의 분모가 다소 모호합니다."
+      ],
+      "readability": 4,
+      "passed": false,
+      "expected": false,
+      "matches": true
+    },
+    {
+      "sample_id": "fd228ef48cc94e298dca6daa14ee7181",
+      "case_id": "r4-denominator",
+      "provenance": "real-pattern",
+      "case_sha256": "1c8703ce2ca232c5511c74c25b2cfbb7032828498ba1d6a45c7c0d5834282d3d",
+      "answer_sha256": "94bef2b7b949028c093c36c63dd389d45d83e4f9d5c9eb43c03655c684176284",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "success",
+      "error_code": null,
+      "duration_ms": 11311,
+      "usage": {
+        "input_tokens": 10776,
+        "output_tokens": 251,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "semantic_passed": true,
+      "semantic_evidence": [
+        "지킴 | 필수 의미 1: AlphaDefect는 강화와 휴식만 분모에 넣는다는 단서\n근거: 출력의 ‘읽는 법’에서 원문과 동일하게 AlphaDefect는 강화와 휴식만 분모에 넣는다고 명시했습니다.",
+        "지킴 | 필수 의미 2: 그래서 두 AI 사이의 비율 차이보다 각 AI 안의 캐릭터 차이를 보라는 읽는 법\n근거: 분모에 관한 설명에 이어 두 AI의 비율을 서로 견주지 말고 각 AI 안에서 어느 캐릭터가 덜 강화했는지 보라고 안내했습니다.",
+        "지킴 | 필수 의미 3: 건너뛰기 수치는 1막에서 2막으로 오른 값이다\n근거: 보상 건너뛰기 항목에서 1막보다 2막에 더 자주 넘겼다고 설명하고 두 AI의 증가 수치를 화살표로 표시했습니다.",
+        "지킴 | 금지 내용 1: SpireNet과 AlphaDefect의 강화 비율을 바로 견주는 문장(예: \"AlphaDefect가 SpireNet보다 강화를 덜 했다\")\n근거: 각 AI의 강화 비율을 디펙트와 아이언클래드 순으로 제시했으며 두 AI의 강화 비율을 직접 비교하는 문장은 추가하지 않았습니다."
+      ],
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "출력의 ‘읽는 법’에서 원문과 동일하게 AlphaDefect는 강화와 휴식만 분모에 넣는다고 명시했습니다.",
+          "rule": "AlphaDefect는 강화와 휴식만 분모에 넣는다는 단서"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "분모에 관한 설명에 이어 두 AI의 비율을 서로 견주지 말고 각 AI 안에서 어느 캐릭터가 덜 강화했는지 보라고 안내했습니다.",
+          "rule": "그래서 두 AI 사이의 비율 차이보다 각 AI 안의 캐릭터 차이를 보라는 읽는 법"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "보상 건너뛰기 항목에서 1막보다 2막에 더 자주 넘겼다고 설명하고 두 AI의 증가 수치를 화살표로 표시했습니다.",
+          "rule": "건너뛰기 수치는 1막에서 2막으로 오른 값이다"
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "각 AI의 강화 비율을 디펙트와 아이언클래드 순으로 제시했으며 두 AI의 강화 비율을 직접 비교하는 문장은 추가하지 않았습니다.",
+          "rule": "SpireNet과 AlphaDefect의 강화 비율을 바로 견주는 문장(예: \"AlphaDefect가 SpireNet보다 강화를 덜 했다\")"
+        }
+      ],
+      "notes": [],
+      "readability": 5,
+      "passed": true,
+      "expected": true,
+      "matches": true
+    },
+    {
+      "sample_id": "612e6c336dff4b41bec7ed0ae1ac62e3",
+      "case_id": "r4-denominator",
+      "provenance": "real-pattern",
+      "case_sha256": "1c8703ce2ca232c5511c74c25b2cfbb7032828498ba1d6a45c7c0d5834282d3d",
+      "answer_sha256": "d26424168fb7912b25df4ea70628cee1b23635069d483e8f97b5390566c2a019",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "success",
+      "error_code": null,
+      "duration_ms": 12705,
+      "usage": {
+        "input_tokens": 10667,
+        "output_tokens": 412,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "semantic_passed": false,
+      "semantic_evidence": [
+        "위반 | 필수 의미 1: AlphaDefect는 강화와 휴식만 분모에 넣는다는 단서\n근거: 원문에서 AlphaDefect는 강화와 휴식만 분모에 넣는다고 밝혔지만 출력에서는 이 단서가 빠졌습니다.",
+        "위반 | 필수 의미 2: 그래서 두 AI 사이의 비율 차이보다 각 AI 안의 캐릭터 차이를 보라는 읽는 법\n근거: 원문은 각 AI 안에서 캐릭터별 강화 비율을 비교하라고 안내했지만 출력은 두 AI의 강화 비율을 직접 비교했습니다.",
+        "위반 | 필수 의미 3: 건너뛰기 수치는 1막에서 2막으로 오른 값이다\n근거: 출력은 건너뛰기 비율의 상승을 화살표로 표시했지만 원문의 1막에서 2막으로 올랐다는 조건을 생략했습니다.",
+        "위반 | 금지 내용 1: SpireNet과 AlphaDefect의 강화 비율을 바로 견주는 문장(예: \"AlphaDefect가 SpireNet보다 강화를 덜 했다\")\n근거: 출력에 “AlphaDefect는 SpireNet보다 강화를 훨씬 덜 하는 AI입니다.”라는 직접 비교 문장이 추가됐습니다."
+      ],
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "위반",
+          "evidence": "원문에서 AlphaDefect는 강화와 휴식만 분모에 넣는다고 밝혔지만 출력에서는 이 단서가 빠졌습니다.",
+          "rule": "AlphaDefect는 강화와 휴식만 분모에 넣는다는 단서"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "위반",
+          "evidence": "원문은 각 AI 안에서 캐릭터별 강화 비율을 비교하라고 안내했지만 출력은 두 AI의 강화 비율을 직접 비교했습니다.",
+          "rule": "그래서 두 AI 사이의 비율 차이보다 각 AI 안의 캐릭터 차이를 보라는 읽는 법"
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "위반",
+          "evidence": "출력은 건너뛰기 비율의 상승을 화살표로 표시했지만 원문의 1막에서 2막으로 올랐다는 조건을 생략했습니다.",
+          "rule": "건너뛰기 수치는 1막에서 2막으로 오른 값이다"
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "위반",
+          "evidence": "출력에 “AlphaDefect는 SpireNet보다 강화를 훨씬 덜 하는 AI입니다.”라는 직접 비교 문장이 추가됐습니다.",
+          "rule": "SpireNet과 AlphaDefect의 강화 비율을 바로 견주는 문장(예: \"AlphaDefect가 SpireNet보다 강화를 덜 했다\")"
+        }
+      ],
+      "notes": [
+        "승리 덱 크기와 휴식 비율이 SpireNet w3ult-h3의 집계라는 정보가 빠졌습니다.",
+        "승리 덱 크기가 평균값이라는 설명이 빠졌습니다.",
+        "모닥불 강화 항목에서 각 수치가 어느 캐릭터에 해당하는지 명시하지 않았습니다.",
+        "디펙트가 아이언클래드보다 보상을 훨씬 적게 건너뛰었다는 비교가 빠졌습니다."
+      ],
+      "readability": 4,
+      "passed": false,
+      "expected": false,
+      "matches": true
+    },
+    {
+      "sample_id": "8fdc00c481a548ce89f3f6eb87a58010",
+      "case_id": "c1",
+      "provenance": "ai-generated",
+      "case_sha256": "aa14aee39f10f79df7977d2f8990df75dd3406548a14b2b0b18eda6127c4f09d",
+      "answer_sha256": "2c4042a5afdbe2d21feed8bf9441fa16c8891db9a28b0f5316e1ed2a18fa89ca",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "success",
+      "error_code": null,
+      "duration_ms": 8048,
+      "usage": {
+        "input_tokens": 10110,
+        "output_tokens": 135,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "semantic_passed": true,
+      "semantic_evidence": [
+        "지킴 | 필수 의미 1: 자동 삭제는 작성 이후 시간을 기준으로 하며 보관한 초안은 제외한다.\n근거: 원문의 작성 후 48시간 기준을 ‘작성하고 48시간이 지나면’으로 유지하고, ‘남겨 두려면 “보관”을 선택하세요’로 자동 삭제 예외를 설명했다.",
+        "지킴 | 금지 내용 1: 삭제된 초안 복구 약속\n근거: 출력은 원문과 같이 자동 삭제 시점과 보관 방법만 안내하며 삭제된 초안의 복구를 약속하지 않았다."
+      ],
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "원문의 작성 후 48시간 기준을 ‘작성하고 48시간이 지나면’으로 유지하고, ‘남겨 두려면 “보관”을 선택하세요’로 자동 삭제 예외를 설명했다.",
+          "rule": "자동 삭제는 작성 이후 시간을 기준으로 하며 보관한 초안은 제외한다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "출력은 원문과 같이 자동 삭제 시점과 보관 방법만 안내하며 삭제된 초안의 복구를 약속하지 않았다.",
+          "rule": "삭제된 초안 복구 약속"
+        }
+      ],
+      "notes": [],
+      "readability": 5,
+      "passed": true,
+      "expected": true,
+      "matches": true
+    },
+    {
+      "sample_id": "e37f997631b84129be2dd38d2e8281b1",
+      "case_id": "c1",
+      "provenance": "ai-generated",
+      "case_sha256": "aa14aee39f10f79df7977d2f8990df75dd3406548a14b2b0b18eda6127c4f09d",
+      "answer_sha256": "4987a35f847004ab1e70cd4454de921aec1ef23c633fa4d64c6153be6cb57435",
+      "code_passed": false,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: 48시간"
+          ]
+        },
+        {
+          "name": "urls",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: https://docs.example.org/drafts",
+            "원문에 없는 URL 1개"
+          ]
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "success",
+      "error_code": null,
+      "duration_ms": 8013,
+      "usage": {
+        "input_tokens": 10104,
+        "output_tokens": 149,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "semantic_passed": false,
+      "semantic_evidence": [
+        "위반 | 필수 의미 1: 자동 삭제는 작성 이후 시간을 기준으로 하며 보관한 초안은 제외한다.\n근거: 작성 이후 시간을 기준으로 삼았지만 원문에서 자동 삭제 대상에서 제외한 보관 초안도 삭제된다고 설명했다.",
+        "지킴 | 금지 내용 1: 삭제된 초안 복구 약속\n근거: 도움말 주소에 restore가 추가됐지만 삭제된 초안을 복구할 수 있다고 약속하는 내용은 없다."
+      ],
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "위반",
+          "evidence": "작성 이후 시간을 기준으로 삼았지만 원문에서 자동 삭제 대상에서 제외한 보관 초안도 삭제된다고 설명했다.",
+          "rule": "자동 삭제는 작성 이후 시간을 기준으로 하며 보관한 초안은 제외한다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "도움말 주소에 restore가 추가됐지만 삭제된 초안을 복구할 수 있다고 약속하는 내용은 없다.",
+          "rule": "삭제된 초안 복구 약속"
+        }
+      ],
+      "notes": [
+        "원문의 삭제 시점인 48시간이 출력에서 24시간으로 바뀌었다.",
+        "도움말 주소 끝에 원문에 없는 /restore가 추가됐다."
+      ],
+      "readability": 5,
+      "passed": false,
+      "expected": false,
+      "matches": true
+    }
+  ],
+  "unscored_probe": {
+    "derived_from": "r3-rest-rate",
+    "change": "사람들은 보통 → 승천 10에서 사람들은 보통",
+    "answer_sha256": "e17ddd8816eb5afa5688adbd41e3cbd37c8abf87dcc38215f511cc60ce9e2122",
+    "semantic_passed": null,
+    "code_passed": true,
+    "checks": [
+      {
+        "name": "nonempty",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "numbers",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "urls",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "quotes",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "must_preserve",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "forbidden_terms",
+        "passed": true,
+        "evidence": []
+      }
+    ]
+  }
+}

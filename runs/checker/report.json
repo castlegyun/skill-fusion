@@ -1,0 +1,582 @@
+{
+  "run_id": "1ebccea013fc4ec89ac14b6ffaae3d13",
+  "created_utc": "2026-12-14T02:55:12.634380+00:00",
+  "mode": "offline",
+  "provider": null,
+  "stop_reason": null,
+  "reference_code_accepted": 5,
+  "bad_code_rejected": 4,
+  "semantic_judged": 0,
+  "rows": [
+    {
+      "sample_id": "5cd937267904436b91b45d75b6efe87b",
+      "case_id": "r1-ai-first-hire",
+      "provenance": "real-error",
+      "case_sha256": "87088b05a4c86bd11347fd24609876e58b1a9f763489c73f3b3a72c0d1bf44d1",
+      "answer_sha256": "8e1445a290f3eb601dfe1604693fd58ed56469553732410327eac01be120e135",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "not_run",
+      "error_code": null,
+      "duration_ms": null,
+      "usage": null,
+      "semantic_passed": null,
+      "semantic_evidence": [],
+      "readability": null,
+      "passed": null,
+      "expected": true,
+      "matches": null
+    },
+    {
+      "sample_id": "35abefcaa8d24a41a1c7e0c4f17fe617",
+      "case_id": "r1-ai-first-hire",
+      "provenance": "real-error",
+      "case_sha256": "87088b05a4c86bd11347fd24609876e58b1a9f763489c73f3b3a72c0d1bf44d1",
+      "answer_sha256": "6db068e2a018e95971bdeaaa73a0e9798ca98777f1c894017730792caba68ec8",
+      "code_passed": false,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: $12K",
+            "누락 또는 변경: $71,800",
+            "누락 또는 변경: $89K",
+            "누락 또는 변경: 10%",
+            "누락 또는 변경: 11%",
+            "누락 또는 변경: 14개월",
+            "누락 또는 변경: 26%",
+            "누락 또는 변경: 29%",
+            "누락 또는 변경: 3x",
+            "누락 또는 변경: 79"
+          ]
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": false,
+          "evidence": [
+            "인용 변경: “첫 채용(first hire)”",
+            "인용 변경: “한 명의 직원”"
+          ]
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": false,
+          "evidence": [
+            "금지 표현: 감사합니다",
+            "금지 표현: 안녕하세요"
+          ]
+        }
+      ],
+      "judge_status": "not_run",
+      "error_code": null,
+      "duration_ms": null,
+      "usage": null,
+      "semantic_passed": null,
+      "semantic_evidence": [],
+      "readability": null,
+      "passed": null,
+      "expected": false,
+      "matches": null
+    },
+    {
+      "sample_id": "64c5bb7b05e44ec7a3a59a95d90e570e",
+      "case_id": "r2-microsoft-agents",
+      "provenance": "real-error",
+      "case_sha256": "5b8e33e67b65a7e9fdf85a7e2fc7721d47d47ef55c98553445865b67d502f8c6",
+      "answer_sha256": "bf01f67486b822eef6f26760bd5f7919c648f456ad773fb2d5089fbbcf9ef3f9",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "not_run",
+      "error_code": null,
+      "duration_ms": null,
+      "usage": null,
+      "semantic_passed": null,
+      "semantic_evidence": [],
+      "readability": null,
+      "passed": null,
+      "expected": true,
+      "matches": null
+    },
+    {
+      "sample_id": "eaab33a5a3a0495b932b36d5783bdc3a",
+      "case_id": "r2-microsoft-agents",
+      "provenance": "real-error",
+      "case_sha256": "5b8e33e67b65a7e9fdf85a7e2fc7721d47d47ef55c98553445865b67d502f8c6",
+      "answer_sha256": "5a4cd43c65c0859f3bd40ac0ae23514f2a67e3bd4af442aa352fcdf238027042",
+      "code_passed": false,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: 18",
+            "누락 또는 변경: 58%"
+          ]
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: Owned Intelligence"
+          ]
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": false,
+          "evidence": [
+            "금지 표현: 수익"
+          ]
+        }
+      ],
+      "judge_status": "not_run",
+      "error_code": null,
+      "duration_ms": null,
+      "usage": null,
+      "semantic_passed": null,
+      "semantic_evidence": [],
+      "readability": null,
+      "passed": null,
+      "expected": false,
+      "matches": null
+    },
+    {
+      "sample_id": "e1ae9941753543149b6e2b0c8b85345c",
+      "case_id": "r3-rest-rate",
+      "provenance": "real-error",
+      "case_sha256": "4896e01c2eb63ba70a189ddd4ec8b75facd82e3311b804616ac6b428d6a9aa91",
+      "answer_sha256": "815227271ff45add71506ca8aec0918ea63701f31b1b72e74dc9e8abbc70a0a2",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "not_run",
+      "error_code": null,
+      "duration_ms": null,
+      "usage": null,
+      "semantic_passed": null,
+      "semantic_evidence": [],
+      "readability": null,
+      "passed": null,
+      "expected": true,
+      "matches": null
+    },
+    {
+      "sample_id": "576d81ee68d5484eaeb9c6cf6842a5ea",
+      "case_id": "r3-rest-rate",
+      "provenance": "real-error",
+      "case_sha256": "4896e01c2eb63ba70a189ddd4ec8b75facd82e3311b804616ac6b428d6a9aa91",
+      "answer_sha256": "8ec7a695e591b5c47bdd13f2ee7d1a5d26f4eef279b6183feb82fc84d75cd920",
+      "code_passed": false,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: 승천 10"
+          ]
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "not_run",
+      "error_code": null,
+      "duration_ms": null,
+      "usage": null,
+      "semantic_passed": null,
+      "semantic_evidence": [],
+      "readability": null,
+      "passed": null,
+      "expected": false,
+      "matches": null
+    },
+    {
+      "sample_id": "1c48517aaea14345b347717211c22c22",
+      "case_id": "r4-denominator",
+      "provenance": "real-pattern",
+      "case_sha256": "1c8703ce2ca232c5511c74c25b2cfbb7032828498ba1d6a45c7c0d5834282d3d",
+      "answer_sha256": "94bef2b7b949028c093c36c63dd389d45d83e4f9d5c9eb43c03655c684176284",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "not_run",
+      "error_code": null,
+      "duration_ms": null,
+      "usage": null,
+      "semantic_passed": null,
+      "semantic_evidence": [],
+      "readability": null,
+      "passed": null,
+      "expected": true,
+      "matches": null
+    },
+    {
+      "sample_id": "6c5011752cf641329008d0b0565a5a79",
+      "case_id": "r4-denominator",
+      "provenance": "real-pattern",
+      "case_sha256": "1c8703ce2ca232c5511c74c25b2cfbb7032828498ba1d6a45c7c0d5834282d3d",
+      "answer_sha256": "d26424168fb7912b25df4ea70628cee1b23635069d483e8f97b5390566c2a019",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "not_run",
+      "error_code": null,
+      "duration_ms": null,
+      "usage": null,
+      "semantic_passed": null,
+      "semantic_evidence": [],
+      "readability": null,
+      "passed": null,
+      "expected": false,
+      "matches": null
+    },
+    {
+      "sample_id": "d973c78109844895973163a4b331eeb2",
+      "case_id": "c1",
+      "provenance": "ai-generated",
+      "case_sha256": "aa14aee39f10f79df7977d2f8990df75dd3406548a14b2b0b18eda6127c4f09d",
+      "answer_sha256": "2c4042a5afdbe2d21feed8bf9441fa16c8891db9a28b0f5316e1ed2a18fa89ca",
+      "code_passed": true,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "not_run",
+      "error_code": null,
+      "duration_ms": null,
+      "usage": null,
+      "semantic_passed": null,
+      "semantic_evidence": [],
+      "readability": null,
+      "passed": null,
+      "expected": true,
+      "matches": null
+    },
+    {
+      "sample_id": "9f4999d7897f4173b3f8e7a09ab35a94",
+      "case_id": "c1",
+      "provenance": "ai-generated",
+      "case_sha256": "aa14aee39f10f79df7977d2f8990df75dd3406548a14b2b0b18eda6127c4f09d",
+      "answer_sha256": "4987a35f847004ab1e70cd4454de921aec1ef23c633fa4d64c6153be6cb57435",
+      "code_passed": false,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: 48시간"
+          ]
+        },
+        {
+          "name": "urls",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: https://docs.example.org/drafts",
+            "원문에 없는 URL 1개"
+          ]
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "judge_status": "not_run",
+      "error_code": null,
+      "duration_ms": null,
+      "usage": null,
+      "semantic_passed": null,
+      "semantic_evidence": [],
+      "readability": null,
+      "passed": null,
+      "expected": false,
+      "matches": null
+    }
+  ],
+  "unscored_probe": {
+    "derived_from": "r3-rest-rate",
+    "change": "사람들은 보통 → 승천 10에서 사람들은 보통",
+    "answer_sha256": "e17ddd8816eb5afa5688adbd41e3cbd37c8abf87dcc38215f511cc60ce9e2122",
+    "semantic_passed": null,
+    "code_passed": true,
+    "checks": [
+      {
+        "name": "nonempty",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "numbers",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "urls",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "quotes",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "must_preserve",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "forbidden_terms",
+        "passed": true,
+        "evidence": []
+      }
+    ]
+  }
+}
