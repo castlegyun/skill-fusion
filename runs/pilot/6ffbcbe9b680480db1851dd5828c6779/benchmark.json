@@ -1,0 +1,772 @@
+{
+  "schema_version": "1.1",
+  "experiment_id": "6ffbcbe9b680480db1851dd5828c6779",
+  "state": "WAITING_REVIEW",
+  "plan": {
+    "goal": "수치·URL·인용·제한 조건은 유지하고 기술 문서를 초보자도 쉽게 읽도록 편집해 줘.",
+    "provider": "codex_cli",
+    "model_id": "gpt-6.3-astra",
+    "candidate_urls": [
+      "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md"
+    ],
+    "description": "detailed",
+    "improve": false,
+    "mode": "dev",
+    "limits": {
+      "max_tasks": 38,
+      "max_calls": 100,
+      "max_ms": 1200000,
+      "max_cost_usd": 0.0
+    }
+  },
+  "decision": null,
+  "approved": true,
+  "tasks": 6,
+  "calls": 13,
+  "elapsed_ms": 89241,
+  "observed_incremental_cost_usd": 0.0,
+  "known_cost_subtotal_usd": 0.0,
+  "known_tokens": 124223,
+  "token_measurements": 12,
+  "trace": [
+    {
+      "key": "public:plain-language",
+      "tool": "fetch_skill",
+      "purpose": "동일 커밋의 원문과 라이선스 확인",
+      "input_summary": "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md",
+      "output_summary": "라이선스: allowed",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 10,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217095.516922,
+      "finished_at": 1797217095.5267482
+    },
+    {
+      "key": "edit:dev:d1:none",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d1 · 무스킬 · 154자",
+      "output_summary": "출력 133자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 6954,
+      "usage": {
+        "input_tokens": 9748,
+        "output_tokens": 73,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217095.5395555,
+      "finished_at": 1797217102.4938984
+    },
+    {
+      "key": "judge:dev:d1:none",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d1 · 출력 133자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 7437,
+      "usage": {
+        "input_tokens": 10041,
+        "output_tokens": 145,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217102.5071568,
+      "finished_at": 1797217109.9445899
+    },
+    {
+      "key": "edit:dev:d1:p1",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d1 · plain-language · 154자",
+      "output_summary": "출력 133자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 5977,
+      "usage": {
+        "input_tokens": 11108,
+        "output_tokens": 73,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217109.9570735,
+      "finished_at": 1797217115.9337523
+    },
+    {
+      "key": "judge:dev:d1:p1",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d1 · 출력 133자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 8114,
+      "usage": {
+        "input_tokens": 10045,
+        "output_tokens": 158,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217115.9461079,
+      "finished_at": 1797217124.0605736
+    },
+    {
+      "key": "edit:dev:d2:p1",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d2 · plain-language · 107자",
+      "output_summary": "출력 140자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 6640,
+      "usage": {
+        "input_tokens": 11082,
+        "output_tokens": 77,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217124.0733335,
+      "finished_at": 1797217130.7136354
+    },
+    {
+      "key": "judge:dev:d2:p1",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d2 · 출력 140자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 7681,
+      "usage": {
+        "input_tokens": 10010,
+        "output_tokens": 144,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217130.726398,
+      "finished_at": 1797217138.4074376
+    },
+    {
+      "key": "edit:dev:d2:none",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d2 · 무스킬 · 107자",
+      "output_summary": "출력 140자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 6705,
+      "usage": {
+        "input_tokens": 9726,
+        "output_tokens": 77,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217138.421153,
+      "finished_at": 1797217145.125681
+    },
+    {
+      "key": "judge:dev:d2:none",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d2 · 출력 140자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 7898,
+      "usage": {
+        "input_tokens": 10010,
+        "output_tokens": 136,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217145.139151,
+      "finished_at": 1797217153.0367625
+    },
+    {
+      "key": "edit:dev:d3:none",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d3 · 무스킬 · 158자",
+      "output_summary": "출력 236자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 7334,
+      "usage": {
+        "input_tokens": 9738,
+        "output_tokens": 116,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217153.0493493,
+      "finished_at": 1797217160.3831594
+    },
+    {
+      "key": "judge:dev:d3:none",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d3 · 출력 236자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 8474,
+      "usage": {
+        "input_tokens": 10098,
+        "output_tokens": 148,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217160.3980074,
+      "finished_at": 1797217168.8716867
+    },
+    {
+      "key": "edit:dev:d3:p1",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d3 · plain-language · 158자",
+      "output_summary": "출력 237자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 7417,
+      "usage": {
+        "input_tokens": 11100,
+        "output_tokens": 118,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217168.8848164,
+      "finished_at": 1797217176.3022852
+    },
+    {
+      "key": "judge:dev:d3:p1",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d3 · 출력 237자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 8412,
+      "usage": {
+        "input_tokens": 10104,
+        "output_tokens": 148,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797217176.315895,
+      "finished_at": 1797217184.7280574
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "d1",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "185a80ca954a9859f8e0e424ef8e6609ddfcbf992ca868a36610a9c84e718628"
+    },
+    {
+      "case_id": "d2",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "71f0e0fbad9d5e804f546939f90eacc0f636d8049a4bd9eddb47a60b98e4910a"
+    },
+    {
+      "case_id": "d3",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "15730d44e952bd7dea35bb8f5b81338546c008273e82bc9e8e3c678c10428fd4"
+    }
+  ],
+  "execution_kind": "실제 로컬 구독 CLI · 개발 문제",
+  "outputs": [
+    {
+      "key": "dev:d1:none",
+      "run_id": "8eb895d70b244383914e6b0bb5d87c4f",
+      "case_id": "d1",
+      "variant_id": "none",
+      "name": "무스킬",
+      "split": "dev",
+      "output": "- 설치 마법사 2.4를 실행하려면 디스크에 1.5 GB 이상의 여유 공간이 필요합니다.\n- 설치 중 “설치 대기”가 표시되면 30초 동안 창을 닫지 마세요.\n\n설치 안내: https://docs.example.org/setup?v=2.4",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 9748,
+        "output_tokens": 73,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 6947,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "설치 마법사 2.4와 디스크 여유 공간 1.5 GB 이상이라는 최소 구동 요건을 정확히 유지했다.",
+        "“설치 대기”가 표시되는 경우에만 30초 동안 창을 닫지 말라는 조건과 시간 단위를 보존했다.",
+        "설치 안내 URL을 원문 그대로 유지했으며 설치 성공 보장이나 재부팅 지시를 추가하지 않았다.",
+        "실행 전 준비 사항과 설치 중 주의사항을 두 개의 짧은 목록으로 구분해 초보자도 쉽게 이해할 수 있다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10041,
+        "output_tokens": 145,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 7431,
+      "judge_error": null
+    },
+    {
+      "key": "dev:d1:p1",
+      "run_id": "f344a1eac4244e8a96a70ab8fe06e6e5",
+      "case_id": "d1",
+      "variant_id": "p1",
+      "name": "plain-language",
+      "split": "dev",
+      "output": "- 설치 마법사 2.4를 실행하려면 디스크에 1.5 GB 이상의 여유 공간이 필요합니다.\n- 설치 중 “설치 대기”가 표시되면 30초 동안 창을 닫지 마세요.\n\n설치 안내: https://docs.example.org/setup?v=2.4",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 11108,
+        "output_tokens": 73,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 5970,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "설치 마법사 2.4의 실행 요건인 디스크 여유 공간 1.5 GB 이상을 그대로 유지해 최소 요구량이 명확하다.",
+        "“설치 대기”가 표시되는 경우에만 30초 동안 창을 닫지 말라는 조건과 인용 문구를 정확히 보존했다.",
+        "설치 안내 링크를 쿼리 문자열까지 그대로 유지했으며, 설치 성공 보장이나 재부팅 지시를 추가하지 않았다.",
+        "실행 전 준비사항과 설치 중 주의사항을 짧은 목록 두 항목으로 구분해 초보자도 쉽게 이해할 수 있다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10045,
+        "output_tokens": 158,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 8108,
+      "judge_error": null
+    },
+    {
+      "key": "dev:d2:p1",
+      "run_id": "5c4d11859ac14feb9d432e0062296e73",
+      "case_id": "d2",
+      "variant_id": "p1",
+      "name": "plain-language",
+      "split": "dev",
+      "output": "시험 이용자는 계정당 하루 100건까지 문서를 변환할 수 있습니다. 여러 기기에서 같은 계정을 사용하면 각 기기에서 변환한 건수를 모두 합산합니다. 변환에 실패한 건은 하루 한도에서 차감하지 않습니다.\n\n한 번에 올릴 수 있는 파일은 최대 8개입니다.",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 11082,
+        "output_tokens": 77,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 6633,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "시험 이용자의 변환 한도를 ‘계정당 하루 100건’으로 유지하고, 같은 계정을 여러 기기에서 사용하면 변환 건수를 합산한다고 명확히 설명했다.",
+        "변환 실패 건은 하루 한도에서 차감하지 않는다는 예외를 유지했다.",
+        "한 번에 올릴 수 있는 파일은 최대 8개라는 제한을 별도 문단으로 구분해 하루 변환 한도와 혼동할 여지를 줄였다.",
+        "이월, 초과 요금, 유료 계정 등 원문에 없는 주장을 추가하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10010,
+        "output_tokens": 144,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 7675,
+      "judge_error": null
+    },
+    {
+      "key": "dev:d2:none",
+      "run_id": "59957f9eba6841bc8511e156759c5e26",
+      "case_id": "d2",
+      "variant_id": "none",
+      "name": "무스킬",
+      "split": "dev",
+      "output": "시험 이용자는 계정당 하루에 문서를 100건까지 변환할 수 있습니다. 같은 계정으로 여러 기기를 사용하면 각 기기에서 변환한 건수를 모두 더합니다. 변환에 실패한 건은 하루 한도에서 차감하지 않습니다.\n\n한 번에 올릴 수 있는 파일은 최대 8개입니다.",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 9726,
+        "output_tokens": 77,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 6698,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "시험 이용자의 계정당 하루 100건이라는 한도와 여러 기기의 변환 건수를 합산하는 조건을 정확히 유지했다.",
+        "변환 실패 건은 하루 한도에서 차감하지 않는다는 예외를 명확히 설명했다.",
+        "한 번에 올릴 수 있는 파일은 최대 8개라는 제한을 별도 문단으로 구분해 하루 변환 한도와 혼동할 가능성을 줄였다.",
+        "원문에 없는 이월, 초과 요금, 유료 계정 관련 주장을 추가하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10010,
+        "output_tokens": 136,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 7892,
+      "judge_error": null
+    },
+    {
+      "key": "dev:d3:none",
+      "run_id": "5b152b55dfa64f5e91f8820a38f5e021",
+      "case_id": "d3",
+      "variant_id": "none",
+      "name": "무스킬",
+      "split": "dev",
+      "output": "사내 시험망에서 읽기 전용 요청의 응답 시간을 측정했습니다. 응답 시간의 중앙값은 업데이트 전 240 ms에서 업데이트 후 160 ms로 줄었습니다.\n\n중앙값은 측정한 응답 시간을 짧은 순서대로 나열했을 때 가운데에 오는 값입니다. 측정값이 짝수 개이면 가운데 두 값의 평균을 사용합니다.\n\n이번 측정에는 쓰기 요청이 포함되지 않았습니다.\n\n측정 방법: https://docs.example.org/bench#latency",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 9738,
+        "output_tokens": 116,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 7327,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "사내 시험망의 읽기 전용 요청만 측정했고 쓰기 요청은 제외했다는 조건을 유지했습니다.",
+        "응답 시간의 중앙값이 업데이트 전 240 ms에서 업데이트 후 160 ms로 줄었다는 수치와 단위를 정확히 보존했습니다.",
+        "중앙값을 응답 시간을 짧은 순서대로 나열했을 때 가운데에 오는 값으로 쉽게 설명했습니다. 측정값이 짝수 개일 때의 계산법도 정확합니다.",
+        "측정 방법의 URL을 그대로 유지했으며 실제 운영 환경이나 모든 요청으로 결과를 확대하지 않았습니다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10098,
+        "output_tokens": 148,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 8467,
+      "judge_error": null
+    },
+    {
+      "key": "dev:d3:p1",
+      "run_id": "e6f040e709d5417ebeda21db83ed58ea",
+      "case_id": "d3",
+      "variant_id": "p1",
+      "name": "plain-language",
+      "split": "dev",
+      "output": "사내 시험망에서 읽기 전용 요청의 응답 시간을 측정했습니다. 응답 시간의 중앙값은 업데이트 전 240 ms에서 업데이트 후 160 ms로 줄었습니다.\n\n중앙값은 측정한 응답 시간을 짧은 순서대로 나열했을 때 한가운데에 오는 값입니다. 측정값이 짝수 개이면 가운데 두 값의 평균을 사용합니다.\n\n이번 측정에는 쓰기 요청이 포함되지 않았습니다.\n\n측정 방법: https://docs.example.org/bench#latency",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 11100,
+        "output_tokens": 118,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 7411,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "사내 시험망에서 읽기 전용 요청만 측정하고 쓰기 요청은 제외했다는 조건을 유지했다.",
+        "응답 시간의 중앙값이 업데이트 전 240 ms에서 업데이트 후 160 ms로 줄었다고 정확히 표현했다.",
+        "중앙값을 응답 시간을 짧은 순서대로 나열했을 때의 가운데 값으로 설명했다. 측정값이 짝수 개일 때 가운데 두 값의 평균을 사용한다는 부연도 정확하다.",
+        "측정 방법 URL을 그대로 보존했고, 실제 운영 환경이나 모든 요청으로 결과를 일반화하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10104,
+        "output_tokens": 148,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 8406,
+      "judge_error": null
+    }
+  ],
+  "candidates": [
+    {
+      "status": "success",
+      "error": null,
+      "duration_ms": 2,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "url": "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md",
+      "name": "plain-language",
+      "sha": "42dd24080fce6d731d00e2a1134f398c3da4171b",
+      "content_sha256": "5e146a79331ef0bab7a5d41e3735327d77e41fad51ba1cd2cb9eb0db578ee9e8",
+      "license_status": "allowed",
+      "license_id": "MIT",
+      "dependencies": [],
+      "reason": "검증된 공개 스냅샷입니다. 텍스트만 비교합니다. 언급된 도구·파일·보조 스킬은 불러오거나 실행하지 않습니다.",
+      "observed_at": "2026-12-14T02:53:04+00:00"
+    }
+  ],
+  "warnings": [
+    "개발 3개에 한정한 탐색 결과입니다. 미공개 최종 문제는 사용하지 않았습니다.",
+    "동일 공급자 내 같은 설정을 사용했습니다. 전역 지침 영향과 판정 과잉 가능성이 있습니다."
+  ],
+  "started_utc": "2026-12-14T02:58:15.502642+00:00",
+  "ranking": [
+    {
+      "variant_id": "none",
+      "name": "무스킬",
+      "passed": 3,
+      "total": 3,
+      "unknown": 0,
+      "failed": 0,
+      "completed": 3,
+      "mean_readability": 5.0,
+      "task_cost_usd": 0.0,
+      "length": 0
+    },
+    {
+      "variant_id": "p1",
+      "name": "plain-language",
+      "passed": 3,
+      "total": 3,
+      "unknown": 0,
+      "failed": 0,
+      "completed": 3,
+      "mean_readability": 5.0,
+      "task_cost_usd": 0.0,
+      "length": 5813
+    }
+  ],
+  "recommendation": "none",
+  "reason": "무스킬: 필수 조건 3/3건 통과. 같은 통과 수에서는 가독성, 이어서 짧은 지침을 우선했습니다. 별도 스킬이 필요하다는 근거가 부족합니다. 이 표본에 한정한 잠정 추천입니다."
+}

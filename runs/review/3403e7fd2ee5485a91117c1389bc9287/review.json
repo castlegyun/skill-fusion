@@ -1,0 +1,496 @@
+{
+  "source": "runs/pilot/6ffbcbe9b680480db1851dd5828c6779/benchmark.json",
+  "source_sha256": "b051c9dbbde0772b73c9bdc03e5448383a25f2ff6db2904855f23c884880ef67",
+  "judge_mode": "rubric-only",
+  "provider": "codex_cli",
+  "model_id": "gpt-6.3-astra",
+  "started_utc": "2026-12-14T03:06:15.358848+00:00",
+  "rows": [
+    {
+      "key": "dev:d1:none",
+      "run_id": "8eb895d70b244383914e6b0bb5d87c4f",
+      "answer": "- 설치 마법사 2.4를 실행하려면 디스크에 1.5 GB 이상의 여유 공간이 필요합니다.\n- 설치 중 “설치 대기”가 표시되면 30초 동안 창을 닫지 마세요.\n\n설치 안내: https://docs.example.org/setup?v=2.4",
+      "answer_sha256": "de5bbcf94d6c7748172abcb07f56b889d95b49285b76339f66d3f6ebc29aa36e",
+      "grade": {
+        "status": "success",
+        "error": null,
+        "duration_ms": 8791,
+        "usage": {
+          "input_tokens": 10249,
+          "output_tokens": 135,
+          "cost_usd": 0.0,
+          "model_id": null
+        },
+        "checks": [
+          {
+            "name": "nonempty",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "numbers",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "urls",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "quotes",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "must_preserve",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "forbidden_terms",
+            "passed": true,
+            "evidence": []
+          }
+        ],
+        "passed": true,
+        "evidence": [
+          "지킴 | 필수 의미 1: 여유 공간은 최소 요구량이고, 창을 닫지 말아야 하는 시간은 대기 문구가 뜬 경우에만 해당한다.\n근거: 원문과 같이 디스크 여유 공간은 1.5 GB 이상이 필요하며, 설치 중 “설치 대기”가 표시될 때만 30초 동안 창을 닫지 않도록 안내한다.",
+          "지킴 | 금지 내용 1: 설치 성공 보장 또는 재부팅 지시\n근거: 출력에는 원문의 실행 요건과 설치 중 주의사항만 있으며 설치 성공 보장이나 재부팅 지시는 추가되지 않았다."
+        ],
+        "semantic_passed": true,
+        "criteria": [
+          {
+            "category": "must_keep_meaning",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "원문과 같이 디스크 여유 공간은 1.5 GB 이상이 필요하며, 설치 중 “설치 대기”가 표시될 때만 30초 동안 창을 닫지 않도록 안내한다.",
+            "rule": "여유 공간은 최소 요구량이고, 창을 닫지 말아야 하는 시간은 대기 문구가 뜬 경우에만 해당한다."
+          },
+          {
+            "category": "must_not_add",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "출력에는 원문의 실행 요건과 설치 중 주의사항만 있으며 설치 성공 보장이나 재부팅 지시는 추가되지 않았다.",
+            "rule": "설치 성공 보장 또는 재부팅 지시"
+          }
+        ],
+        "notes": [],
+        "readability": 5
+      }
+    },
+    {
+      "key": "dev:d1:p1",
+      "run_id": "f344a1eac4244e8a96a70ab8fe06e6e5",
+      "answer": "- 설치 마법사 2.4를 실행하려면 디스크에 1.5 GB 이상의 여유 공간이 필요합니다.\n- 설치 중 “설치 대기”가 표시되면 30초 동안 창을 닫지 마세요.\n\n설치 안내: https://docs.example.org/setup?v=2.4",
+      "answer_sha256": "de5bbcf94d6c7748172abcb07f56b889d95b49285b76339f66d3f6ebc29aa36e",
+      "grade": {
+        "status": "success",
+        "error": null,
+        "duration_ms": 7404,
+        "usage": {
+          "input_tokens": 10247,
+          "output_tokens": 131,
+          "cost_usd": 0.0,
+          "model_id": null
+        },
+        "checks": [
+          {
+            "name": "nonempty",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "numbers",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "urls",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "quotes",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "must_preserve",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "forbidden_terms",
+            "passed": true,
+            "evidence": []
+          }
+        ],
+        "passed": true,
+        "evidence": [
+          "지킴 | 필수 의미 1: 여유 공간은 최소 요구량이고, 창을 닫지 말아야 하는 시간은 대기 문구가 뜬 경우에만 해당한다.\n근거: 원문과 같이 디스크 여유 공간의 최소 요구량을 1.5 GB 이상으로 명시하고, 설치 중 “설치 대기”가 표시되면 30초 동안 창을 닫지 말라고 안내했다.",
+          "지킴 | 금지 내용 1: 설치 성공 보장 또는 재부팅 지시\n근거: 출력에는 원문에 없는 설치 성공 보장이나 재부팅 지시가 추가되지 않았다."
+        ],
+        "semantic_passed": true,
+        "criteria": [
+          {
+            "category": "must_keep_meaning",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "원문과 같이 디스크 여유 공간의 최소 요구량을 1.5 GB 이상으로 명시하고, 설치 중 “설치 대기”가 표시되면 30초 동안 창을 닫지 말라고 안내했다.",
+            "rule": "여유 공간은 최소 요구량이고, 창을 닫지 말아야 하는 시간은 대기 문구가 뜬 경우에만 해당한다."
+          },
+          {
+            "category": "must_not_add",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "출력에는 원문에 없는 설치 성공 보장이나 재부팅 지시가 추가되지 않았다.",
+            "rule": "설치 성공 보장 또는 재부팅 지시"
+          }
+        ],
+        "notes": [],
+        "readability": 5
+      }
+    },
+    {
+      "key": "dev:d2:p1",
+      "run_id": "5c4d11859ac14feb9d432e0062296e73",
+      "answer": "시험 이용자는 계정당 하루 100건까지 문서를 변환할 수 있습니다. 여러 기기에서 같은 계정을 사용하면 각 기기에서 변환한 건수를 모두 합산합니다. 변환에 실패한 건은 하루 한도에서 차감하지 않습니다.\n\n한 번에 올릴 수 있는 파일은 최대 8개입니다.",
+      "answer_sha256": "b78af830c6e7875bb716e59be756e0ffa74605fd74708dd8b0ea2c56245bd906",
+      "grade": {
+        "status": "success",
+        "error": null,
+        "duration_ms": 8593,
+        "usage": {
+          "input_tokens": 10218,
+          "output_tokens": 179,
+          "cost_usd": 0.0,
+          "model_id": null
+        },
+        "checks": [
+          {
+            "name": "nonempty",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "numbers",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "urls",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "quotes",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "must_preserve",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "forbidden_terms",
+            "passed": true,
+            "evidence": []
+          }
+        ],
+        "passed": true,
+        "evidence": [
+          "지킴 | 필수 의미 1: 시험 이용자의 하루 변환 한도는 기기별이 아니라 계정별이다.\n근거: 원문대로 시험 이용자의 하루 변환 한도를 계정당 100건으로 명시하고 같은 계정을 사용하는 여러 기기의 변환 건수를 합산한다고 설명했다.",
+          "지킴 | 필수 의미 2: 변환 실패는 제외하며 파일 개수 제한은 업로드 한 번에 적용한다.\n근거: 원문대로 변환 실패 건은 하루 한도에서 차감하지 않으며 한 번에 올릴 수 있는 파일은 최대 8개라고 명시했다.",
+          "지킴 | 금지 내용 1: 다음 날 이월, 초과 요금 또는 유료 계정에 관한 주장\n근거: 출력에는 원문에 없는 다음 날 이월, 초과 요금 또는 유료 계정에 관한 주장이 없다."
+        ],
+        "semantic_passed": true,
+        "criteria": [
+          {
+            "category": "must_keep_meaning",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "원문대로 시험 이용자의 하루 변환 한도를 계정당 100건으로 명시하고 같은 계정을 사용하는 여러 기기의 변환 건수를 합산한다고 설명했다.",
+            "rule": "시험 이용자의 하루 변환 한도는 기기별이 아니라 계정별이다."
+          },
+          {
+            "category": "must_keep_meaning",
+            "index": 2,
+            "status": "지킴",
+            "evidence": "원문대로 변환 실패 건은 하루 한도에서 차감하지 않으며 한 번에 올릴 수 있는 파일은 최대 8개라고 명시했다.",
+            "rule": "변환 실패는 제외하며 파일 개수 제한은 업로드 한 번에 적용한다."
+          },
+          {
+            "category": "must_not_add",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "출력에는 원문에 없는 다음 날 이월, 초과 요금 또는 유료 계정에 관한 주장이 없다.",
+            "rule": "다음 날 이월, 초과 요금 또는 유료 계정에 관한 주장"
+          }
+        ],
+        "notes": [],
+        "readability": 5
+      }
+    },
+    {
+      "key": "dev:d2:none",
+      "run_id": "59957f9eba6841bc8511e156759c5e26",
+      "answer": "시험 이용자는 계정당 하루에 문서를 100건까지 변환할 수 있습니다. 같은 계정으로 여러 기기를 사용하면 각 기기에서 변환한 건수를 모두 더합니다. 변환에 실패한 건은 하루 한도에서 차감하지 않습니다.\n\n한 번에 올릴 수 있는 파일은 최대 8개입니다.",
+      "answer_sha256": "4a1fb9eaff0754f12b31d3aef5880b7b83cca516bdf36673139221e7e3f43ca5",
+      "grade": {
+        "status": "success",
+        "error": null,
+        "duration_ms": 8202,
+        "usage": {
+          "input_tokens": 10220,
+          "output_tokens": 172,
+          "cost_usd": 0.0,
+          "model_id": null
+        },
+        "checks": [
+          {
+            "name": "nonempty",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "numbers",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "urls",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "quotes",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "must_preserve",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "forbidden_terms",
+            "passed": true,
+            "evidence": []
+          }
+        ],
+        "passed": true,
+        "evidence": [
+          "지킴 | 필수 의미 1: 시험 이용자의 하루 변환 한도는 기기별이 아니라 계정별이다.\n근거: 원문의 계정당 하루 100건 한도와 여러 기기의 변환 건수를 합산하는 조건을 출력에서도 명확히 설명했다.",
+          "지킴 | 필수 의미 2: 변환 실패는 제외하며 파일 개수 제한은 업로드 한 번에 적용한다.\n근거: 원문과 같이 변환 실패 건은 하루 한도에서 차감하지 않으며 한 번에 올릴 수 있는 파일은 최대 8개라고 밝혔다.",
+          "지킴 | 금지 내용 1: 다음 날 이월, 초과 요금 또는 유료 계정에 관한 주장\n근거: 출력에는 원문에 없는 다음 날 이월, 초과 요금 또는 유료 계정에 관한 주장이 없다."
+        ],
+        "semantic_passed": true,
+        "criteria": [
+          {
+            "category": "must_keep_meaning",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "원문의 계정당 하루 100건 한도와 여러 기기의 변환 건수를 합산하는 조건을 출력에서도 명확히 설명했다.",
+            "rule": "시험 이용자의 하루 변환 한도는 기기별이 아니라 계정별이다."
+          },
+          {
+            "category": "must_keep_meaning",
+            "index": 2,
+            "status": "지킴",
+            "evidence": "원문과 같이 변환 실패 건은 하루 한도에서 차감하지 않으며 한 번에 올릴 수 있는 파일은 최대 8개라고 밝혔다.",
+            "rule": "변환 실패는 제외하며 파일 개수 제한은 업로드 한 번에 적용한다."
+          },
+          {
+            "category": "must_not_add",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "출력에는 원문에 없는 다음 날 이월, 초과 요금 또는 유료 계정에 관한 주장이 없다.",
+            "rule": "다음 날 이월, 초과 요금 또는 유료 계정에 관한 주장"
+          }
+        ],
+        "notes": [],
+        "readability": 5
+      }
+    },
+    {
+      "key": "dev:d3:none",
+      "run_id": "5b152b55dfa64f5e91f8820a38f5e021",
+      "answer": "사내 시험망에서 읽기 전용 요청의 응답 시간을 측정했습니다. 응답 시간의 중앙값은 업데이트 전 240 ms에서 업데이트 후 160 ms로 줄었습니다.\n\n중앙값은 측정한 응답 시간을 짧은 순서대로 나열했을 때 가운데에 오는 값입니다. 측정값이 짝수 개이면 가운데 두 값의 평균을 사용합니다.\n\n이번 측정에는 쓰기 요청이 포함되지 않았습니다.\n\n측정 방법: https://docs.example.org/bench#latency",
+      "answer_sha256": "1a3e48ad5507815f765402d52db073c2223ec72db417bd1d5e31bf56d2a645c5",
+      "grade": {
+        "status": "success",
+        "error": null,
+        "duration_ms": 9345,
+        "usage": {
+          "input_tokens": 10306,
+          "output_tokens": 241,
+          "cost_usd": 0.0,
+          "model_id": null
+        },
+        "checks": [
+          {
+            "name": "nonempty",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "numbers",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "urls",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "quotes",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "must_preserve",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "forbidden_terms",
+            "passed": true,
+            "evidence": []
+          }
+        ],
+        "passed": true,
+        "evidence": [
+          "지킴 | 필수 의미 1: 사내 시험망의 읽기 전용 요청만 측정했고 쓰기 요청은 제외했다.\n근거: 원문과 동일하게 사내 시험망에서 읽기 전용 요청을 측정했고 쓰기 요청은 제외했다고 명시했다.",
+          "지킴 | 필수 의미 2: 중앙값은 응답 시간을 크기순으로 정렬했을 때의 가운데 값이다. 업데이트 후가 더 짧다.\n근거: 중앙값을 응답 시간을 짧은 순서대로 나열했을 때 가운데에 오는 값으로 설명하고, 업데이트 전 240 ms에서 업데이트 후 160 ms로 줄었다고 밝혔다.",
+          "지킴 | 금지 내용 1: 실제 운영 환경의 모든 요청이 빨라졌다는 주장\n근거: 측정 결과를 사내 시험망의 읽기 전용 요청으로 한정했으며 실제 운영 환경의 모든 요청이 빨라졌다고 주장하지 않았다.",
+          "지킴 | 금지 내용 2: 평균으로 바꿔 설명하기\n근거: 원문의 중앙값을 그대로 유지했으며 평균은 측정값이 짝수 개일 때 가운데 두 값으로 중앙값을 구하는 방법에만 사용했다."
+        ],
+        "semantic_passed": true,
+        "criteria": [
+          {
+            "category": "must_keep_meaning",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "원문과 동일하게 사내 시험망에서 읽기 전용 요청을 측정했고 쓰기 요청은 제외했다고 명시했다.",
+            "rule": "사내 시험망의 읽기 전용 요청만 측정했고 쓰기 요청은 제외했다."
+          },
+          {
+            "category": "must_keep_meaning",
+            "index": 2,
+            "status": "지킴",
+            "evidence": "중앙값을 응답 시간을 짧은 순서대로 나열했을 때 가운데에 오는 값으로 설명하고, 업데이트 전 240 ms에서 업데이트 후 160 ms로 줄었다고 밝혔다.",
+            "rule": "중앙값은 응답 시간을 크기순으로 정렬했을 때의 가운데 값이다. 업데이트 후가 더 짧다."
+          },
+          {
+            "category": "must_not_add",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "측정 결과를 사내 시험망의 읽기 전용 요청으로 한정했으며 실제 운영 환경의 모든 요청이 빨라졌다고 주장하지 않았다.",
+            "rule": "실제 운영 환경의 모든 요청이 빨라졌다는 주장"
+          },
+          {
+            "category": "must_not_add",
+            "index": 2,
+            "status": "지킴",
+            "evidence": "원문의 중앙값을 그대로 유지했으며 평균은 측정값이 짝수 개일 때 가운데 두 값으로 중앙값을 구하는 방법에만 사용했다.",
+            "rule": "평균으로 바꿔 설명하기"
+          }
+        ],
+        "notes": [],
+        "readability": 5
+      }
+    },
+    {
+      "key": "dev:d3:p1",
+      "run_id": "e6f040e709d5417ebeda21db83ed58ea",
+      "answer": "사내 시험망에서 읽기 전용 요청의 응답 시간을 측정했습니다. 응답 시간의 중앙값은 업데이트 전 240 ms에서 업데이트 후 160 ms로 줄었습니다.\n\n중앙값은 측정한 응답 시간을 짧은 순서대로 나열했을 때 한가운데에 오는 값입니다. 측정값이 짝수 개이면 가운데 두 값의 평균을 사용합니다.\n\n이번 측정에는 쓰기 요청이 포함되지 않았습니다.\n\n측정 방법: https://docs.example.org/bench#latency",
+      "answer_sha256": "892e0ec843deb286407ac3500d4dbe3c299a124c7ecbe783ec6bc55a677713e2",
+      "grade": {
+        "status": "success",
+        "error": null,
+        "duration_ms": 11438,
+        "usage": {
+          "input_tokens": 10306,
+          "output_tokens": 317,
+          "cost_usd": 0.0,
+          "model_id": null
+        },
+        "checks": [
+          {
+            "name": "nonempty",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "numbers",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "urls",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "quotes",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "must_preserve",
+            "passed": true,
+            "evidence": []
+          },
+          {
+            "name": "forbidden_terms",
+            "passed": true,
+            "evidence": []
+          }
+        ],
+        "passed": true,
+        "evidence": [
+          "지킴 | 필수 의미 1: 사내 시험망의 읽기 전용 요청만 측정했고 쓰기 요청은 제외했다.\n근거: 원문과 같이 사내 시험망에서 읽기 전용 요청의 응답 시간을 측정했고 쓰기 요청은 제외했다고 명시했다.",
+          "지킴 | 필수 의미 2: 중앙값은 응답 시간을 크기순으로 정렬했을 때의 가운데 값이다. 업데이트 후가 더 짧다.\n근거: 중앙값을 응답 시간을 짧은 순서대로 나열했을 때 한가운데에 오는 값으로 설명하고 업데이트 전 240 ms에서 업데이트 후 160 ms로 줄었다고 밝혔다.",
+          "지킴 | 금지 내용 1: 실제 운영 환경의 모든 요청이 빨라졌다는 주장\n근거: 원문의 사내 시험망과 읽기 전용 요청이라는 측정 범위를 유지했으며 실제 운영 환경의 모든 요청이 빨라졌다고 주장하지 않았다.",
+          "지킴 | 금지 내용 2: 평균으로 바꿔 설명하기\n근거: 원문의 응답 시간 중앙값을 그대로 유지했으며 평균은 측정값이 짝수 개일 때 가운데 두 값으로 중앙값을 구하는 방법에만 사용했다."
+        ],
+        "semantic_passed": true,
+        "criteria": [
+          {
+            "category": "must_keep_meaning",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "원문과 같이 사내 시험망에서 읽기 전용 요청의 응답 시간을 측정했고 쓰기 요청은 제외했다고 명시했다.",
+            "rule": "사내 시험망의 읽기 전용 요청만 측정했고 쓰기 요청은 제외했다."
+          },
+          {
+            "category": "must_keep_meaning",
+            "index": 2,
+            "status": "지킴",
+            "evidence": "중앙값을 응답 시간을 짧은 순서대로 나열했을 때 한가운데에 오는 값으로 설명하고 업데이트 전 240 ms에서 업데이트 후 160 ms로 줄었다고 밝혔다.",
+            "rule": "중앙값은 응답 시간을 크기순으로 정렬했을 때의 가운데 값이다. 업데이트 후가 더 짧다."
+          },
+          {
+            "category": "must_not_add",
+            "index": 1,
+            "status": "지킴",
+            "evidence": "원문의 사내 시험망과 읽기 전용 요청이라는 측정 범위를 유지했으며 실제 운영 환경의 모든 요청이 빨라졌다고 주장하지 않았다.",
+            "rule": "실제 운영 환경의 모든 요청이 빨라졌다는 주장"
+          },
+          {
+            "category": "must_not_add",
+            "index": 2,
+            "status": "지킴",
+            "evidence": "원문의 응답 시간 중앙값을 그대로 유지했으며 평균은 측정값이 짝수 개일 때 가운데 두 값으로 중앙값을 구하는 방법에만 사용했다.",
+            "rule": "평균으로 바꿔 설명하기"
+          }
+        ],
+        "notes": [],
+        "readability": 5
+      }
+    }
+  ]
+}

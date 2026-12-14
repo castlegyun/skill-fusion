@@ -1,0 +1,47 @@
+{
+  "experiment_id": "6ffbcbe9b680480db1851dd5828c6779",
+  "candidates": [
+    {
+      "status": "success",
+      "error": null,
+      "duration_ms": 2,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "url": "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md",
+      "name": "plain-language",
+      "sha": "42dd24080fce6d731d00e2a1134f398c3da4171b",
+      "content_sha256": "5e146a79331ef0bab7a5d41e3735327d77e41fad51ba1cd2cb9eb0db578ee9e8",
+      "license_status": "allowed",
+      "license_id": "MIT",
+      "dependencies": [],
+      "reason": "검증된 공개 스냅샷입니다. 텍스트만 비교합니다. 언급된 도구·파일·보조 스킬은 불러오거나 실행하지 않습니다.",
+      "observed_at": "2026-12-14T02:53:04+00:00"
+    }
+  ],
+  "excluded": [],
+  "cases": [
+    {
+      "case_id": "d1",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "185a80ca954a9859f8e0e424ef8e6609ddfcbf992ca868a36610a9c84e718628"
+    },
+    {
+      "case_id": "d2",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "71f0e0fbad9d5e804f546939f90eacc0f636d8049a4bd9eddb47a60b98e4910a"
+    },
+    {
+      "case_id": "d3",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "15730d44e952bd7dea35bb8f5b81338546c008273e82bc9e8e3c678c10428fd4"
+    }
+  ],
+  "revisions": []
+}
