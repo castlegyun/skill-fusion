@@ -13,6 +13,7 @@ from .report import HOLD, decide, export_result, files, save_variant
 from .schemas import (CallSpec, ExportIn, FetchIn, FetchOut, FlowError, ModelResult,
                       SaveVariantIn, SearchIn, SearchOut, Snapshot, State)
 from .tasks import budget_timeout, case_meta, next_pair, work_one
+from .freeze import freeze, verify
 
 
 class Workflow:
@@ -93,6 +94,11 @@ class Workflow:
 
         # No final cases are read until development methods have been frozen.
         split = "final" if s.state == State.VALIDATING else "dev"
+        if split == "final":
+            if s.data.get("final_confirmation_pending") or not s.data.get("final_confirmed"):
+                return self._save(s, owner, {"stop_reason": "조건 동결 완료. 최종 4문제 실행을 확인하세요."},
+                                  State.PAUSED)
+            verify(s)
         cases = load_cases(split)
         if p.mode == "trial":
             cases = cases[:2]
@@ -233,7 +239,10 @@ class Workflow:
         patch = {"_frozen": [v["variant_id"] for v in chosen],
                  "observations": [*s.data["observations"], reason]}
         if s.plan.mode == "full":
-            return self._save(s, owner, patch, State.VALIDATING)
+            patch.update(frozen=freeze(s, chosen), final_confirmation_pending=True,
+                         stop_reason="개발 후보 고정 완료. 확인 전까지 최종 자료는 읽지 않습니다.")
+            locked = self._save(s, owner, patch, State.VALIDATING)
+            return self._save(locked, owner, state=State.PAUSED)
         s = self._save(s, owner, patch)
         return self._rank(s, owner, chosen, "dev", 2 if s.plan.mode == "trial" else 3)
 

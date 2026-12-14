@@ -5,7 +5,7 @@
   <div><h1>{{ states[snap.state] }}</h1><p class="lead">{{ plan.goal }}</p></div>
   <div class="line">
     {% if running %}{{ action("pause", "일시중단") }}
-    {% elif not unresolved %}{{ action("resume", "이어서 실행", "primary") }}{% endif %}
+    {% elif not unresolved and not data.final_confirmation_pending %}{{ action("resume", "이어서 실행", "primary") }}{% endif %}
     {{ action("cancel", "실행 취소", "text") }}
   </div>
 </div>
@@ -20,6 +20,20 @@
     <noscript>진행하려면 자바스크립트를 켠 뒤 이 페이지를 새로고침하세요.</noscript>
   </form>
 {% else %}
+  {% if data.final_confirmation_pending %}
+    <section class="paper" id="freeze">
+      <h2>최종 평가 전 확인</h2>
+      <p>개발을 마쳤습니다. 아래 지침과 모델을 고정한 뒤에만 최종 4개를 한 번씩 비교합니다. 최종 평가를 시작하면 결과를 보고 지침을 다시 고치지 않습니다.</p>
+      <ul>{% for v in data.frozen.candidates %}<li>{{ v.name }} · {{ v.sha256[:12] }}</li>{% endfor %}</ul>
+      <p>편집: {{ plan.model_id }} · 판정: {{ plan.control_model_id or plan.model_id }}</p>
+      <a id="manifest" download href="/experiments/{{ snap.experiment_id }}/files/freeze.json">고정 내역 내려받기</a>
+      <form method="post" action="/experiments/{{ snap.experiment_id }}/confirm_final">
+        {{ hidden() }}<input type="hidden" name="manifest_sha256" value="{{ data.frozen.manifest_sha256 }}">
+        <label class="check"><input type="checkbox" name="confirm" required value="1">위 조건의 최종 자료 전송과 평가를 확인했습니다.</label>
+        <button type="submit" id="confirm_final" class="primary">최종 4문제 평가 시작</button>
+      </form>
+    </section>
+  {% else %}
   {% for item in unresolved %}
     <form class="notice" method="post" action="/experiments/{{ snap.experiment_id }}/acknowledge_unknown">
       {{ hidden() }}<input type="hidden" name="key" value="{{ item.key }}">
@@ -31,6 +45,7 @@
   {% else %}
     <p class="notice">저장된 호출 기록을 유지합니다. 한도나 설정 문제를 해결한 뒤 이어서 실행하세요.</p>
   {% endfor %}
+  {% endif %}
 {% endif %}
 {{ observations() }}
 <section class="paper">

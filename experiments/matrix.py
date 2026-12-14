@@ -8,6 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from engine.report import files
+from engine.freeze import source_hashes
 from engine.schemas import FlowError, Plan, State
 from engine.service import Service
 from experiments.pilot import GOAL
@@ -23,7 +24,7 @@ ARMS = {
 }
 
 
-def run_arm(service, root, label, dataset):
+def run_arm(service, root, label, dataset, fingerprints):
     editor, description, improve = ARMS[label]
     owner = "local-comparison"
     plan = Plan(goal=GOAL, provider=editor, control_model_id="gpt-6.3-astra", mode="dev",
@@ -32,7 +33,8 @@ def run_arm(service, root, label, dataset):
     eid = s.experiment_id
     path = root / (label + "-" + eid)
     path.mkdir()
-    service.store.update(eid, owner, patch={"comparison_arm": label, "dev_file_sha256": dataset})
+    service.store.update(eid, owner, patch={"comparison_arm": label, "dev_file_sha256": dataset,
+                                           "engine_sha256": fingerprints})
     print(label, eid, s.plan.model_id, s.plan.control_model_id, description, improve, flush=True)
     s = service.approve(eid, owner)
     try:
@@ -77,12 +79,13 @@ def main():
     digest = sha256(dev.read_bytes()).hexdigest()
     root.mkdir(parents=True)
     print("batch", uid, "dev", digest, flush=True)
+    fingerprints = source_hashes()
     service = Service(f"sqlite:///./.work/matrix-{uid}.db")
     try:
         for label in args.arms:
-            if sha256(dev.read_bytes()).hexdigest() != digest:
+            if sha256(dev.read_bytes()).hexdigest() != digest or source_hashes() != fingerprints:
                 raise ValueError("Data changed; stopping rather than mixing versions")
-            if not run_arm(service, root, label, digest):
+            if not run_arm(service, root, label, digest, fingerprints):
                 print("다른 조건을 계속 호출하지 않고 중단합니다.")
                 raise SystemExit(2)
     finally:

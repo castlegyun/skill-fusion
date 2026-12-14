@@ -211,6 +211,8 @@ def create_app(service=None, *, trial=None) -> FastAPI:
             if current.state != State.WAITING_APPROVAL or form.get("version") != str(current.version):
                 raise FlowError("STALE", "계획이 바뀌었습니다. 최신 내용을 다시 확인하세요.")
             engine.approve(eid, owner)
+        elif action == "confirm_final" and form.get("confirm") == "1":
+            engine.confirm_final(eid, owner, form.get("manifest_sha256", ""))
         elif action in {"pause", "resume", "cancel"}:
             getattr(engine, action)(eid, owner)
         elif action in {"adopt", "reject"}:

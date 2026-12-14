@@ -10,6 +10,7 @@ from . import providers
 from .report import bundle, files, public_data
 from .schemas import FlowError, Invoke, Plan, Snapshot, State, MAX_MS
 from .workflow import Workflow
+from .freeze import verify
 from .tasks import case_meta
 from evals.cases import load_cases
 from sources.public import fetch_skill, search_skills
@@ -152,7 +153,19 @@ class Service:
         return self._visible(self.store.pause(experiment_id, owner))
 
     def resume(self, experiment_id, owner):
-        self._load(experiment_id, owner)
+        current = self._load(experiment_id, owner)
+        if current.data.get("final_confirmation_pending"):
+            raise FlowError("confirm_final", "고정한 후보와 평가 조건을 먼저 확인하세요.", 409)
+        return self._visible(self.store.resume(experiment_id, owner))
+
+    def confirm_final(self, experiment_id, owner, manifest_sha256: str):
+        current = self._load(experiment_id, owner)
+        if (current.state != State.PAUSED or not current.data.get("final_confirmation_pending")
+                or current.data["frozen"]["manifest_sha256"] != manifest_sha256):
+            raise FlowError("confirm_final", "현재 실험과 일치하는 승인 정보가 필요합니다.", 409)
+        verify(current)
+        self.store.update(experiment_id, owner, expected_version=current.version, patch={
+            "final_confirmation_pending": False, "final_confirmed": True})
         return self._visible(self.store.resume(experiment_id, owner))
 
     def acknowledge_unknown(self, experiment_id, owner, key):
@@ -176,6 +189,9 @@ class Service:
 
     def download(self, experiment_id, owner, name):
         s = self._load(experiment_id, owner)
+        if name == "freeze.json" and s.data.get("frozen"):
+            import json
+            return (json.dumps(s.data["frozen"], ensure_ascii=False, indent=2) + "\n").encode(), "application/json"
         if (s.state not in {State.WAITING_REVIEW, State.COMPLETED, State.BUDGET_EXHAUSTED,
                            State.FAILED, State.CANCELLED} or name not in s.data.get("artifacts", [])):
             raise FlowError("not_found", "다운로드할 수 없는 파일입니다.", 404)

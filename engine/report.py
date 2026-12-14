@@ -111,6 +111,7 @@ def files(s: Snapshot) -> dict[str, bytes]:
         "approved": s.approved, "tasks": s.tasks, "calls": s.calls,
         "elapsed_ms": s.elapsed_ms, "observed_incremental_cost_usd": cost,
         "known_cost_subtotal_usd": s.spent_usd,
+        "cost_basis": "additional_spend_limit_not_vendor_invoice", "billed_cost_usd": None,
         "known_tokens": sum(t.usage.input_tokens+t.usage.output_tokens for t in token_complete)
         if token_complete else None, "token_measurements": len(token_complete),
         "trace": [t.model_dump(mode="json") for t in s.trace], **d,
@@ -125,7 +126,9 @@ def files(s: Snapshot) -> dict[str, bytes]:
              "", f'**추천:** {_cell(d.get("recommendation", HOLD))}',
              _cell(d.get("reason", "")), _cell(d.get("stop_reason", "")), "",
              f"편집 {s.tasks}회 · 도구·모델 총 {s.calls}회 · {s.elapsed_ms} ms",
-             f'추가 비용(USD): {cost if cost is not None else "미확인"} · 구독료 별도',
+             f'추가 지출 설정(USD): {cost if cost is not None else "미확인"} · 실제 청구액 미확인 · 구독료 별도',
+             f'관측 토큰: {bench["known_tokens"] if token_complete else "미확인"} ({len(token_complete)}호출) · '
+             f'판정: {_cell(s.plan.control_model_id or s.plan.model_id)}',
              "", "| 방식 | 필수 조건 통과 | 미판정 | 가독성(5점) |", "|---|---:|---:|---:|",
              *table, "", "## 관찰과 다음 행동", "",
              *["- " + _cell(x) for x in d.get("observations", [])],
@@ -147,7 +150,7 @@ def files(s: Snapshot) -> dict[str, bytes]:
     }
     selected = _selected(s)
     originals = [v for v in s.data.get("_variants", []) if v["kind"] == "original"]
-    if selected and all(v.get("license_text") and v.get("license_id") == "MIT" for v in originals):
+    if selected and originals and all(v.get("license_text") and v.get("license_id") == "MIT" for v in originals):
         result["SKILL.md"] = selected["content"]
         result["LICENSES.txt"] = "\n\n".join(
             v["url"] + "\n" + v["license_text"] +
