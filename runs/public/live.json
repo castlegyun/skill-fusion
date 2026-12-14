@@ -1,0 +1,108 @@
+{
+  "method": "Anonymous GitHub repository search + branch tree lookup. Candidate suggestions only, not licensed for use until checked. Exclusion checked independently at an exact commit before loading SKILL.md.",
+  "license_check": {
+    "input": {
+      "url": "https://github.com/lemonhall/asd-ste100-skill-zh/blob/01345c50d240ab5f5ee34c95702adb6078a70f1b/SKILL.md"
+    },
+    "output": {
+      "status": "success",
+      "error": null,
+      "duration_ms": 1260,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "url": "https://github.com/lemonhall/asd-ste100-skill-zh/blob/01345c50d240ab5f5ee34c95702adb6078a70f1b/SKILL.md",
+      "name": "",
+      "content": "",
+      "sha": "01345c50d240ab5f5ee34c95702adb6078a70f1b",
+      "content_sha256": "",
+      "license_status": "unknown",
+      "license_id": "",
+      "license_text": "",
+      "notice": "",
+      "dependencies": [],
+      "reason": "GitHub SPDX: NOASSERTION. 라이선스 또는 고지 범위를 확인할 수 없어 원문 사용과 재배포를 제외했습니다.",
+      "observed_at": "2026-12-14T02:59:18+00:00"
+    },
+    "license_url": "https://github.com/lemonhall/asd-ste100-skill-zh/blob/01345c50d240ab5f5ee34c95702adb6078a70f1b/LICENSE"
+  },
+  "searches": [
+    {
+      "input": {
+        "query": "technical writing",
+        "source": "github",
+        "limit": 3,
+        "description": "detailed"
+      },
+      "output": {
+        "status": "success",
+        "error": null,
+        "duration_ms": 1520,
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": 0.0,
+          "model_id": null
+        },
+        "candidates": [
+          {
+            "url": "https://github.com/luoling8192/technical-writing/blob/main/SKILL.md",
+            "name": "technical-writing",
+            "popularity": 226,
+            "metric_type": "github_stars",
+            "observed_at": "2026-12-14T02:59:19+00:00",
+            "source": "github"
+          },
+          {
+            "url": "https://github.com/mzopedia/simplified-technical-chinese/blob/main/SKILL.md",
+            "name": "simplified-technical-chinese",
+            "popularity": 97,
+            "metric_type": "github_stars",
+            "observed_at": "2026-12-14T02:59:19+00:00",
+            "source": "github"
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "query": "plain language",
+        "source": "github",
+        "limit": 3,
+        "description": "detailed"
+      },
+      "output": {
+        "status": "success",
+        "error": null,
+        "duration_ms": 1515,
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "cost_usd": 0.0,
+          "model_id": null
+        },
+        "candidates": [
+          {
+            "url": "https://github.com/docwriter-org/plain-writing-skill/blob/main/skills/plain-writing/SKILL.md",
+            "name": "plain-writing",
+            "popularity": 759,
+            "metric_type": "github_stars",
+            "observed_at": "2026-12-14T02:59:21+00:00",
+            "source": "github"
+          },
+          {
+            "url": "https://github.com/luchasarie/bro-skill/blob/main/SKILL.md",
+            "name": "bro-skill",
+            "popularity": 505,
+            "metric_type": "github_stars",
+            "observed_at": "2026-12-14T02:59:21+00:00",
+            "source": "github"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "success",
+  "error": null,
+  "duration_ms": 2034,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_usd": 0.0,
+    "model_id": null
+  },
+  "candidates": [
+    {
+      "url": "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md",
+      "name": "plain-language",
+      "popularity": 8,
+      "metric_type": "github_stars",
+      "observed_at": "2026-12-14T02:53:03+00:00",
+      "source": "github_snapshot"
+    },
+    {
+      "url": "https://github.com/mlwelles/technical-writing-density/blob/55d9dc6ddb969eb24d4a8d99a64a4b423f18c72c/skills/technical-writing-density/SKILL.md",
+      "name": "technical-writing-density",
+      "popularity": 2,
+      "metric_type": "github_stars",
+      "observed_at": "2026-12-14T02:53:05+00:00",
+      "source": "github_snapshot"
+    },
+    {
+      "url": "https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/SKILL.md",
+      "name": "humanizer",
+      "popularity": 80382,
+      "metric_type": "github_stars",
+      "observed_at": "2026-12-14T02:53:07+00:00",
+      "source": "github_snapshot"
+    }
+  ]
+}

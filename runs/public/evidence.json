@@ -1,0 +1,44 @@
+{
+  "method": "Manual public GitHub shortlist, not live search results. Unauthenticated API GETs, commit-pinned tree/blob/license checks. Stars apply to repositories, not individual skills.",
+  "sources": [
+    {
+      "url": "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md",
+      "sha": "42dd24080fce6d731d00e2a1134f398c3da4171b",
+      "content_sha256": "5e146a79331ef0bab7a5d41e3735327d77e41fad51ba1cd2cb9eb0db578ee9e8",
+      "content_bytes": 5833,
+      "license_id": "MIT",
+      "license_url": "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/LICENSE",
+      "license_sha256": "3a9cf254e155282014880e9569b9039bc17ce6a43919df23741cf14d24481244",
+      "observed_at": "2026-12-14T02:53:04+00:00",
+      "repository_metadata_url": "https://api.github.com/repos/arjunprabhulal/agent-skills",
+      "repository_stars": 8,
+      "stars_observed_at": "2026-12-14T02:53:03+00:00"
+    },
+    {
+      "url": "https://github.com/mlwelles/technical-writing-density/blob/55d9dc6ddb969eb24d4a8d99a64a4b423f18c72c/skills/technical-writing-density/SKILL.md",
+      "sha": "55d9dc6ddb969eb24d4a8d99a64a4b423f18c72c",
+      "content_sha256": "3a090a3c9da6205e7d5afd0376a601bc8155e63376b0042f0250e98242512b9e",
+      "content_bytes": 4560,
+      "license_id": "MIT",
+      "license_url": "https://github.com/mlwelles/technical-writing-density/blob/55d9dc6ddb969eb24d4a8d99a64a4b423f18c72c/LICENSE",
+      "license_sha256": "fd7dd2b571b353fbae44267b2135d64a40391f54f2ab521afab5ef7a057f78a4",
+      "observed_at": "2026-12-14T02:53:06+00:00",
+      "repository_metadata_url": "https://api.github.com/repos/mlwelles/technical-writing-density",
+      "repository_stars": 2,
+      "stars_observed_at": "2026-12-14T02:53:05+00:00"
+    },
+    {
+      "url": "https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/SKILL.md",
+      "sha": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "content_sha256": "27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62",
+      "content_bytes": 22025,
+      "license_id": "MIT",
+      "license_url": "https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/LICENSE",
+      "license_sha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
+      "observed_at": "2026-12-14T02:53:08+00:00",
+      "repository_metadata_url": "https://api.github.com/repos/blader/humanizer",
+      "repository_stars": 80382,
+      "stars_observed_at": "2026-12-14T02:53:07+00:00"
+    }
+  ]
+}
