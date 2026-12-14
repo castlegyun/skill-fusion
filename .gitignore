@@ -8,3 +8,15 @@ __pycache__/
 *.sqlite3
 .pytest_cache/
 node_modules/
+.work/
+.cache/
+*.db-*
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+.coverage
+artifacts/
+runs/private/
+runs/*/raw/
+*.log
+.playwright/
