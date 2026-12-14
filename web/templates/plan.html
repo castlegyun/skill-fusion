@@ -8,8 +8,13 @@
       <button type="button" id="example" class="text" hidden>예시 넣기</button>
     </div>
     <textarea id="goal" name="goal" maxlength="1000" rows="3" placeholder="수치와 인용을 유지하며 설치 안내를 쉽게 고쳐 줘." required>{{ plan.goal if plan else '' }}</textarea>
+    <div class="chips" aria-label="예시 목표">
+      <button type="button" data-goal="숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘.">숫자·링크 유지하며 쉽게</button>
+      <button type="button" data-goal="출처와 모든 수치는 남기고, 휴대폰 공지처럼 짧게 줄여 줘.">휴대폰 공지로 짧게</button>
+      <button type="button" data-goal="인용과 제한 조건은 지키면서 초보자용 설치 안내로 바꿔 줘.">초보자용 설치 안내로</button>
+    </div>
     {% if trial %}
-      <p class="small">체험에서는 검증된 plain-language 원본 한 개와 스킬 없는 방식을 개발 문서 두 개로 비교합니다. 별도 설치는 하지 않습니다.</p>
+      <p class="small">고칠 방향 <b>한 문장</b>만 적으면 됩니다. 문서는 넣지 않습니다. 시험 재료는 준비된 예시 기술 문서 2개(숫자·링크가 많은 설치 안내·측정 보고)이고, 시험받는 스킬은 공개 저장소의 plain-language 스킬(MIT, 출처 확인됨)입니다. 설치나 실행은 하지 않습니다.</p>
     {% else %}
     <label for="candidate_urls">공개 스킬 주소 <span class="optional">선택</span></label>
     <textarea id="candidate_urls" name="candidate_urls" rows="{{ 1 if trial else 2 }}" spellcheck="false"
@@ -46,13 +51,20 @@
       </details>
     {% endif %}
     <p class="small">개인정보나 비밀 키는 입력하지 마세요. 계획을 승인하기 전에는 외부로 보내지 않습니다.{% if trial %} 계획을 만들 때마다 체험 1회가 차감됩니다.{% endif %}</p>
-    <button id="plan" class="primary wide">{{ '수정한 계획 다시 보기' if snap else '비교 계획 보기' }} <span aria-hidden="true">→</span></button>
+    <button id="plan" class="primary wide">{{ '수정한 계획 다시 보기' if snap else '비교 계획 보기' }}</button>
   </form>
 {% endmacro %}
 
 {% block content %}
-<h1>{{ '이 계획으로 비교할까요?' if snap else '어떤 문서 편집을 비교할까요?' }}</h1>
-<p class="lead">{{ plan.goal if snap else '같은 기술 문서를 스킬 없이, 그리고 공개 스킬을 적용해 고친 뒤 결과를 비교합니다.' }}</p>
+{% if not snap %}
+<section class="hero">
+  <h1>그 AI 스킬, 정말 효과가 있을까요?</h1>
+  <p class="lead">Claude Code·Codex의 스킬(SKILL.md)을 넣고 고친 글과 안 넣고 고친 글을 비교해, 그 스킬을 쓸지 말지 알려 드립니다.</p>
+</section>
+{% else %}
+<h1>이 계획으로 비교할까요?</h1>
+<p class="lead">{{ plan.goal }}</p>
+{% endif %}
 <div class="layout">
   <section class="paper">
     {% if not snap %}
@@ -115,4 +127,38 @@
     {% endif %}
   </aside>
 </div>
+{% if not snap %}
+<section class="example" aria-label="결과 예시">
+  <h2>결과는 이렇게 나옵니다</h2>
+  <p class="small">아래 문장은 설명용 예시입니다. 통과 수(1/2, 2/2)는 배포판에서 실제로 실행한 결과와 같습니다.</p>
+  <div class="diffs">
+    <article class="diff">
+      <div class="head"><h3>스킬 없이 고친 글</h3><span class="badge fail">FAIL 1/2</span></div>
+      <ol>
+        <li data-mark=" "><span>신청한 240팀 중 180팀이 등록했고, 끝낸 96팀만 속도를 쟀어요.</span></li>
+        <li class="del" data-mark="-"><span>“제한된 시험”이라는 전제<em>인용 표현 누락</em></span></li>
+        <li data-mark=" "><span>응답 시간은 290 ms에서 170 ms로 줄었어요.</span></li>
+      </ol>
+    </article>
+    <article class="diff">
+      <div class="head"><h3>스킬 넣고 고친 글 <small>plain-language</small></h3><span class="badge pass">PASS 2/2</span></div>
+      <ol>
+        <li class="add" data-mark="+"><span>“제한된 시험”이라는 전제로,<em>인용 유지</em></span></li>
+        <li data-mark=" "><span>신청 240팀 중 180팀이 등록했고, 완료한 96팀만 속도를 쟀어요.</span></li>
+        <li data-mark=" "><span>응답 시간은 290 ms에서 170 ms로 줄었어요.</span></li>
+      </ol>
+    </article>
+  </div>
+  <div class="verdict"><strong>추천: 이 스킬을 쓰세요</strong><span>결과 화면에서 실제 편집 결과·검사 근거·SKILL.md 파일을 함께 받습니다.</span></div>
+</section>
+<section class="how">
+  <h2>무엇을 넣고, 무엇을 받나요</h2>
+  <div class="grid">
+    <div><h3>넣는 것</h3><p>고칠 방향 한 문장. 원문이나 개인정보는 필요 없어요.</p></div>
+    <div><h3>안에서 하는 일</h3><ul><li>공개 스킬을 찾아 출처·라이선스 확인</li><li>스킬 있이/없이 같은 예시 문서를 각각 편집</li><li>숫자·링크·인용은 코드로, 뜻은 이름을 가린 AI가 채점</li></ul></div>
+    <div class="out"><h3>받는 것</h3><p><b>추천 한 줄</b>(이 스킬 쓰기 / 스킬 없이 / 판단 보류), 실제 편집 결과와 근거, 채택하면 쓸 SKILL.md 파일.</p></div>
+  </div>
+  <p class="small">계획을 먼저 보여 드리고, 승인해야 실행합니다. 체험은 보통 30초 안에 끝나요. 스킬은 텍스트로만 읽고 설치하거나 실행하지 않습니다.</p>
+</section>
+{% endif %}
 {% endblock %}

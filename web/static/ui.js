@@ -10,6 +10,15 @@ if (example) {
   };
 }
 
+document.querySelectorAll("[data-goal]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const goal = chip.closest("form")?.querySelector("textarea[name=goal]") || document.querySelector("#goal");
+    if (!goal) return;
+    goal.value = chip.dataset.goal;
+    goal.focus();
+  });
+});
+
 let stopped = false;
 document.addEventListener("submit", (event) => {
   if (event.submitter?.id === "cancel" && !confirm("이 실험을 취소할까요?")) {
