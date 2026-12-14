@@ -277,3 +277,9 @@ footer { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 32px 0 48px; bo
 .caution { margin: 12px 0 0; padding: 8px 12px; border-radius: 8px; background: #fff8e6; color: #7a5200; font-size: .9rem }
 .use .howto { margin-top: 8px } .use .howto .button { margin-top: 6px }
 .use code { font: .8rem var(--mono); background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere }
+.status-box { margin-top: 22px; border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: 10px; padding: 14px 18px; background: #fff }
+.status-box.stuck { border-left-color: #e6a700; background: #fffdf5 }
+.status-box p { margin: 0 0 8px; font-size: .95rem; color: var(--body) }
+.status-box .state b:first-child, .status-box .todo b:first-child { display: inline-block; font-size: .78rem; font-weight: 600; color: #fff; background: var(--ink); border-radius: 99px; padding: 1px 8px; margin-right: 6px; vertical-align: 1px }
+.status-box.stuck .state b:first-child { background: #b27c00 }
+.status-box form { margin-top: 6px }

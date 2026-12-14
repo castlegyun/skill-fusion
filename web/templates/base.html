@@ -110,6 +110,7 @@
           {% if not o and editing|length >= 2 and editing[0] == c.case_id and editing[1] in (v.name, '무스킬' if v.variant_id == 'none' else v.name) %}<td class="busy">고치는 중</td>
           {% elif not o and c.split == "final" and data.frozen and v.variant_id not in (data.frozen.candidates or [])|map(attribute="id")|list %}<td class="wait" title="최종 비교에 고르지 않은 방식">비교 안 함</td>
           {% elif not o %}<td class="wait">·</td>
+          {% elif o.judge_status == "pending" and not running %}<td class="unk" title="AI 응답을 받지 못했거나 아직 채점 전이에요">{%- set nsu = namespace(hit=false) -%}{%- for tr in snap.trace if tr.tool == "evaluate_result" and tr.status == "unknown" and (tr.input_summary or "").startswith(c.case_id ~ " ") -%}{%- set nsu.hit = true -%}{%- endfor -%}{{ '응답 없음' if nsu.hit else '채점 전' }}</td>
           {% elif o.judge_status == "pending" %}<td class="busy">채점 중</td>
           {% elif o.judge_status == "not_run" %}<td class="unk" title="모델이 고친 글을 돌려주지 못했어요">미실행</td>
           {% elif o.passed %}<td class="pass">통과</td>
@@ -154,7 +155,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="/static/ui.css?v=6">
+  <link rel="stylesheet" href="/static/ui.css?v=7">
   <script src="/static/ui.js?v=5" defer></script>
 </head>
 <body>

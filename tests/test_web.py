@@ -261,3 +261,19 @@ def test_watch_only_view_never_starts_polling(web):
     watch = c.get(PATH + "?watch=1").text
     assert 'id="poll"' not in watch and "이어서 진행하기" in watch and not engine.calls
     assert 'href="' + PATH + '?watch=1"' in running.text  # error link opens the read-only view
+
+
+def test_stopped_run_says_what_happened_and_what_to_do(web):
+    c, engine, auth = web
+    c.post("/experiments", data={**auth, "goal": GOAL})
+    engine.change(State.PAUSED)
+    engine.snap.data["cases"] = [dict(case_id="d1", split="dev")]
+    engine.snap.data["outputs"] = [dict(case_id="d1", variant_id="none", name="무스킬", split="dev",
+                                        judge_status="pending", passed=None, output="x")]
+    engine.snap.trace = [Trace(key="j", status="unknown", tool="evaluate_result", purpose="judge",
+                               input_summary="d1 · 출력 1자", started_at=1)]
+    stuck = c.get(PATH).text
+    assert "AI 응답을 받지 못해 멈췄어요" in stuck and "지금 상태" in stuck and "할 일" in stuck
+    assert "연습 문서 1의" in stuck and "응답 없음" in stuck and "채점 중" not in stuck
+    done = c.post(PATH + "/acknowledge_unknown", data={**auth, "key": "j", "confirm": "1"}).text
+    assert "잠시 멈춰 있어요" in done and "이어서 실행" in done and "지금 상태" in done
