@@ -1,0 +1,546 @@
+{
+  "A": {
+    "id": "fa6953dc38714274a597e164283ea39f",
+    "path": "runs/matrix/a6b8e8c6d4e440558c5523107e515a88/A-fa6953dc38714274a597e164283ea39f/benchmark.json",
+    "sha256": "0df22be38099b537dfaeacf43018d02717599acfc55980a5a11be3716ee7a2dc",
+    "editor": "claude-haiku-5-5",
+    "observed_edit_models": [
+      "claude-haiku-5-5"
+    ],
+    "control_model_id": "gpt-6.3-astra",
+    "description": "detailed",
+    "improve": true,
+    "first_tool": {
+      "expected": "fetch_skill",
+      "proposed": "fetch_skill",
+      "selected": "fetch_skill",
+      "wrong_tool": false,
+      "reason": "사용자가 별도 주소 1개를 승인했으므로 해당 후보만 읽는다."
+    },
+    "tasks": 12,
+    "calls": 31,
+    "known_tokens": 240523,
+    "token_measurements": 27,
+    "elapsed_ms": 253956,
+    "recommended": "p1",
+    "revision_count": 2,
+    "by_tool": {
+      "evaluate_result": {
+        "count": 12,
+        "ms": 138457,
+        "observed_tokens": 131849,
+        "measured": 12
+      },
+      "export_result": {
+        "count": 1,
+        "ms": 8,
+        "observed_tokens": null,
+        "measured": 0
+      },
+      "fetch_skill": {
+        "count": 1,
+        "ms": 10,
+        "observed_tokens": null,
+        "measured": 0
+      },
+      "optimize": {
+        "count": 2,
+        "ms": 27579,
+        "observed_tokens": 26850,
+        "measured": 2
+      },
+      "plan": {
+        "count": 1,
+        "ms": 5275,
+        "observed_tokens": 9707,
+        "measured": 1
+      },
+      "run_task": {
+        "count": 12,
+        "ms": 81481,
+        "observed_tokens": 72117,
+        "measured": 12
+      },
+      "save_variant": {
+        "count": 2,
+        "ms": 14,
+        "observed_tokens": null,
+        "measured": 0
+      }
+    },
+    "extra_attempts": 0,
+    "non_success": [],
+    "max_extra_usd": 0.0,
+    "billed_cost_usd": null,
+    "recommendation_basis": "plain-language: 필수 조건 2/3건 통과. 같은 통과 수에서는 가독성, 이어서 짧은 지침을 우선했습니다. 이 표본에 한정한 잠정 추천입니다.",
+    "all": {
+      "planned": 12,
+      "completed": 12,
+      "judged": 12,
+      "passed": 7,
+      "semantic_passed": 12,
+      "violations": 5,
+      "unknown": 0,
+      "total_characters": 5987,
+      "mean_characters": 498.9,
+      "edit_tokens": 72117,
+      "edit_token_measurements": 12,
+      "edit_ms": 81390
+    },
+    "paired": {
+      "planned": 6,
+      "completed": 6,
+      "judged": 6,
+      "passed": 3,
+      "semantic_passed": 6,
+      "violations": 3,
+      "unknown": 0,
+      "total_characters": 2945,
+      "mean_characters": 490.8,
+      "edit_tokens": 37718,
+      "edit_token_measurements": 6,
+      "edit_ms": 43357
+    },
+    "scores": [
+      {
+        "variant_id": "p1",
+        "name": "plain-language",
+        "passed": 2,
+        "total": 3,
+        "unknown": 0,
+        "failed": 1,
+        "completed": 3,
+        "mean_readability": 5.0,
+        "task_cost_usd": 0.0,
+        "length": 5813
+      },
+      {
+        "variant_id": "v-1283d8eb62af89a9",
+        "name": "개선안 1",
+        "passed": 2,
+        "total": 3,
+        "unknown": 0,
+        "failed": 1,
+        "completed": 3,
+        "mean_readability": 4.67,
+        "task_cost_usd": 0.0,
+        "length": 693
+      },
+      {
+        "variant_id": "none",
+        "name": "무스킬",
+        "passed": 1,
+        "total": 3,
+        "unknown": 0,
+        "failed": 2,
+        "completed": 3,
+        "mean_readability": 4.67,
+        "task_cost_usd": 0.0,
+        "length": 0
+      }
+    ]
+  },
+  "B": {
+    "id": "0da5c5818efa4f5e891e1906a357650e",
+    "path": "runs/matrix/a6b8e8c6d4e440558c5523107e515a88/B-0da5c5818efa4f5e891e1906a357650e/benchmark.json",
+    "sha256": "3a9015206bacc625cbe75004a6223964c66672e1a342f3b0c186a1e9f7277c5d",
+    "editor": "claude-haiku-5-5",
+    "observed_edit_models": [
+      "claude-haiku-5-5"
+    ],
+    "control_model_id": "gpt-6.3-astra",
+    "description": "short",
+    "improve": true,
+    "first_tool": {
+      "expected": "fetch_skill",
+      "proposed": "fetch_skill",
+      "selected": "fetch_skill",
+      "wrong_tool": false,
+      "reason": "사용자가 지정한 후보 주소가 1개이므로 해당 후보만 읽는다."
+    },
+    "tasks": 12,
+    "calls": 30,
+    "known_tokens": 224207,
+    "token_measurements": 25,
+    "elapsed_ms": 245599,
+    "recommended": "v-b836ef175e21b7f3",
+    "revision_count": 2,
+    "by_tool": {
+      "evaluate_result": {
+        "count": 11,
+        "ms": 125628,
+        "observed_tokens": 121024,
+        "measured": 11
+      },
+      "export_result": {
+        "count": 1,
+        "ms": 11,
+        "observed_tokens": null,
+        "measured": 0
+      },
+      "fetch_skill": {
+        "count": 1,
+        "ms": 10,
+        "observed_tokens": null,
+        "measured": 0
+      },
+      "optimize": {
+        "count": 2,
+        "ms": 28369,
+        "observed_tokens": 26614,
+        "measured": 2
+      },
+      "plan": {
+        "count": 1,
+        "ms": 5179,
+        "observed_tokens": 9644,
+        "measured": 1
+      },
+      "run_task": {
+        "count": 12,
+        "ms": 85348,
+        "observed_tokens": 66925,
+        "measured": 11
+      },
+      "save_variant": {
+        "count": 2,
+        "ms": 14,
+        "observed_tokens": null,
+        "measured": 0
+      }
+    },
+    "extra_attempts": 0,
+    "non_success": [
+      [
+        "edit:dev:d2:v-42919d007010d9c0",
+        "failed",
+        "tool_use_detected"
+      ]
+    ],
+    "max_extra_usd": 0.0,
+    "billed_cost_usd": null,
+    "recommendation_basis": "개선안 1: 필수 조건 2/3건 통과. 같은 통과 수에서는 가독성, 이어서 짧은 지침을 우선했습니다. 이 표본에 한정한 잠정 추천입니다.",
+    "all": {
+      "planned": 12,
+      "completed": 11,
+      "judged": 11,
+      "passed": 3,
+      "semantic_passed": 10,
+      "violations": 8,
+      "unknown": 1,
+      "total_characters": 5631,
+      "mean_characters": 511.9,
+      "edit_tokens": 66925,
+      "edit_token_measurements": 11,
+      "edit_ms": 85253
+    },
+    "paired": {
+      "planned": 6,
+      "completed": 6,
+      "judged": 6,
+      "passed": 0,
+      "semantic_passed": 5,
+      "violations": 6,
+      "unknown": 0,
+      "total_characters": 3110,
+      "mean_characters": 518.3,
+      "edit_tokens": 36253,
+      "edit_token_measurements": 6,
+      "edit_ms": 35132
+    },
+    "scores": [
+      {
+        "variant_id": "v-b836ef175e21b7f3",
+        "name": "개선안 1",
+        "passed": 2,
+        "total": 3,
+        "unknown": 0,
+        "failed": 1,
+        "completed": 3,
+        "mean_readability": 5.0,
+        "task_cost_usd": 0.0,
+        "length": 725
+      },
+      {
+        "variant_id": "none",
+        "name": "무스킬",
+        "passed": 0,
+        "total": 3,
+        "unknown": 0,
+        "failed": 3,
+        "completed": 3,
+        "mean_readability": 4.67,
+        "task_cost_usd": 0.0,
+        "length": 0
+      },
+      {
+        "variant_id": "p1",
+        "name": "plain-language",
+        "passed": 0,
+        "total": 3,
+        "unknown": 0,
+        "failed": 3,
+        "completed": 3,
+        "mean_readability": 4.67,
+        "task_cost_usd": 0.0,
+        "length": 5813
+      }
+    ]
+  },
+  "C": {
+    "id": "34f0eba55ddc4ff5bf8aad9dd3d1b73a",
+    "path": "runs/matrix/a6b8e8c6d4e440558c5523107e515a88/C-34f0eba55ddc4ff5bf8aad9dd3d1b73a/benchmark.json",
+    "sha256": "b11e7eb2871bb8e573bebb7959b5c22d63af5a06e1bfd90e614d2029ac2a88e5",
+    "editor": "gpt-6.3-astra",
+    "observed_edit_models": [],
+    "control_model_id": "gpt-6.3-astra",
+    "description": "detailed",
+    "improve": true,
+    "first_tool": {
+      "expected": "fetch_skill",
+      "proposed": "fetch_skill",
+      "selected": "fetch_skill",
+      "wrong_tool": false,
+      "reason": "사용자가 지정한 주소가 1개이므로 해당 후보만 읽는다."
+    },
+    "tasks": 9,
+    "calls": 23,
+    "known_tokens": 217773,
+    "token_measurements": 20,
+    "elapsed_ms": 215710,
+    "recommended": "none",
+    "revision_count": 1,
+    "by_tool": {
+      "evaluate_result": {
+        "count": 9,
+        "ms": 102360,
+        "observed_tokens": 98464,
+        "measured": 9
+      },
+      "export_result": {
+        "count": 1,
+        "ms": 8,
+        "observed_tokens": null,
+        "measured": 0
+      },
+      "fetch_skill": {
+        "count": 1,
+        "ms": 9,
+        "observed_tokens": null,
+        "measured": 0
+      },
+      "optimize": {
+        "count": 1,
+        "ms": 16914,
+        "observed_tokens": 13218,
+        "measured": 1
+      },
+      "plan": {
+        "count": 1,
+        "ms": 5317,
+        "observed_tokens": 9705,
+        "measured": 1
+      },
+      "run_task": {
+        "count": 9,
+        "ms": 90320,
+        "observed_tokens": 96386,
+        "measured": 9
+      },
+      "save_variant": {
+        "count": 1,
+        "ms": 7,
+        "observed_tokens": null,
+        "measured": 0
+      }
+    },
+    "extra_attempts": 0,
+    "non_success": [],
+    "max_extra_usd": 0.0,
+    "billed_cost_usd": null,
+    "recommendation_basis": "무스킬: 필수 조건 3/3건 통과. 같은 통과 수에서는 가독성, 이어서 짧은 지침을 우선했습니다. 별도 스킬이 필요하다는 근거가 부족합니다. 이 표본에 한정한 잠정 추천입니다.",
+    "all": {
+      "planned": 9,
+      "completed": 9,
+      "judged": 9,
+      "passed": 9,
+      "semantic_passed": 9,
+      "violations": 0,
+      "unknown": 0,
+      "total_characters": 3998,
+      "mean_characters": 444.2,
+      "edit_tokens": 96386,
+      "edit_token_measurements": 9,
+      "edit_ms": 90244
+    },
+    "paired": {
+      "planned": 6,
+      "completed": 6,
+      "judged": 6,
+      "passed": 6,
+      "semantic_passed": 6,
+      "violations": 0,
+      "unknown": 0,
+      "total_characters": 2641,
+      "mean_characters": 440.2,
+      "edit_tokens": 64581,
+      "edit_token_measurements": 6,
+      "edit_ms": 61342
+    },
+    "scores": [
+      {
+        "variant_id": "none",
+        "name": "무스킬",
+        "passed": 3,
+        "total": 3,
+        "unknown": 0,
+        "failed": 0,
+        "completed": 3,
+        "mean_readability": 5.0,
+        "task_cost_usd": 0.0,
+        "length": 0
+      },
+      {
+        "variant_id": "v-e29cca8133e26baf",
+        "name": "개선안 1",
+        "passed": 3,
+        "total": 3,
+        "unknown": 0,
+        "failed": 0,
+        "completed": 3,
+        "mean_readability": 5.0,
+        "task_cost_usd": 0.0,
+        "length": 916
+      },
+      {
+        "variant_id": "p1",
+        "name": "plain-language",
+        "passed": 3,
+        "total": 3,
+        "unknown": 0,
+        "failed": 0,
+        "completed": 3,
+        "mean_readability": 5.0,
+        "task_cost_usd": 0.0,
+        "length": 5813
+      }
+    ]
+  },
+  "D": {
+    "id": "eb8c9d575aaa44d499e4481f5042de93",
+    "path": "runs/matrix/a6b8e8c6d4e440558c5523107e515a88/D-eb8c9d575aaa44d499e4481f5042de93/benchmark.json",
+    "sha256": "ea2a98834bcf28baebf2e5ea438a8a3c5dbd79ea515d912b118c62183d739f7a",
+    "editor": "claude-haiku-5-5",
+    "observed_edit_models": [
+      "claude-haiku-5-5"
+    ],
+    "control_model_id": "gpt-6.3-astra",
+    "description": "detailed",
+    "improve": false,
+    "first_tool": {
+      "expected": "fetch_skill",
+      "proposed": "fetch_skill",
+      "selected": "fetch_skill",
+      "wrong_tool": false,
+      "reason": "사용자가 승인한 주소가 1개이므로 해당 후보만 읽는다."
+    },
+    "tasks": 6,
+    "calls": 15,
+    "known_tokens": 112564,
+    "token_measurements": 13,
+    "elapsed_ms": 110971,
+    "recommended": "p1",
+    "revision_count": 0,
+    "by_tool": {
+      "evaluate_result": {
+        "count": 6,
+        "ms": 67086,
+        "observed_tokens": 65709,
+        "measured": 6
+      },
+      "export_result": {
+        "count": 1,
+        "ms": 8,
+        "observed_tokens": null,
+        "measured": 0
+      },
+      "fetch_skill": {
+        "count": 1,
+        "ms": 9,
+        "observed_tokens": null,
+        "measured": 0
+      },
+      "plan": {
+        "count": 1,
+        "ms": 5192,
+        "observed_tokens": 9703,
+        "measured": 1
+      },
+      "run_task": {
+        "count": 6,
+        "ms": 38153,
+        "observed_tokens": 37152,
+        "measured": 6
+      }
+    },
+    "extra_attempts": 0,
+    "non_success": [],
+    "max_extra_usd": 0.0,
+    "billed_cost_usd": null,
+    "recommendation_basis": "plain-language: 필수 조건 2/3건 통과. 같은 통과 수에서는 가독성, 이어서 짧은 지침을 우선했습니다. 이 표본에 한정한 잠정 추천입니다.",
+    "all": {
+      "planned": 6,
+      "completed": 6,
+      "judged": 6,
+      "passed": 4,
+      "semantic_passed": 6,
+      "violations": 2,
+      "unknown": 0,
+      "total_characters": 2784,
+      "mean_characters": 464.0,
+      "edit_tokens": 37152,
+      "edit_token_measurements": 6,
+      "edit_ms": 38109
+    },
+    "paired": {
+      "planned": 6,
+      "completed": 6,
+      "judged": 6,
+      "passed": 4,
+      "semantic_passed": 6,
+      "violations": 2,
+      "unknown": 0,
+      "total_characters": 2784,
+      "mean_characters": 464.0,
+      "edit_tokens": 37152,
+      "edit_token_measurements": 6,
+      "edit_ms": 38109
+    },
+    "scores": [
+      {
+        "variant_id": "p1",
+        "name": "plain-language",
+        "passed": 2,
+        "total": 3,
+        "unknown": 0,
+        "failed": 1,
+        "completed": 3,
+        "mean_readability": 5.0,
+        "task_cost_usd": 0.0,
+        "length": 5813
+      },
+      {
+        "variant_id": "none",
+        "name": "무스킬",
+        "passed": 2,
+        "total": 3,
+        "unknown": 0,
+        "failed": 1,
+        "completed": 3,
+        "mean_readability": 4.67,
+        "task_cost_usd": 0.0,
+        "length": 0
+      }
+    ]
+  }
+}

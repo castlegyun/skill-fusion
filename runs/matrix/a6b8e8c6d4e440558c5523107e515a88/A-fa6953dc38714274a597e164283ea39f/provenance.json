@@ -1,0 +1,74 @@
+{
+  "experiment_id": "fa6953dc38714274a597e164283ea39f",
+  "candidates": [
+    {
+      "status": "success",
+      "error": null,
+      "duration_ms": 4,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "url": "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md",
+      "name": "plain-language",
+      "sha": "42dd24080fce6d731d00e2a1134f398c3da4171b",
+      "content_sha256": "5e146a79331ef0bab7a5d41e3735327d77e41fad51ba1cd2cb9eb0db578ee9e8",
+      "license_status": "allowed",
+      "license_id": "MIT",
+      "dependencies": [],
+      "reason": "검증된 공개 스냅샷입니다. 텍스트만 비교합니다. 언급된 도구·파일·보조 스킬은 불러오거나 실행하지 않습니다.",
+      "observed_at": "2026-12-14T02:53:04+00:00",
+      "variant_id": "p1",
+      "kind": "original",
+      "popularity": 8,
+      "metric_type": "github_stars",
+      "popularity_observed_at": "2026-12-14T02:53:03+00:00"
+    }
+  ],
+  "excluded": [],
+  "cases": [
+    {
+      "case_id": "d1",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "5b9095d8c20313e7b1fea823a258c7ae548abdd0f68b4a725a8b7f2fdbe0dd81"
+    },
+    {
+      "case_id": "d2",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "40d1a0af1efc68bc19fe881a6fff15eb18b3e0ba3b0c4fb50f41ea93949153c3"
+    },
+    {
+      "case_id": "d3",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "28d60c8debc815e3b53ebfb008705fc20f36a038e0db6f35d8a9864c36c274c4"
+    }
+  ],
+  "revisions": [
+    {
+      "variant_id": "v-1283d8eb62af89a9",
+      "name": "개선안 1",
+      "kind": "improved",
+      "content_sha256": "1283d8eb62af89a9dcdc9c561619f993928de5ee030ce6ace4945d6c0a1d1aa7",
+      "parent_ids": [
+        "p1"
+      ],
+      "reason": "개발 문제에서 필수 위반을 발견해 보존 지침을 보완합니다."
+    },
+    {
+      "variant_id": "v-d73df6a08fe448ac",
+      "name": "개선안 2",
+      "kind": "improved",
+      "content_sha256": "d73df6a08fe448ac5afc3b85aa6a13d50c4a4585edd1d7b6ea131fc47472eed6",
+      "parent_ids": [
+        "p1",
+        "v-1283d8eb62af89a9"
+      ],
+      "reason": "첫 개선안의 미해결 위반을 근거로 한 번 더 수정합니다."
+    }
+  ]
+}

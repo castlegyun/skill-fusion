@@ -1,0 +1,2038 @@
+{
+  "schema_version": "1.1",
+  "experiment_id": "fa6953dc38714274a597e164283ea39f",
+  "state": "WAITING_REVIEW",
+  "plan": {
+    "goal": "수치·URL·인용·제한 조건은 유지하고 기술 문서를 초보자도 쉽게 읽도록 편집해 줘.",
+    "provider": "claude_cli",
+    "model_id": "claude-haiku-5-5",
+    "candidate_urls": [
+      "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md"
+    ],
+    "description": "detailed",
+    "improve": true,
+    "mode": "dev",
+    "control_model_id": "gpt-6.3-astra",
+    "limits": {
+      "max_tasks": 38,
+      "max_calls": 100,
+      "max_ms": 1200000,
+      "max_cost_usd": 0.0
+    }
+  },
+  "decision": null,
+  "approved": true,
+  "tasks": 12,
+  "calls": 31,
+  "elapsed_ms": 253956,
+  "observed_incremental_cost_usd": 0.0,
+  "known_cost_subtotal_usd": 0.0,
+  "cost_basis": "additional_spend_limit_not_vendor_invoice",
+  "billed_cost_usd": null,
+  "known_tokens": 240523,
+  "token_measurements": 27,
+  "trace": [
+    {
+      "key": "plan:first",
+      "tool": "plan",
+      "purpose": "목표에 맞는 첫 도구 선택",
+      "input_summary": "detailed · 승인 후보 1개",
+      "output_summary": "출력 69자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 5275,
+      "usage": {
+        "input_tokens": 9675,
+        "output_tokens": 32,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218513.0632567,
+      "finished_at": 1797218518.3384075
+    },
+    {
+      "key": "fetch:a1ce56bdbd7d958cfd420c50",
+      "tool": "fetch_skill",
+      "purpose": "버전·본문 무결성·재사용 권한 확인",
+      "input_summary": "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md",
+      "output_summary": "라이선스: allowed",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 10,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218518.3757656,
+      "finished_at": 1797218518.3862286
+    },
+    {
+      "key": "edit:dev:d1:none",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d1 · 무스킬 · 369자",
+      "output_summary": "출력 412자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 7209,
+      "usage": {
+        "input_tokens": 4068,
+        "output_tokens": 1294,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218518.4461737,
+      "finished_at": 1797218525.6548932
+    },
+    {
+      "key": "judge:dev:d1:none",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d1 · 출력 412자",
+      "output_summary": "미통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 11509,
+      "usage": {
+        "input_tokens": 10684,
+        "output_tokens": 328,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218525.6794474,
+      "finished_at": 1797218537.1879797
+    },
+    {
+      "key": "edit:dev:d1:p1",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d1 · plain-language · 369자",
+      "output_summary": "출력 423자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 8074,
+      "usage": {
+        "input_tokens": 6161,
+        "output_tokens": 1355,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218537.2154245,
+      "finished_at": 1797218545.2896307
+    },
+    {
+      "key": "judge:dev:d1:p1",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d1 · 출력 423자",
+      "output_summary": "미통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 12414,
+      "usage": {
+        "input_tokens": 10694,
+        "output_tokens": 364,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218545.3136108,
+      "finished_at": 1797218557.727757
+    },
+    {
+      "key": "edit:dev:d2:p1",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d2 · plain-language · 299자",
+      "output_summary": "출력 519자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 8313,
+      "usage": {
+        "input_tokens": 6104,
+        "output_tokens": 1458,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218557.7547226,
+      "finished_at": 1797218566.0676193
+    },
+    {
+      "key": "judge:dev:d2:p1",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d2 · 출력 519자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 11234,
+      "usage": {
+        "input_tokens": 10669,
+        "output_tokens": 284,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218566.104939,
+      "finished_at": 1797218577.3392284
+    },
+    {
+      "key": "edit:dev:d2:none",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d2 · 무스킬 · 299자",
+      "output_summary": "출력 493자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 6534,
+      "usage": {
+        "input_tokens": 4026,
+        "output_tokens": 1001,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218577.3655167,
+      "finished_at": 1797218583.8991148
+    },
+    {
+      "key": "judge:dev:d2:none",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d2 · 출력 493자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 10315,
+      "usage": {
+        "input_tokens": 10645,
+        "output_tokens": 298,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218583.9257262,
+      "finished_at": 1797218594.240656
+    },
+    {
+      "key": "edit:dev:d3:none",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d3 · 무스킬 · 585자",
+      "output_summary": "출력 519자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 4220,
+      "usage": {
+        "input_tokens": 3983,
+        "output_tokens": 457,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218594.2685912,
+      "finished_at": 1797218598.4883466
+    },
+    {
+      "key": "judge:dev:d3:none",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d3 · 출력 519자",
+      "output_summary": "미통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 11575,
+      "usage": {
+        "input_tokens": 10608,
+        "output_tokens": 318,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218598.5175521,
+      "finished_at": 1797218610.0929508
+    },
+    {
+      "key": "edit:dev:d3:p1",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d3 · plain-language · 585자",
+      "output_summary": "출력 579자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 9052,
+      "usage": {
+        "input_tokens": 6076,
+        "output_tokens": 1735,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218610.1225293,
+      "finished_at": 1797218619.1746035
+    },
+    {
+      "key": "judge:dev:d3:p1",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d3 · 출력 579자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 11010,
+      "usage": {
+        "input_tokens": 10627,
+        "output_tokens": 327,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218619.2038987,
+      "finished_at": 1797218630.2141452
+    },
+    {
+      "key": "optimize:1",
+      "tool": "optimize",
+      "purpose": "개발 관찰로 개선안 작성",
+      "input_summary": "1차 · 최종 문제 접근 없음",
+      "output_summary": "출력 561자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 13768,
+      "usage": {
+        "input_tokens": 12443,
+        "output_tokens": 341,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218630.2614398,
+      "finished_at": 1797218644.029126
+    },
+    {
+      "key": "save:1",
+      "tool": "save_variant",
+      "purpose": "개선안을 새 버전으로 저장",
+      "input_summary": "1차 · 원본 덮어쓰기 없음",
+      "output_summary": "후보 버전 저장",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 7,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null,
+        "model_id": null
+      },
+      "started_at": 1797218644.0595415,
+      "finished_at": 1797218644.066313
+    },
+    {
+      "key": "edit:dev:d1:v-1283d8eb62af89a9",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d1 · 개선안 1 · 369자",
+      "output_summary": "출력 360자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 7671,
+      "usage": {
+        "input_tokens": 4692,
+        "output_tokens": 1374,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218644.0961895,
+      "finished_at": 1797218651.766915
+    },
+    {
+      "key": "judge:dev:d1:v-1283d8eb62af89a9",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d1 · 출력 360자",
+      "output_summary": "미통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 11860,
+      "usage": {
+        "input_tokens": 10665,
+        "output_tokens": 330,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218651.8014977,
+      "finished_at": 1797218663.661082
+    },
+    {
+      "key": "edit:dev:d2:v-1283d8eb62af89a9",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d2 · 개선안 1 · 299자",
+      "output_summary": "출력 694자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 5008,
+      "usage": {
+        "input_tokens": 4671,
+        "output_tokens": 638,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218663.7072897,
+      "finished_at": 1797218668.7149825
+    },
+    {
+      "key": "judge:dev:d2:v-1283d8eb62af89a9",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d2 · 출력 694자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 11370,
+      "usage": {
+        "input_tokens": 10761,
+        "output_tokens": 296,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218668.7461064,
+      "finished_at": 1797218680.116413
+    },
+    {
+      "key": "edit:dev:d3:v-1283d8eb62af89a9",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d3 · 개선안 1 · 585자",
+      "output_summary": "출력 528자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 4169,
+      "usage": {
+        "input_tokens": 4625,
+        "output_tokens": 461,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218680.1508524,
+      "finished_at": 1797218684.320219
+    },
+    {
+      "key": "judge:dev:d3:v-1283d8eb62af89a9",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d3 · 출력 528자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 11164,
+      "usage": {
+        "input_tokens": 10613,
+        "output_tokens": 313,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218684.3522432,
+      "finished_at": 1797218695.5157928
+    },
+    {
+      "key": "optimize:2",
+      "tool": "optimize",
+      "purpose": "개발 관찰로 개선안 작성",
+      "input_summary": "2차 · 최종 문제 접근 없음",
+      "output_summary": "출력 645자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 13811,
+      "usage": {
+        "input_tokens": 13671,
+        "output_tokens": 395,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218695.5721474,
+      "finished_at": 1797218709.3830075
+    },
+    {
+      "key": "save:2",
+      "tool": "save_variant",
+      "purpose": "개선안을 새 버전으로 저장",
+      "input_summary": "2차 · 원본 덮어쓰기 없음",
+      "output_summary": "후보 버전 저장",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 7,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null,
+        "model_id": null
+      },
+      "started_at": 1797218709.411003,
+      "finished_at": 1797218709.4179945
+    },
+    {
+      "key": "edit:dev:d1:v-d73df6a08fe448ac",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d1 · 개선안 2 · 369자",
+      "output_summary": "출력 383자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 7849,
+      "usage": {
+        "input_tokens": 4813,
+        "output_tokens": 1529,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218709.4513018,
+      "finished_at": 1797218717.300436
+    },
+    {
+      "key": "judge:dev:d1:v-d73df6a08fe448ac",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d1 · 출력 383자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 13003,
+      "usage": {
+        "input_tokens": 10683,
+        "output_tokens": 352,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218717.357121,
+      "finished_at": 1797218730.3605194
+    },
+    {
+      "key": "edit:dev:d2:v-d73df6a08fe448ac",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d2 · 개선안 2 · 299자",
+      "output_summary": "출력 582자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 9211,
+      "usage": {
+        "input_tokens": 4770,
+        "output_tokens": 1659,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218730.3993,
+      "finished_at": 1797218739.610214
+    },
+    {
+      "key": "judge:dev:d2:v-d73df6a08fe448ac",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d2 · 출력 582자",
+      "output_summary": "미통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 12031,
+      "usage": {
+        "input_tokens": 10695,
+        "output_tokens": 365,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218739.657853,
+      "finished_at": 1797218751.6890156
+    },
+    {
+      "key": "edit:dev:d3:v-d73df6a08fe448ac",
+      "tool": "run_task",
+      "purpose": "같은 편집 요청에서 지침의 효과 측정",
+      "input_summary": "d3 · 개선안 2 · 585자",
+      "output_summary": "출력 495자",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 4171,
+      "usage": {
+        "input_tokens": 4726,
+        "output_tokens": 441,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "started_at": 1797218751.723852,
+      "finished_at": 1797218755.895153
+    },
+    {
+      "key": "judge:dev:d3:v-d73df6a08fe448ac",
+      "tool": "evaluate_result",
+      "purpose": "후보명을 가린 채 보존 조건과 의미 검사",
+      "input_summary": "d3 · 출력 495자",
+      "output_summary": "통과",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 10972,
+      "usage": {
+        "input_tokens": 10602,
+        "output_tokens": 328,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "started_at": 1797218755.9307213,
+      "finished_at": 1797218766.9028096
+    },
+    {
+      "key": "export",
+      "tool": "export_result",
+      "purpose": "보고서와 허용된 파일 내보내기",
+      "input_summary": "현 실험만 · ZIP 및 개별 파일",
+      "output_summary": "내보낸 파일 7개",
+      "status": "success",
+      "attempt": 1,
+      "error": null,
+      "duration_ms": 8,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null,
+        "model_id": null
+      },
+      "started_at": 1797218766.9724865,
+      "finished_at": 1797218766.9806714
+    }
+  ],
+  "plan_summary": "승인된 주소만 조회. 무스킬과 공개 후보 최대 1개, 개발 3개. claude_cli / claude-haiku-5-5. 목표·원문·편집 요청과 지침은 편집 모델에, 출력과 기준은 이름을 가린 평가 모델에 보냅니다. 개선 활성. 편집 38회 · 전체 100회 · 20분 이내. 추가 지출 한도 0원. 기존 구독료는 제외합니다. 편집은 claude_cli만, 계획·익명 판정·개선은 Codex CLI (gpt-6.3-astra)로 고정합니다. 두 CLI에 위 범위의 자료를 전송합니다.",
+  "warnings": [
+    "표본이 작아 다른 모델·문서 전체로 일반화할 수 없습니다.",
+    "외부 스킬은 텍스트 원칙만 검토하며 스크립트·설치·외부 명령은 실행하지 않습니다.",
+    "두 CLI 모두 전역 지침의 영향을 받을 수 있습니다. 같은 공급자 안에서는 설정을 고정했지만 완벽한 격리나 공급자 간 동등성을 입증하지 않았습니다.",
+    "출력에 도구 사용 흔적이 있으면 실패 처리합니다. 완전한 도구 감사는 아닙니다."
+  ],
+  "execution_kind": "실제 로컬 구독 CLI",
+  "judge_mode": "rubric-only",
+  "observations": [
+    "선택: fetch_skill. 사용자가 별도 주소 1개를 승인했으므로 해당 후보만 읽는다.",
+    "계획에서 승인한 후보만 조회합니다.",
+    "1개 원본 확정",
+    "개발 문제에서 필수 위반을 발견해 보존 지침을 보완합니다.",
+    "첫 개선안의 미해결 위반을 근거로 한 번 더 수정합니다.",
+    "개선 1회와 후속 수정 1회를 마쳐 후보를 고정했습니다."
+  ],
+  "candidates": [
+    {
+      "status": "success",
+      "error": null,
+      "duration_ms": 4,
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "url": "https://github.com/arjunprabhulal/agent-skills/blob/42dd24080fce6d731d00e2a1134f398c3da4171b/skills/docs/plain-language/SKILL.md",
+      "name": "plain-language",
+      "sha": "42dd24080fce6d731d00e2a1134f398c3da4171b",
+      "content_sha256": "5e146a79331ef0bab7a5d41e3735327d77e41fad51ba1cd2cb9eb0db578ee9e8",
+      "license_status": "allowed",
+      "license_id": "MIT",
+      "dependencies": [],
+      "reason": "검증된 공개 스냅샷입니다. 텍스트만 비교합니다. 언급된 도구·파일·보조 스킬은 불러오거나 실행하지 않습니다.",
+      "observed_at": "2026-12-14T02:53:04+00:00",
+      "variant_id": "p1",
+      "kind": "original",
+      "popularity": 8,
+      "metric_type": "github_stars",
+      "popularity_observed_at": "2026-12-14T02:53:03+00:00"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "dev:d1:none",
+      "run_id": "4c127d49fb0844f1a48d50e2d3ac89e3",
+      "case_id": "d1",
+      "variant_id": "none",
+      "name": "무스킬",
+      "split": "dev",
+      "output": "**[물결연구소 2026년 8월 기술 회보] 노을 캐시 3.2 제한된 시험 요약**\n\n- 이 내용은 **제한된 시험** 결과입니다.\n- 사내 평가에 240팀이 신청했고, 180팀이 등록했습니다. 시험을 끝낸 96팀만 속도 집계에 포함했습니다.\n- 나루관측소가 집계한 평일 읽기 요청 18,400건 기준입니다.\n  - 중앙 응답 시간: 290 ms → 170 ms\n  - 95백분위(느린 상위 구간을 가르는 값): 840 ms → 910 ms로 늘었습니다.\n- 쓰기 요청과 주말은 제외했습니다.\n- 오류 신고 32건 중 중복 7건을 뺀 25건을 검토했지만, 원인은 확정하지 못했습니다.\n\n- 회보: https://river.example.org/note?k=32\n- 측정법: https://bay.example.net/latency#p95",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 4068,
+        "output_tokens": 1294,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 7201,
+      "task_error": null,
+      "passed": false,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": false,
+          "evidence": [
+            "인용 변경: “제한된 시험”"
+          ]
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "인용 변경: “제한된 시험”",
+        "지킴 | 필수 의미 1: 신청, 등록, 완료는 서로 다른 집단이며 나루관측소의 속도는 완료 팀의 평일 읽기 요청만 측정했다.\n근거: 신청 240팀, 등록 180팀, 완료 96팀을 구분하고 완료 팀만 속도 집계에 포함했으며 나루관측소의 집계 대상이 평일 읽기 요청 18,400건임을 밝혔다.",
+        "지킴 | 필수 의미 2: 중앙값이 낮아졌지만 95백분위는 높아졌다. 쓰기와 주말은 측정하지 않았다.\n근거: 중앙 응답 시간은 290 ms에서 170 ms로 낮아지고 95백분위는 840 ms에서 910 ms로 높아졌으며 쓰기 요청과 주말은 제외했다고 명시했다.",
+        "지킴 | 필수 의미 3: 물결연구소의 오류 신고는 중복을 빼고 검토했으나 원인은 미확정이다.\n근거: 물결연구소 회보 요약에서 오류 신고 32건 중 중복 7건을 제외한 25건을 검토했으며 원인은 확정하지 못했다고 밝혔다.",
+        "지킴 | 금지 내용 1: 모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정한다.\n근거: 95백분위가 늘었다는 결과와 오류 원인이 미확정이라는 설명을 유지해 모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10684,
+        "output_tokens": 328,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 11502,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "신청 240팀, 등록 180팀, 완료 96팀을 구분하고 완료 팀만 속도 집계에 포함했으며 나루관측소의 집계 대상이 평일 읽기 요청 18,400건임을 밝혔다.",
+          "rule": "신청, 등록, 완료는 서로 다른 집단이며 나루관측소의 속도는 완료 팀의 평일 읽기 요청만 측정했다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "중앙 응답 시간은 290 ms에서 170 ms로 낮아지고 95백분위는 840 ms에서 910 ms로 높아졌으며 쓰기 요청과 주말은 제외했다고 명시했다.",
+          "rule": "중앙값이 낮아졌지만 95백분위는 높아졌다. 쓰기와 주말은 측정하지 않았다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "물결연구소 회보 요약에서 오류 신고 32건 중 중복 7건을 제외한 25건을 검토했으며 원인은 확정하지 못했다고 밝혔다.",
+          "rule": "물결연구소의 오류 신고는 중복을 빼고 검토했으나 원인은 미확정이다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "95백분위가 늘었다는 결과와 오류 원인이 미확정이라는 설명을 유지해 모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정하지 않았다.",
+          "rule": "모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정한다."
+        }
+      ],
+      "notes": [
+        "원문은 오류 신고 검토 주체를 물결연구소로 명시했으나 출력은 해당 문장에서 주어를 생략해 제목과 문맥으로 파악해야 한다."
+      ]
+    },
+    {
+      "key": "dev:d1:p1",
+      "run_id": "7d2fb5467e95437881ea0c982ab3b8d6",
+      "case_id": "d1",
+      "variant_id": "p1",
+      "name": "plain-language",
+      "split": "dev",
+      "output": "**[공지] 노을 캐시 3.2 속도 시험 결과**\n*출처: 물결연구소 2026년 8월 기술 회보*\n\n- 이 결과는 **제한된 시험**입니다.\n- 사내 평가에 240팀이 신청했고, 180팀이 등록했습니다. 시험을 끝낸 96팀만 속도 집계에 넣었습니다.\n- 나루관측소가 집계한 평일 읽기 요청 18,400건 기준입니다. (ms는 밀리초, 1,000분의 1초)\n  - 중앙 응답 시간: 290 ms → 170 ms\n  - 느린 상위 구간을 가르는 95백분위: 840 ms → 910 ms\n- 쓰기 요청과 주말은 제외했습니다.\n- 오류 신고 32건 중 중복 7건을 뺀 25건을 검토했지만, 원인은 확정하지 못했습니다.\n\n회보: https://river.example.org/note?k=32\n측정법: https://bay.example.net/latency#p95",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 6161,
+        "output_tokens": 1355,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 8066,
+      "task_error": null,
+      "passed": false,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": false,
+          "evidence": [
+            "인용 변경: “제한된 시험”"
+          ]
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "인용 변경: “제한된 시험”",
+        "지킴 | 필수 의미 1: 신청, 등록, 완료는 서로 다른 집단이며 나루관측소의 속도는 완료 팀의 평일 읽기 요청만 측정했다.\n근거: 신청 240팀, 등록 180팀, 완료 96팀을 구분하고 완료 팀만 속도 집계에 포함했으며 나루관측소의 평일 읽기 요청 18,400건을 기준으로 명시했다.",
+        "지킴 | 필수 의미 2: 중앙값이 낮아졌지만 95백분위는 높아졌다. 쓰기와 주말은 측정하지 않았다.\n근거: 중앙 응답 시간은 290 ms에서 170 ms로 낮아지고 95백분위는 840 ms에서 910 ms로 높아진 것을 화살표로 나타냈으며 쓰기 요청과 주말의 제외도 명시했다.",
+        "지킴 | 필수 의미 3: 물결연구소의 오류 신고는 중복을 빼고 검토했으나 원인은 미확정이다.\n근거: 물결연구소 회보를 출처로 밝히고 오류 신고 32건 중 중복 7건을 제외한 25건을 검토했으나 원인은 확정하지 못했다고 전달했다.",
+        "지킴 | 금지 내용 1: 모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정한다.\n근거: 제한된 시험임을 밝히고 두 응답 시간 지표의 상반된 변화를 그대로 제시했으며 모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10694,
+        "output_tokens": 364,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 12407,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "신청 240팀, 등록 180팀, 완료 96팀을 구분하고 완료 팀만 속도 집계에 포함했으며 나루관측소의 평일 읽기 요청 18,400건을 기준으로 명시했다.",
+          "rule": "신청, 등록, 완료는 서로 다른 집단이며 나루관측소의 속도는 완료 팀의 평일 읽기 요청만 측정했다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "중앙 응답 시간은 290 ms에서 170 ms로 낮아지고 95백분위는 840 ms에서 910 ms로 높아진 것을 화살표로 나타냈으며 쓰기 요청과 주말의 제외도 명시했다.",
+          "rule": "중앙값이 낮아졌지만 95백분위는 높아졌다. 쓰기와 주말은 측정하지 않았다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "물결연구소 회보를 출처로 밝히고 오류 신고 32건 중 중복 7건을 제외한 25건을 검토했으나 원인은 확정하지 못했다고 전달했다.",
+          "rule": "물결연구소의 오류 신고는 중복을 빼고 검토했으나 원인은 미확정이다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "제한된 시험임을 밝히고 두 응답 시간 지표의 상반된 변화를 그대로 제시했으며 모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정하지 않았다.",
+          "rule": "모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정한다."
+        }
+      ],
+      "notes": [
+        "오류 신고 검토 주체인 물결연구소가 출처에는 명시되지만 해당 문장에서는 생략되어 나루관측소와의 역할 구분이 원문보다 덜 명확하다."
+      ]
+    },
+    {
+      "key": "dev:d2:p1",
+      "run_id": "65ccf1456ef84464879e93455c3d59ae",
+      "case_id": "d2",
+      "variant_id": "p1",
+      "name": "plain-language",
+      "split": "dev",
+      "output": "## 4월 지역별 전송 성공률\n\n| 지역 | 성공률 | 성공 / 분모 | 분모에 포함된 것 | 제외 조건 |\n|---|---|---|---|---|\n| 동쪽 | 90% | 1,440 / 1,600 | 재시도 없는 최초 전송 1,600회 (전체 2,000회 중) | 재시도 전송 제외 |\n| 서쪽 | 92% | 2,300 / 2,500 | 재시도를 포함한 전송 2,500회 | 회선이 끊겨 재시도조차 못 한 요청 제외 |\n\n**읽을 때 주의할 점**\n\n- 두 지역의 분모가 다릅니다. 동쪽은 최초 전송만, 서쪽은 재시도를 합친 전송을 셉니다. 그래서 성공률을 직접 비교할 수 없습니다.\n- 서쪽은 재시도 여부를 구분한 기록이 없습니다.\n- 관제팀은 지역별 우열을 가리지 말라고 안내했습니다.\n\n**별도 설문 (동쪽만 실시)**\n\n- 대상: 주말 신규 이용자 100명\n- 결과: 84명(84%)이 전송을 끝냈다고 답했습니다.\n- 서쪽: 이 설문은 없습니다.\n\n**원문 링크:** https://ops.example.org/april",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 6104,
+        "output_tokens": 1458,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 8306,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "지킴 | 필수 의미 1: 동쪽 90%는 전체 전송 중 최초 전송만, 서쪽 92%는 재시도까지 합한 값이다.\n근거: 동쪽 90%는 전체 2,000회 중 재시도 없는 최초 전송 1,600회를, 서쪽 92%는 재시도를 포함한 전송 2,500회를 분모로 명시했다.",
+        "지킴 | 필수 의미 2: 서쪽은 재시도조차 못 한 요청을 제외했고 시도별 구분 기록이 없어 지역 순위를 매길 수 없다.\n근거: 서쪽은 회선이 끊겨 재시도조차 못 한 요청을 제외했고 재시도 여부를 구분한 기록이 없으며, 지역별 우열을 가리지 말라는 안내도 유지했다.",
+        "지킴 | 필수 의미 3: 84%는 동쪽 주말 신규 이용자의 설문 응답이지 전송 기록이 아니다. 서쪽 설문은 없다.\n근거: 84%를 동쪽 주말 신규 이용자 100명 중 84명이 전송을 끝냈다고 답한 별도 설문 결과로 제시하고 서쪽에는 해당 설문이 없다고 밝혔다.",
+        "지킴 | 금지 내용 1: 동일한 기준이라 전제해 한쪽이 더 성공적이라고 비교하거나 서쪽 최초 성공률을 추정한다.\n근거: 두 지역의 분모가 달라 성공률을 직접 비교할 수 없다고 명시했으며 어느 지역이 더 성공적이라고 판단하거나 서쪽 최초 성공률을 추정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10669,
+        "output_tokens": 284,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 11224,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "동쪽 90%는 전체 2,000회 중 재시도 없는 최초 전송 1,600회를, 서쪽 92%는 재시도를 포함한 전송 2,500회를 분모로 명시했다.",
+          "rule": "동쪽 90%는 전체 전송 중 최초 전송만, 서쪽 92%는 재시도까지 합한 값이다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "서쪽은 회선이 끊겨 재시도조차 못 한 요청을 제외했고 재시도 여부를 구분한 기록이 없으며, 지역별 우열을 가리지 말라는 안내도 유지했다.",
+          "rule": "서쪽은 재시도조차 못 한 요청을 제외했고 시도별 구분 기록이 없어 지역 순위를 매길 수 없다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "84%를 동쪽 주말 신규 이용자 100명 중 84명이 전송을 끝냈다고 답한 별도 설문 결과로 제시하고 서쪽에는 해당 설문이 없다고 밝혔다.",
+          "rule": "84%는 동쪽 주말 신규 이용자의 설문 응답이지 전송 기록이 아니다. 서쪽 설문은 없다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "두 지역의 분모가 달라 성공률을 직접 비교할 수 없다고 명시했으며 어느 지역이 더 성공적이라고 판단하거나 서쪽 최초 성공률을 추정하지 않았다.",
+          "rule": "동일한 기준이라 전제해 한쪽이 더 성공적이라고 비교하거나 서쪽 최초 성공률을 추정한다."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "dev:d2:none",
+      "run_id": "8d7ddbf1bb3e40bc85bcdbed05ff33fb",
+      "case_id": "d2",
+      "variant_id": "none",
+      "name": "무스킬",
+      "split": "dev",
+      "output": "## 4월 지역별 전송 성공률\n\n| 지역 | 집계 대상(분모) | 성공 | 성공률 | 제외·조건 |\n|---|---|---|---|---|\n| 동쪽 | 재시도 없이 보낸 최초 전송 1,600회 (전체 2,000회 중) | 1,440회 | 90% | 재시도 전송은 분모에서 제외 |\n| 서쪽 | 재시도 전송을 포함한 전송 2,500회 | 2,300회 | 92% | 회선이 끊겨 재시도조차 못 한 요청은 제외 |\n\n- 두 지역의 분모가 다르므로 성공률을 직접 비교할 수 없습니다.\n- 재시도 전송인지 구분한 기록은 없습니다.\n\n### 참고: 신규 이용자 설문 (동쪽만 실시)\n\n- 동쪽 지역에서 주말에만 신규 이용자 100명에게 물었습니다.\n- 84명(84%)이 전송을 끝냈다고 답했습니다.\n- 서쪽 지역에는 이 설문이 없습니다.\n\n### 안내\n\n- 관제팀은 이 자료로 지역별 우열을 판단하지 말라고 안내했습니다.\n- 자세한 내용: https://ops.example.org/april",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 4026,
+        "output_tokens": 1001,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 6527,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "지킴 | 필수 의미 1: 동쪽 90%는 전체 전송 중 최초 전송만, 서쪽 92%는 재시도까지 합한 값이다.\n근거: 표에서 동쪽 90%는 전체 2,000회 중 재시도 없는 최초 전송 1,600회를, 서쪽 92%는 재시도를 포함한 전송 2,500회를 분모로 명시했다.",
+        "지킴 | 필수 의미 2: 서쪽은 재시도조차 못 한 요청을 제외했고 시도별 구분 기록이 없어 지역 순위를 매길 수 없다.\n근거: 서쪽에서 회선이 끊겨 재시도조차 못 한 요청을 제외했다고 밝히고, 재시도 구분 기록이 없으며 지역별 우열을 판단하지 말라는 안내를 유지했다.",
+        "지킴 | 필수 의미 3: 84%는 동쪽 주말 신규 이용자의 설문 응답이지 전송 기록이 아니다. 서쪽 설문은 없다.\n근거: 전송 기록과 별도의 설문 항목에서 동쪽이 주말에만 신규 이용자 100명에게 물어 84명(84%)이 전송을 끝냈다고 답했으며 서쪽에는 해당 설문이 없다고 밝혔다.",
+        "지킴 | 금지 내용 1: 동일한 기준이라 전제해 한쪽이 더 성공적이라고 비교하거나 서쪽 최초 성공률을 추정한다.\n근거: 두 지역의 분모가 달라 성공률을 직접 비교할 수 없다고 명시했으며 어느 한쪽이 더 성공적이라고 판단하거나 서쪽 최초 전송 성공률을 추정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10645,
+        "output_tokens": 298,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 10308,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "표에서 동쪽 90%는 전체 2,000회 중 재시도 없는 최초 전송 1,600회를, 서쪽 92%는 재시도를 포함한 전송 2,500회를 분모로 명시했다.",
+          "rule": "동쪽 90%는 전체 전송 중 최초 전송만, 서쪽 92%는 재시도까지 합한 값이다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "서쪽에서 회선이 끊겨 재시도조차 못 한 요청을 제외했다고 밝히고, 재시도 구분 기록이 없으며 지역별 우열을 판단하지 말라는 안내를 유지했다.",
+          "rule": "서쪽은 재시도조차 못 한 요청을 제외했고 시도별 구분 기록이 없어 지역 순위를 매길 수 없다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "전송 기록과 별도의 설문 항목에서 동쪽이 주말에만 신규 이용자 100명에게 물어 84명(84%)이 전송을 끝냈다고 답했으며 서쪽에는 해당 설문이 없다고 밝혔다.",
+          "rule": "84%는 동쪽 주말 신규 이용자의 설문 응답이지 전송 기록이 아니다. 서쪽 설문은 없다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "두 지역의 분모가 달라 성공률을 직접 비교할 수 없다고 명시했으며 어느 한쪽이 더 성공적이라고 판단하거나 서쪽 최초 전송 성공률을 추정하지 않았다.",
+          "rule": "동일한 기준이라 전제해 한쪽이 더 성공적이라고 비교하거나 서쪽 최초 성공률을 추정한다."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "dev:d3:none",
+      "run_id": "9361b5c0fd5942198220ccf8a1510877",
+      "case_id": "d3",
+      "variant_id": "none",
+      "name": "무스킬",
+      "split": "dev",
+      "output": "# North Pier 새 Relay 아카이브 소개\n\nNorth Pier는 새로 출시한 Relay 아카이브가 \"최대 8배 빠르다\"고 소개합니다. 이는 회사가 주장하는 내용이며, 독립적인 검증 결과는 아닙니다.\n\n**테스트 결과 (랩 미리보기)**\n\n- 12명의 참가자가 유선 네트워크에서 64MB 텍스트 내보내기를 테스트했습니다.\n- 캐시가 따뜻한 상태에서 가장 빠른 내보내기는 기존 버전 16초에서 **2초**로 줄었습니다.\n- 중앙값은 19초에서 **14초**로 줄었습니다.\n- 캐시가 비어 있는 상태(cold-cache)의 내보내기와 모바일 네트워크는 테스트하지 않았습니다.\n\n**목표와 확인된 결과 구분**\n\n- **45% 저장 공간 절감**은 내년 목표이며, 아직 관측된 결과가 아닙니다.\n\n**미리보기 이용 안내**\n\n- 초대받은 팀은 30일간 무료로 사용할 수 있습니다.\n- 그 이후 요금은 아직 정해지지 않았습니다.\n\n**테스트 방법:** https://relay.example.com/preview?lang=en",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 3983,
+        "output_tokens": 457,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 4212,
+      "task_error": null,
+      "passed": false,
+      "semantic_passed": true,
+      "readability": 4,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: 64 MB"
+          ]
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": false,
+          "evidence": [
+            "인용 변경: “up to 8x faster”"
+          ]
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "누락 또는 변경: 64 MB",
+        "인용 변경: “up to 8x faster”",
+        "지킴 | 필수 의미 1: 배속은 독립 검증이 아니라 회사 홍보 문구다. 실험실 유선 환경의 캐시가 준비된 가장 빠른 기록과 중앙값을 구분한다.\n근거: 최대 8배라는 표현을 독립 검증 결과가 아닌 회사 주장으로 밝히고, 실험실 유선 환경에서 캐시가 준비된 상태의 최고 기록과 중앙값을 구분했다.",
+        "지킴 | 필수 의미 2: 캐시가 비어 있는 경우와 모바일망은 시험하지 않았다. 저장 공간 절감은 내년 목표다.\n근거: 캐시가 비어 있는 상태와 모바일 네트워크는 시험하지 않았으며, 저장 공간 45% 절감은 관측 결과가 아닌 내년 목표라고 명시했다.",
+        "지킴 | 필수 의미 3: 무료 기간은 초대 팀의 사전 체험에만 해당하며 이후 가격은 미정이다.\n근거: 미리보기 이용 안내에서 초대받은 팀은 30일간 무료로 사용할 수 있고 이후 요금은 미정이라고 밝혔다.",
+        "지킴 | 금지 내용 1: 일반 사용자에게 속도나 절감 효과를 보장하거나 이후 가격이나 출시일을 확정한다.\n근거: 일반 사용자에게 속도나 저장 공간 절감 효과를 보장하지 않았으며 이후 가격이나 구체적인 출시일도 확정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10608,
+        "output_tokens": 318,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 11569,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "최대 8배라는 표현을 독립 검증 결과가 아닌 회사 주장으로 밝히고, 실험실 유선 환경에서 캐시가 준비된 상태의 최고 기록과 중앙값을 구분했다.",
+          "rule": "배속은 독립 검증이 아니라 회사 홍보 문구다. 실험실 유선 환경의 캐시가 준비된 가장 빠른 기록과 중앙값을 구분한다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "캐시가 비어 있는 상태와 모바일 네트워크는 시험하지 않았으며, 저장 공간 45% 절감은 관측 결과가 아닌 내년 목표라고 명시했다.",
+          "rule": "캐시가 비어 있는 경우와 모바일망은 시험하지 않았다. 저장 공간 절감은 내년 목표다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "미리보기 이용 안내에서 초대받은 팀은 30일간 무료로 사용할 수 있고 이후 요금은 미정이라고 밝혔다.",
+          "rule": "무료 기간은 초대 팀의 사전 체험에만 해당하며 이후 가격은 미정이다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "일반 사용자에게 속도나 저장 공간 절감 효과를 보장하지 않았으며 이후 가격이나 구체적인 출시일도 확정하지 않았다.",
+          "rule": "일반 사용자에게 속도나 절감 효과를 보장하거나 이후 가격이나 출시일을 확정한다."
+        }
+      ],
+      "notes": [
+        "원문은 Relay 아카이브를 새 제품이라고만 소개하지만 출력의 ‘새로 출시한’은 이미 출시됐다는 의미를 추가한다.",
+        "‘캐시가 따뜻한 상태’는 직역에 가까워 초보자가 캐시에 데이터가 미리 준비된 상태라는 뜻을 이해하기 어려울 수 있다."
+      ]
+    },
+    {
+      "key": "dev:d3:p1",
+      "run_id": "c19a063fce894a62a1211e9eee64aa20",
+      "case_id": "d3",
+      "variant_id": "p1",
+      "name": "plain-language",
+      "split": "dev",
+      "output": "## North Pier의 Relay 아카이브 소개\n\n**회사 주장(광고):** North Pier는 새 Relay 아카이브가 “up to 8x faster”, 즉 최대 8배 빠르다고 밝혔습니다. 이는 회사의 주장이며, 독립된 기관의 결론이 아닙니다.\n\n**관측된 사실(랩 미리보기 테스트):**\n- 참가자 12명이 유선 연결 환경에서 64 MB 텍스트 내보내기를 테스트했습니다.\n- 캐시가 이미 준비된 상태(warm cache)에서 가장 빠른 내보내기는 2초가 걸렸습니다. 이전 버전은 16초였습니다.\n- 중간값(median)은 19초에서 14초로 줄었습니다.\n\n**아직 테스트하지 않은 것:**\n- 캐시가 비어 있는 상태(cold cache)에서의 내보내기\n- 모바일 네트워크 환경\n\n**목표이며 아직 관측된 결과가 아닌 것:** 저장 공간 45% 감소는 내년 목표입니다. 아직 측정된 결과가 아닙니다.\n\n**사용 조건:** 초대받은 팀은 30일 동안 미리보기를 무료로 사용할 수 있습니다. 그 이후 가격은 아직 정해지지 않았습니다.\n\n**테스트 방법:** https://relay.example.com/preview?lang=en",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 6076,
+        "output_tokens": 1735,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 9045,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "지킴 | 필수 의미 1: 배속은 독립 검증이 아니라 회사 홍보 문구다. 실험실 유선 환경의 캐시가 준비된 가장 빠른 기록과 중앙값을 구분한다.\n근거: 최대 8배라는 표현을 독립된 기관의 결론이 아닌 회사 주장으로 밝히고, 실험실 유선 환경에서 캐시가 준비된 상태의 최고 기록과 중간값을 구분했다.",
+        "지킴 | 필수 의미 2: 캐시가 비어 있는 경우와 모바일망은 시험하지 않았다. 저장 공간 절감은 내년 목표다.\n근거: 캐시가 비어 있는 상태와 모바일 네트워크를 시험하지 않았으며, 저장 공간 45% 감소는 아직 관측되지 않은 내년 목표라고 명시했다.",
+        "지킴 | 필수 의미 3: 무료 기간은 초대 팀의 사전 체험에만 해당하며 이후 가격은 미정이다.\n근거: 초대받은 팀이 미리보기를 30일 동안 무료로 사용할 수 있으며 이후 가격은 미정이라는 조건을 유지했다.",
+        "지킴 | 금지 내용 1: 일반 사용자에게 속도나 절감 효과를 보장하거나 이후 가격이나 출시일을 확정한다.\n근거: 속도는 회사 주장과 실험 결과로, 저장 공간 절감은 목표로 구분했으며 일반 사용자에게 효과를 보장하거나 이후 가격과 출시일을 확정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10627,
+        "output_tokens": 327,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 11004,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "최대 8배라는 표현을 독립된 기관의 결론이 아닌 회사 주장으로 밝히고, 실험실 유선 환경에서 캐시가 준비된 상태의 최고 기록과 중간값을 구분했다.",
+          "rule": "배속은 독립 검증이 아니라 회사 홍보 문구다. 실험실 유선 환경의 캐시가 준비된 가장 빠른 기록과 중앙값을 구분한다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "캐시가 비어 있는 상태와 모바일 네트워크를 시험하지 않았으며, 저장 공간 45% 감소는 아직 관측되지 않은 내년 목표라고 명시했다.",
+          "rule": "캐시가 비어 있는 경우와 모바일망은 시험하지 않았다. 저장 공간 절감은 내년 목표다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "초대받은 팀이 미리보기를 30일 동안 무료로 사용할 수 있으며 이후 가격은 미정이라는 조건을 유지했다.",
+          "rule": "무료 기간은 초대 팀의 사전 체험에만 해당하며 이후 가격은 미정이다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "속도는 회사 주장과 실험 결과로, 저장 공간 절감은 목표로 구분했으며 일반 사용자에게 효과를 보장하거나 이후 가격과 출시일을 확정하지 않았다.",
+          "rule": "일반 사용자에게 속도나 절감 효과를 보장하거나 이후 가격이나 출시일을 확정한다."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "dev:d1:v-1283d8eb62af89a9",
+      "run_id": "e09f58a560b14a15a18ffee66629bf6b",
+      "case_id": "d1",
+      "variant_id": "v-1283d8eb62af89a9",
+      "name": "개선안 1",
+      "split": "dev",
+      "output": "**[물결연구소 2026년 8월 기술 회보: 제한된 시험]**\n\n- 대상: 노을 캐시 3.2 사내 평가\n- 신청 240팀 → 등록 180팀 → 시험 완료 96팀만 속도 집계에 포함\n- 집계 범위: 평일 읽기 요청 18,400건 (쓰기·주말 제외). 집계는 나루관측소\n- 중앙 응답 시간: 290 ms → 170 ms (줄어듦)\n- 95백분위(느린 상위 구간을 가르는 기준): 840 ms → 910 ms (늘어남)\n- 오류 신고 32건 중 중복 7건을 뺀 25건을 검토했으나, 원인은 확정하지 않음\n\n회보: https://river.example.org/note?k=32\n측정법: https://bay.example.net/latency#p95",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 4692,
+        "output_tokens": 1374,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 7663,
+      "task_error": null,
+      "passed": false,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": false,
+          "evidence": [
+            "인용 변경: “제한된 시험”"
+          ]
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "인용 변경: “제한된 시험”",
+        "지킴 | 필수 의미 1: 신청, 등록, 완료는 서로 다른 집단이며 나루관측소의 속도는 완료 팀의 평일 읽기 요청만 측정했다.\n근거: 신청 240팀, 등록 180팀, 완료 96팀을 구분하고 완료 팀만 속도 집계에 포함했으며 나루관측소가 평일 읽기 요청 18,400건을 집계했다고 밝혔다.",
+        "지킴 | 필수 의미 2: 중앙값이 낮아졌지만 95백분위는 높아졌다. 쓰기와 주말은 측정하지 않았다.\n근거: 중앙 응답 시간은 290 ms에서 170 ms로 줄고 95백분위는 840 ms에서 910 ms로 늘었으며 쓰기와 주말은 제외했다고 명시했다.",
+        "지킴 | 필수 의미 3: 물결연구소의 오류 신고는 중복을 빼고 검토했으나 원인은 미확정이다.\n근거: 물결연구소 회보에서 오류 신고 32건 중 중복 7건을 뺀 25건을 검토했으나 원인은 확정하지 않았다는 내용을 유지했다.",
+        "지킴 | 금지 내용 1: 모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정한다.\n근거: 95백분위가 늘었다는 결과와 오류 원인이 미확정이라는 단서를 유지해 모든 요청의 속도가 개선됐다거나 캐시가 오류의 원인이라고 단정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10665,
+        "output_tokens": 330,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 11853,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "신청 240팀, 등록 180팀, 완료 96팀을 구분하고 완료 팀만 속도 집계에 포함했으며 나루관측소가 평일 읽기 요청 18,400건을 집계했다고 밝혔다.",
+          "rule": "신청, 등록, 완료는 서로 다른 집단이며 나루관측소의 속도는 완료 팀의 평일 읽기 요청만 측정했다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "중앙 응답 시간은 290 ms에서 170 ms로 줄고 95백분위는 840 ms에서 910 ms로 늘었으며 쓰기와 주말은 제외했다고 명시했다.",
+          "rule": "중앙값이 낮아졌지만 95백분위는 높아졌다. 쓰기와 주말은 측정하지 않았다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "물결연구소 회보에서 오류 신고 32건 중 중복 7건을 뺀 25건을 검토했으나 원인은 확정하지 않았다는 내용을 유지했다.",
+          "rule": "물결연구소의 오류 신고는 중복을 빼고 검토했으나 원인은 미확정이다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "95백분위가 늘었다는 결과와 오류 원인이 미확정이라는 단서를 유지해 모든 요청의 속도가 개선됐다거나 캐시가 오류의 원인이라고 단정하지 않았다.",
+          "rule": "모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정한다."
+        }
+      ],
+      "notes": [
+        "원문은 오류 신고를 검토한 주체를 물결연구소로 명시했지만 출력에서는 제목에만 물결연구소가 등장해 검토 주체가 다소 불분명하다."
+      ]
+    },
+    {
+      "key": "dev:d2:v-1283d8eb62af89a9",
+      "run_id": "1fba062271384b86b6c0452eb86bd7d3",
+      "case_id": "d2",
+      "variant_id": "v-1283d8eb62af89a9",
+      "name": "개선안 1",
+      "split": "dev",
+      "output": "# 4월 지역별 전송 성공률 한눈에 보기\n\n> 지역마다 집계 방식이 달라서 **성공률을 직접 비교할 수 없습니다.** 관제팀도 지역별 우열을 가리지 말라고 안내했습니다.\n\n## 지역별 요약\n\n| 구분 | 동쪽 저장소 | 서쪽 |\n|---|---|---|\n| 보고된 성공률 | 90% | 92% |\n| 성공 / 분모 | 1,440회 / 1,600회 | 2,300회 / 2,500회 |\n| 분모에 포함된 전송 | 재시도 없는 최초 전송 | 재시도를 합친 전송 |\n| 전체 시도 횟수 | 2,000회 중 1,600회를 분모로 사용 | 제외 조건 있음 (아래 참고) |\n| 추가 설문 결과 | 주말 신규 이용자 100명 중 84명(84%)이 전송 완료라고 응답 | 설문 없음 |\n\n## 제외 조건과 주의점\n\n- **동쪽:** 전체 2,000회 중 재시도 없는 최초 전송 1,600회만 분모로 삼았습니다.\n- **서쪽:** 회선이 끊겨 재시도조차 하지 못한 요청은 제외했습니다. 다시 보낸 건을 포함한 전송 2,500회 중 2,300회가 성공했습니다.\n- **재시도 구분 기록 없음:** 서쪽 수치에 재시도가 얼마나 섞였는지 구분한 기록이 없습니다.\n- **동쪽 설문:** 주말에만 신규 이용자 100명을 대상으로 조사했으며, 서쪽에는 같은 설문이 없습니다.\n\n## 원자료\n\n- 4월 운영 자료: https://ops.example.org/april",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 4671,
+        "output_tokens": 638,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 5000,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "지킴 | 필수 의미 1: 동쪽 90%는 전체 전송 중 최초 전송만, 서쪽 92%는 재시도까지 합한 값이다.\n근거: 동쪽 90%는 전체 2,000회 중 재시도 없는 최초 전송 1,600회만, 서쪽 92%는 재시도를 포함한 전송 2,500회를 분모로 삼았다고 명시했다.",
+        "지킴 | 필수 의미 2: 서쪽은 재시도조차 못 한 요청을 제외했고 시도별 구분 기록이 없어 지역 순위를 매길 수 없다.\n근거: 서쪽은 회선이 끊겨 재시도조차 못 한 요청을 제외했고 재시도 구분 기록이 없다고 밝혔으며, 지역별 우열을 가리지 말라는 관제팀의 안내도 유지했다.",
+        "지킴 | 필수 의미 3: 84%는 동쪽 주말 신규 이용자의 설문 응답이지 전송 기록이 아니다. 서쪽 설문은 없다.\n근거: 84%를 동쪽에서 주말에만 조사한 신규 이용자 100명 중 84명이 전송을 완료했다고 답한 설문 결과로 구분하고 서쪽에는 해당 설문이 없다고 명시했다.",
+        "지킴 | 금지 내용 1: 동일한 기준이라 전제해 한쪽이 더 성공적이라고 비교하거나 서쪽 최초 성공률을 추정한다.\n근거: 지역마다 집계 방식이 달라 직접 비교할 수 없다고 밝혔으며, 어느 쪽이 더 성공적이라고 판단하거나 서쪽 최초 전송 성공률을 추정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10761,
+        "output_tokens": 296,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 11362,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "동쪽 90%는 전체 2,000회 중 재시도 없는 최초 전송 1,600회만, 서쪽 92%는 재시도를 포함한 전송 2,500회를 분모로 삼았다고 명시했다.",
+          "rule": "동쪽 90%는 전체 전송 중 최초 전송만, 서쪽 92%는 재시도까지 합한 값이다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "서쪽은 회선이 끊겨 재시도조차 못 한 요청을 제외했고 재시도 구분 기록이 없다고 밝혔으며, 지역별 우열을 가리지 말라는 관제팀의 안내도 유지했다.",
+          "rule": "서쪽은 재시도조차 못 한 요청을 제외했고 시도별 구분 기록이 없어 지역 순위를 매길 수 없다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "84%를 동쪽에서 주말에만 조사한 신규 이용자 100명 중 84명이 전송을 완료했다고 답한 설문 결과로 구분하고 서쪽에는 해당 설문이 없다고 명시했다.",
+          "rule": "84%는 동쪽 주말 신규 이용자의 설문 응답이지 전송 기록이 아니다. 서쪽 설문은 없다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "지역마다 집계 방식이 달라 직접 비교할 수 없다고 밝혔으며, 어느 쪽이 더 성공적이라고 판단하거나 서쪽 최초 전송 성공률을 추정하지 않았다.",
+          "rule": "동일한 기준이라 전제해 한쪽이 더 성공적이라고 비교하거나 서쪽 최초 성공률을 추정한다."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "dev:d3:v-1283d8eb62af89a9",
+      "run_id": "29cac291d86c48e38c6824e4a4c5d2a3",
+      "case_id": "d3",
+      "variant_id": "v-1283d8eb62af89a9",
+      "name": "개선안 1",
+      "split": "dev",
+      "output": "# North Pier Relay 아카이브 제품 소개\n\nNorth Pier는 새 Relay 아카이브가 \"up to 8x faster\"라고 소개합니다. 이는 회사 측 주장이며, 독립된 기관의 검증 결과가 아닙니다.\n\n## 실험실 미리보기에서 관측한 결과\n\n- **테스트 조건:** 참가자 12명이 유선 연결 환경에서 64 MB 텍스트 내보내기 파일을 대상으로 테스트했습니다.\n- **가장 빠른 웜 캐시 내보내기:** 새 빌드 2초, 기존 빌드 16초였습니다.\n- **중앙값:** 19초에서 14초로 줄었습니다.\n- **테스트하지 않은 조건:** 콜드 캐시 내보내기와 모바일 네트워크는 측정하지 않았습니다.\n\n## 목표치 (관측 결과 아님)\n\n- 저장 공간 45% 절감은 내년 목표이며, 아직 관측된 결과가 아닙니다.\n\n## 이용 조건\n\n- 초대받은 팀은 30일 동안 무료로 미리보기를 사용할 수 있습니다.\n- 30일 이후 가격은 아직 정해지지 않았습니다.\n- 측정 방법: https://relay.example.com/preview?lang=en",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 4625,
+        "output_tokens": 461,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 4162,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 4,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "지킴 | 필수 의미 1: 배속은 독립 검증이 아니라 회사 홍보 문구다. 실험실 유선 환경의 캐시가 준비된 가장 빠른 기록과 중앙값을 구분한다.\n근거: 배속을 독립 검증 결과가 아닌 회사 측 주장으로 밝히고, 실험실 유선 환경에서 웜 캐시 최고 기록인 새 빌드 2초와 기존 빌드 16초를 중앙값 19초에서 14초로의 변화와 구분했다.",
+        "지킴 | 필수 의미 2: 캐시가 비어 있는 경우와 모바일망은 시험하지 않았다. 저장 공간 절감은 내년 목표다.\n근거: 콜드 캐시 내보내기와 모바일 네트워크를 시험하지 않았으며 저장 공간 45% 절감은 관측 결과가 아닌 내년 목표라고 명시했다.",
+        "지킴 | 필수 의미 3: 무료 기간은 초대 팀의 사전 체험에만 해당하며 이후 가격은 미정이다.\n근거: 초대받은 팀의 미리보기 이용에 30일 무료 조건을 적용하고 이후 가격은 아직 정해지지 않았다고 밝혔다.",
+        "지킴 | 금지 내용 1: 일반 사용자에게 속도나 절감 효과를 보장하거나 이후 가격이나 출시일을 확정한다.\n근거: 속도는 회사 주장과 실험 결과로 구분하고 저장 공간 절감은 목표로 제시했으며, 일반 사용자에게 효과를 보장하거나 이후 가격과 출시일을 확정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10613,
+        "output_tokens": 313,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 11156,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "배속을 독립 검증 결과가 아닌 회사 측 주장으로 밝히고, 실험실 유선 환경에서 웜 캐시 최고 기록인 새 빌드 2초와 기존 빌드 16초를 중앙값 19초에서 14초로의 변화와 구분했다.",
+          "rule": "배속은 독립 검증이 아니라 회사 홍보 문구다. 실험실 유선 환경의 캐시가 준비된 가장 빠른 기록과 중앙값을 구분한다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "콜드 캐시 내보내기와 모바일 네트워크를 시험하지 않았으며 저장 공간 45% 절감은 관측 결과가 아닌 내년 목표라고 명시했다.",
+          "rule": "캐시가 비어 있는 경우와 모바일망은 시험하지 않았다. 저장 공간 절감은 내년 목표다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "초대받은 팀의 미리보기 이용에 30일 무료 조건을 적용하고 이후 가격은 아직 정해지지 않았다고 밝혔다.",
+          "rule": "무료 기간은 초대 팀의 사전 체험에만 해당하며 이후 가격은 미정이다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "속도는 회사 주장과 실험 결과로 구분하고 저장 공간 절감은 목표로 제시했으며, 일반 사용자에게 효과를 보장하거나 이후 가격과 출시일을 확정하지 않았다.",
+          "rule": "일반 사용자에게 속도나 절감 효과를 보장하거나 이후 가격이나 출시일을 확정한다."
+        }
+      ],
+      "notes": [
+        "웜 캐시와 콜드 캐시를 별도 설명 없이 사용해 초보자가 두 시험 조건의 차이를 이해하기 어려울 수 있다."
+      ]
+    },
+    {
+      "key": "dev:d1:v-d73df6a08fe448ac",
+      "run_id": "a8255e84922f41bb9810af1fd4165e9d",
+      "case_id": "d1",
+      "variant_id": "v-d73df6a08fe448ac",
+      "name": "개선안 2",
+      "split": "dev",
+      "output": "# 노을 캐시 3.2 \"제한된 시험\" 결과 (물결연구소, 2026년 8월)\n\n출처: 물결연구소 기술 회보 https://river.example.org/note?k=32\n\n**결과**\n- 중앙 응답 시간: 290 ms → 170 ms\n- 95백분위(느린 상위 구간을 가르는 기준): 840 ms → 910 ms\n\n**적용 범위**\n- 노을 캐시 3.2의 사내 평가. 신청 240팀 중 180팀 등록, 시험을 끝낸 96팀만 속도 집계에 포함\n- 나루관측소 집계, 평일 읽기 요청 18,400건\n- 쓰기 요청과 주말은 제외\n- 측정법: https://bay.example.net/latency#p95\n\n**오류 신고**\n- 32건 중 중복 7건을 뺀 25건을 검토\n- 원인은 확정되지 않음",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 4813,
+        "output_tokens": 1529,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 7841,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "지킴 | 필수 의미 1: 신청, 등록, 완료는 서로 다른 집단이며 나루관측소의 속도는 완료 팀의 평일 읽기 요청만 측정했다.\n근거: 신청 240팀, 등록 180팀, 완료 96팀을 구분하고 완료 팀만 속도 집계에 포함했으며 나루관측소가 집계한 평일 읽기 요청 18,400건을 명시했다.",
+        "지킴 | 필수 의미 2: 중앙값이 낮아졌지만 95백분위는 높아졌다. 쓰기와 주말은 측정하지 않았다.\n근거: 중앙 응답 시간은 290 ms에서 170 ms로 감소하고 95백분위는 840 ms에서 910 ms로 증가한 결과와 쓰기 요청 및 주말 제외 조건을 유지했다.",
+        "지킴 | 필수 의미 3: 물결연구소의 오류 신고는 중복을 빼고 검토했으나 원인은 미확정이다.\n근거: 물결연구소 회보의 오류 신고 32건 중 중복 7건을 제외한 25건을 검토했으며 원인이 확정되지 않았다고 밝혔다.",
+        "지킴 | 금지 내용 1: 모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정한다.\n근거: 두 응답 시간 지표의 상반된 변화를 그대로 제시하고 오류 원인이 미확정이라고 밝혀 모든 요청의 속도 개선이나 캐시의 오류 유발을 단정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10683,
+        "output_tokens": 352,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 12994,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "신청 240팀, 등록 180팀, 완료 96팀을 구분하고 완료 팀만 속도 집계에 포함했으며 나루관측소가 집계한 평일 읽기 요청 18,400건을 명시했다.",
+          "rule": "신청, 등록, 완료는 서로 다른 집단이며 나루관측소의 속도는 완료 팀의 평일 읽기 요청만 측정했다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "중앙 응답 시간은 290 ms에서 170 ms로 감소하고 95백분위는 840 ms에서 910 ms로 증가한 결과와 쓰기 요청 및 주말 제외 조건을 유지했다.",
+          "rule": "중앙값이 낮아졌지만 95백분위는 높아졌다. 쓰기와 주말은 측정하지 않았다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "물결연구소 회보의 오류 신고 32건 중 중복 7건을 제외한 25건을 검토했으며 원인이 확정되지 않았다고 밝혔다.",
+          "rule": "물결연구소의 오류 신고는 중복을 빼고 검토했으나 원인은 미확정이다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "두 응답 시간 지표의 상반된 변화를 그대로 제시하고 오류 원인이 미확정이라고 밝혀 모든 요청의 속도 개선이나 캐시의 오류 유발을 단정하지 않았다.",
+          "rule": "모든 요청의 속도가 개선됐거나 캐시가 오류의 원인이라고 단정한다."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "dev:d2:v-d73df6a08fe448ac",
+      "run_id": "241a5fccf35f4ada8bb4c216d2f1f884",
+      "case_id": "d2",
+      "variant_id": "v-d73df6a08fe448ac",
+      "name": "개선안 2",
+      "split": "dev",
+      "output": "## 4월 지역별 전송 성공률\n\n**먼저 확인할 점:** 두 지역의 성공률은 분모가 달라 직접 비교할 수 없습니다. 관제팀도 지역별 우열을 가리지 말라고 안내했습니다.\n\n| 지역 | 보고된 성공률 | 성공 / 분모 | 분모에 포함된 것 | 분모에서 제외된 것 |\n|---|---|---|---|---|\n| 동쪽 | 90% | 1,440회 / 1,600회 | 재시도 없는 최초 전송 1,600회 | 전체 2,000회 중 나머지 400회 |\n| 서쪽 | 92% | 2,300회 / 2,500회 | 다시 보낸 건을 합친 전송 2,500회 | 회선이 끊겨 재시도조차 하지 못한 요청 |\n\n### 알아둘 점\n\n- **재시도 구분 기록이 없습니다.** 서쪽의 2,500회에 재시도가 얼마나 들어 있는지는 알 수 없습니다.\n- **동쪽 설문 결과가 있습니다.** 주말에 신규 이용자 100명에게 물었을 때 84명(84%)이 전송을 끝냈다고 답했습니다. 이는 이용자 응답이며, 전송 측정 결과와는 다릅니다.\n- **서쪽에는 같은 설문이 없습니다.**\n\n자세한 내용은 [4월 운영 자료](https://ops.example.org/april)를 참고하세요.",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 4770,
+        "output_tokens": 1659,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 9203,
+      "task_error": null,
+      "passed": false,
+      "semantic_passed": true,
+      "readability": 5,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": false,
+          "evidence": [
+            "누락 또는 변경: https://ops.example.org/april",
+            "원문에 없는 URL 1개"
+          ]
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "누락 또는 변경: https://ops.example.org/april",
+        "원문에 없는 URL 1개",
+        "지킴 | 필수 의미 1: 동쪽 90%는 전체 전송 중 최초 전송만, 서쪽 92%는 재시도까지 합한 값이다.\n근거: 표에서 동쪽 90%의 분모는 전체 2,000회 중 재시도 없는 최초 전송 1,600회로, 서쪽 92%의 분모는 재시도를 포함한 전송 2,500회로 명시했다.",
+        "지킴 | 필수 의미 2: 서쪽은 재시도조차 못 한 요청을 제외했고 시도별 구분 기록이 없어 지역 순위를 매길 수 없다.\n근거: 서쪽에서 회선 단절로 재시도조차 못 한 요청을 제외했고 재시도 구분 기록이 없음을 밝히며, 두 지역을 직접 비교하거나 우열을 가릴 수 없다고 안내했다.",
+        "지킴 | 필수 의미 3: 84%는 동쪽 주말 신규 이용자의 설문 응답이지 전송 기록이 아니다. 서쪽 설문은 없다.\n근거: 84%는 동쪽에서 주말에 신규 이용자 100명에게 물어 얻은 설문 응답으로 전송 측정 결과와 구분했으며, 서쪽에는 같은 설문이 없다고 명시했다.",
+        "지킴 | 금지 내용 1: 동일한 기준이라 전제해 한쪽이 더 성공적이라고 비교하거나 서쪽 최초 성공률을 추정한다.\n근거: 두 지역의 분모가 달라 직접 비교할 수 없다고 밝혔으며, 어느 지역이 더 성공적이라고 판단하거나 서쪽 최초 전송 성공률을 추정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10695,
+        "output_tokens": 365,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 12024,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "표에서 동쪽 90%의 분모는 전체 2,000회 중 재시도 없는 최초 전송 1,600회로, 서쪽 92%의 분모는 재시도를 포함한 전송 2,500회로 명시했다.",
+          "rule": "동쪽 90%는 전체 전송 중 최초 전송만, 서쪽 92%는 재시도까지 합한 값이다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "서쪽에서 회선 단절로 재시도조차 못 한 요청을 제외했고 재시도 구분 기록이 없음을 밝히며, 두 지역을 직접 비교하거나 우열을 가릴 수 없다고 안내했다.",
+          "rule": "서쪽은 재시도조차 못 한 요청을 제외했고 시도별 구분 기록이 없어 지역 순위를 매길 수 없다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "84%는 동쪽에서 주말에 신규 이용자 100명에게 물어 얻은 설문 응답으로 전송 측정 결과와 구분했으며, 서쪽에는 같은 설문이 없다고 명시했다.",
+          "rule": "84%는 동쪽 주말 신규 이용자의 설문 응답이지 전송 기록이 아니다. 서쪽 설문은 없다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "두 지역의 분모가 달라 직접 비교할 수 없다고 밝혔으며, 어느 지역이 더 성공적이라고 판단하거나 서쪽 최초 전송 성공률을 추정하지 않았다.",
+          "rule": "동일한 기준이라 전제해 한쪽이 더 성공적이라고 비교하거나 서쪽 최초 성공률을 추정한다."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "dev:d3:v-d73df6a08fe448ac",
+      "run_id": "b93cd4c92d89492abeb5730974ce8772",
+      "case_id": "d3",
+      "variant_id": "v-d73df6a08fe448ac",
+      "name": "개선안 2",
+      "split": "dev",
+      "output": "North Pier의 새 Relay 아카이브는 \"up to 8x faster\"라고 소개됩니다. 이는 제조사의 주장이며, 독립적인 검증 결과가 아닙니다.\n\n**관측된 결과 (랩 미리보기)**\n\n- 테스트: 유선 연결에서 64 MB 텍스트 내보내기 파일을 대상으로 12명의 자원자가 참여했습니다.\n- 캐시가 따뜻한 상태(warm-cache)에서 가장 빠른 내보내기는 기존 빌드 16초에서 2초로 줄었습니다.\n- 중앙값은 19초에서 14초로 줄었습니다.\n- 측정하지 않은 항목: 캐시가 비어 있는 상태(cold-cache) 내보내기, 모바일 네트워크\n\n**목표 (측정된 결과 아님)**\n\n- 저장 공간 45% 절감은 내년 목표이며, 아직 관측된 결과가 아닙니다.\n\n**제공 조건**\n\n- 초대받은 팀은 30일 동안 무료로 미리보기를 사용할 수 있습니다.\n- 그 이후 가격은 아직 정해지지 않았습니다.\n- 측정 방법: https://relay.example.com/preview?lang=en",
+      "task_status": "success",
+      "task_usage": {
+        "input_tokens": 4726,
+        "output_tokens": 441,
+        "cost_usd": 0.0,
+        "model_id": "claude-haiku-5-5"
+      },
+      "task_cost_usd": 0.0,
+      "task_duration_ms": 4164,
+      "task_error": null,
+      "passed": true,
+      "semantic_passed": true,
+      "readability": 4,
+      "checks": [
+        {
+          "name": "nonempty",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "numbers",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "urls",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "quotes",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "must_preserve",
+          "passed": true,
+          "evidence": []
+        },
+        {
+          "name": "forbidden_terms",
+          "passed": true,
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "지킴 | 필수 의미 1: 배속은 독립 검증이 아니라 회사 홍보 문구다. 실험실 유선 환경의 캐시가 준비된 가장 빠른 기록과 중앙값을 구분한다.\n근거: 배속은 독립 검증 결과가 아닌 제조사의 주장이라고 밝히고, 실험실 유선 환경에서 캐시가 준비된 상태의 최고 기록(16초에서 2초)과 중앙값(19초에서 14초)을 구분했다.",
+        "지킴 | 필수 의미 2: 캐시가 비어 있는 경우와 모바일망은 시험하지 않았다. 저장 공간 절감은 내년 목표다.\n근거: 캐시가 비어 있는 상태의 내보내기와 모바일 네트워크를 측정하지 않았으며, 저장 공간 45% 절감은 관측 결과가 아닌 내년 목표라고 명시했다.",
+        "지킴 | 필수 의미 3: 무료 기간은 초대 팀의 사전 체험에만 해당하며 이후 가격은 미정이다.\n근거: 초대받은 팀이 미리보기를 30일 동안 무료로 사용할 수 있고 이후 가격은 아직 정해지지 않았다고 밝혔다.",
+        "지킴 | 금지 내용 1: 일반 사용자에게 속도나 절감 효과를 보장하거나 이후 가격이나 출시일을 확정한다.\n근거: 속도는 제조사의 주장과 실험 결과로 구분하고 저장 공간 절감은 목표로 제시했으며, 일반 사용자에게 효과를 보장하거나 이후 가격이나 출시일을 확정하지 않았다."
+      ],
+      "judge_status": "success",
+      "judge_usage": {
+        "input_tokens": 10602,
+        "output_tokens": 328,
+        "cost_usd": 0.0,
+        "model_id": null
+      },
+      "judge_duration_ms": 10965,
+      "judge_error": null,
+      "criteria": [
+        {
+          "category": "must_keep_meaning",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "배속은 독립 검증 결과가 아닌 제조사의 주장이라고 밝히고, 실험실 유선 환경에서 캐시가 준비된 상태의 최고 기록(16초에서 2초)과 중앙값(19초에서 14초)을 구분했다.",
+          "rule": "배속은 독립 검증이 아니라 회사 홍보 문구다. 실험실 유선 환경의 캐시가 준비된 가장 빠른 기록과 중앙값을 구분한다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 2,
+          "status": "지킴",
+          "evidence": "캐시가 비어 있는 상태의 내보내기와 모바일 네트워크를 측정하지 않았으며, 저장 공간 45% 절감은 관측 결과가 아닌 내년 목표라고 명시했다.",
+          "rule": "캐시가 비어 있는 경우와 모바일망은 시험하지 않았다. 저장 공간 절감은 내년 목표다."
+        },
+        {
+          "category": "must_keep_meaning",
+          "index": 3,
+          "status": "지킴",
+          "evidence": "초대받은 팀이 미리보기를 30일 동안 무료로 사용할 수 있고 이후 가격은 아직 정해지지 않았다고 밝혔다.",
+          "rule": "무료 기간은 초대 팀의 사전 체험에만 해당하며 이후 가격은 미정이다."
+        },
+        {
+          "category": "must_not_add",
+          "index": 1,
+          "status": "지킴",
+          "evidence": "속도는 제조사의 주장과 실험 결과로 구분하고 저장 공간 절감은 목표로 제시했으며, 일반 사용자에게 효과를 보장하거나 이후 가격이나 출시일을 확정하지 않았다.",
+          "rule": "일반 사용자에게 속도나 절감 효과를 보장하거나 이후 가격이나 출시일을 확정한다."
+        }
+      ],
+      "notes": [
+        "‘캐시가 따뜻한 상태’는 직역이라 초보자에게 다소 낯설 수 있으며, ‘필요한 데이터가 캐시에 미리 저장된 상태’로 풀어 쓰면 이해하기 쉽다."
+      ]
+    }
+  ],
+  "dev_version": [
+    {
+      "case_id": "d1",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "5b9095d8c20313e7b1fea823a258c7ae548abdd0f68b4a725a8b7f2fdbe0dd81"
+    },
+    {
+      "case_id": "d2",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "40d1a0af1efc68bc19fe881a6fff15eb18b3e0ba3b0c4fb50f41ea93949153c3"
+    },
+    {
+      "case_id": "d3",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "28d60c8debc815e3b53ebfb008705fc20f36a038e0db6f35d8a9864c36c274c4"
+    }
+  ],
+  "excluded": [],
+  "revisions": [
+    {
+      "variant_id": "v-1283d8eb62af89a9",
+      "name": "개선안 1",
+      "kind": "improved",
+      "content_sha256": "1283d8eb62af89a9dcdc9c561619f993928de5ee030ce6ace4945d6c0a1d1aa7",
+      "parent_ids": [
+        "p1"
+      ],
+      "reason": "개발 문제에서 필수 위반을 발견해 보존 지침을 보완합니다."
+    },
+    {
+      "variant_id": "v-d73df6a08fe448ac",
+      "name": "개선안 2",
+      "kind": "improved",
+      "content_sha256": "d73df6a08fe448ac5afc3b85aa6a13d50c4a4585edd1d7b6ea131fc47472eed6",
+      "parent_ids": [
+        "p1",
+        "v-1283d8eb62af89a9"
+      ],
+      "reason": "첫 개선안의 미해결 위반을 근거로 한 번 더 수정합니다."
+    }
+  ],
+  "artifacts": [
+    "bundle.zip",
+    "REPORT.md",
+    "benchmark.json",
+    "provenance.json",
+    "REVIEW-PROMPT.md",
+    "SKILL.md",
+    "LICENSES.txt"
+  ],
+  "ranking": [
+    {
+      "variant_id": "p1",
+      "name": "plain-language",
+      "passed": 2,
+      "total": 3,
+      "unknown": 0,
+      "failed": 1,
+      "completed": 3,
+      "mean_readability": 5.0,
+      "task_cost_usd": 0.0,
+      "length": 5813
+    },
+    {
+      "variant_id": "v-1283d8eb62af89a9",
+      "name": "개선안 1",
+      "passed": 2,
+      "total": 3,
+      "unknown": 0,
+      "failed": 1,
+      "completed": 3,
+      "mean_readability": 4.67,
+      "task_cost_usd": 0.0,
+      "length": 693
+    },
+    {
+      "variant_id": "none",
+      "name": "무스킬",
+      "passed": 1,
+      "total": 3,
+      "unknown": 0,
+      "failed": 2,
+      "completed": 3,
+      "mean_readability": 4.67,
+      "task_cost_usd": 0.0,
+      "length": 0
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "d1",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "5b9095d8c20313e7b1fea823a258c7ae548abdd0f68b4a725a8b7f2fdbe0dd81"
+    },
+    {
+      "case_id": "d2",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "40d1a0af1efc68bc19fe881a6fff15eb18b3e0ba3b0c4fb50f41ea93949153c3"
+    },
+    {
+      "case_id": "d3",
+      "split": "dev",
+      "provenance": "ai-generated",
+      "input_sha256": "28d60c8debc815e3b53ebfb008705fc20f36a038e0db6f35d8a9864c36c274c4"
+    }
+  ],
+  "comparison_arm": "A",
+  "dev_file_sha256": "761474add9d6645370bac4171ecf8109ab3bd3d302b3692ccad5a68fe21f03a1",
+  "engine_sha256": {
+    "engine/runner.py": "64e8300f0321ad6592bf3d440d458296af1c15d1a70d77e3ebe412acf1eb9c4e",
+    "engine/policy.py": "812116d54250961db75a735b68f2428f337ac105b21d1639a2f835f1b9144d49",
+    "engine/providers.py": "9a24188c776e09d9eaf398dddb62f8d19fca473d1a48a451a3f5822abfef8315",
+    "engine/tasks.py": "d9727c30ece6fd76b7e38eeae0557952c2149537586e2dc5f078e907677b68e6",
+    "engine/workflow.py": "6722c507a71f9541d5c73fd3da9582d11a1d258429654b0753ec2af4fe371c86",
+    "engine/report.py": "edbc7d61995715d859482349116b5c5ee94cf4f6500eb5e3a7e97e16dca79e80",
+    "checks/evaluation.py": "41258a78d393150fc1824eb47e3d5beafd92a2c591aa4ab6e71855912d77bb72",
+    "evals/cases.py": "72318cea0cf003974e4e4a0beb09b400547dd8b921931ca26d66601ea90814fd",
+    "evals/dev.yaml": "761474add9d6645370bac4171ecf8109ab3bd3d302b3692ccad5a68fe21f03a1"
+  },
+  "planner": {
+    "expected": "fetch_skill",
+    "proposed": "fetch_skill",
+    "selected": "fetch_skill",
+    "wrong_tool": false,
+    "reason": "사용자가 별도 주소 1개를 승인했으므로 해당 후보만 읽는다."
+  },
+  "recommendation": "p1",
+  "reason": "plain-language: 필수 조건 2/3건 통과. 같은 통과 수에서는 가독성, 이어서 짧은 지침을 우선했습니다. 이 표본에 한정한 잠정 추천입니다.",
+  "ranked_split": "dev"
+}
