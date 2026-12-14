@@ -42,3 +42,11 @@
 ## 12:11 이후 · 우편함 #2 고정 모델 재확인
 
 12:11에 [모델 목록](https://platform.claude.com/docs/en/models/overview)과 [CLI 모델 옵션](https://code.claude.com/docs/en/model-config)에서 Haiku 5.5의 고정 식별자 `claude-haiku-5-5`와 필요한 CLI 버전을 확인했다. Opus라는 이전 고정값과 요청한 Haiku가 달라 실행 전 멈춘 시도는 모델 실행으로 세지 않는다. 고정값만 교체하고 보호 옵션은 그대로 두었다. 12:13~12:14 [개발 무스킬 실행](../runs/baseline/dd2e3241cddb468cb81d6b07c4fe2afc/benchmark.json)에서 실제 편집 세 건의 응답 모델 ID까지 `claude-haiku-5-5`를 확인했다. 익명 판정에는 기존 `gpt-6.3-astra`를 요청했다. Claude 구독의 모든 자동 호출이 허용되거나, 공개 서비스에서 사용할 수 있다는 뜻이 아니다.
+
+## 배포 구성 확인 · 12:29 KST
+
+[Render 무료 서비스](https://render.com/docs/free)는 15분간 유입이 없으면 중지될 수 있고 로컬 파일이 재시작 때 사라진다. 워크스페이스의 무료 인스턴스 시간은 월 750시간을 공유한다. 트래픽·빌드 한도를 넘겼을 때의 요금이나 중단 조건을 확인하고 유료 초과 사용을 켜지 않는다. [Blueprint 문서](https://render.com/docs/blueprint-spec)를 참고했다.
+
+[Supabase 플랜](https://supabase.com/docs/guides/platform/billing-on-supabase)은 조직 단위다. 계정에 무료 프로젝트가 남아 있는지 별도 확인해야 한다. [DB 연결 안내](https://supabase.com/docs/guides/database/connecting-to-postgres)에 따라 IPv4가 필요하면 별도 유료 IPv4 추가 옵션 대신 공유 풀러의 **session mode / 5432** 주소를 쓸 수 있다. 앱은 SQLAlchemy·psycopg 한 프로세스로 설정한다. 실제 계정 한도·접속·과금·재시작은 배포 전이므로 확인 못 함.
+
+12:32 KST [Supabase Data API 보안](https://supabase.com/docs/guides/api/securing-your-api)과 [SSL 검증](https://supabase.com/docs/guides/platform/ssl-enforcement)을 확인했다. 이 앱은 DB에 직접 연결하므로 공개 체험용 새 프로젝트에서 Data API를 끄고 외부 테이블 노출을 확인한다. 연결에는 신뢰할 CA와 호스트까지 확인하는 `verify-full` 구성을 권한다. 로컬 SQL 문법 검사는 Supabase의 실제 설정·접속·권한 검사가 아니다.

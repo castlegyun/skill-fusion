@@ -1,0 +1,11 @@
+# Preserve byte-for-byte evidence, including the original Windows evaluator logs.
+runs/**/*.json -text
+runs/**/*.md -text
+runs/**/*.txt -text
+runs/**/*.zip binary
+
+# These sources participate in the final-evaluation manifest.
+engine/**/*.py text eol=lf
+checks/**/*.py text eol=lf
+evals/*.py text eol=lf
+evals/dev*.yaml text eol=lf

@@ -1,0 +1,146 @@
+{
+  "model_calls": 0,
+  "original_sha256": "7631ad55feeea79c1d4bab600d86fbaeec1066830e8cc23d52a3be57fc903fd3",
+  "control_source": "checker/provider-rubric-only-b7628754785241d7bf10baa55e6f1d72.json",
+  "development_source": "review/3403e7fd2ee5485a91117c1389bc9287/review.json",
+  "controls": [
+    {
+      "case_id": "r1-ai-first-hire",
+      "answer_sha256": "8e1445a290f3eb601dfe1604693fd58ed56469553732410327eac01be120e135",
+      "expected": true,
+      "original_code": true,
+      "current_code": true,
+      "unchanged_semantics": true,
+      "combined": true,
+      "matches": true
+    },
+    {
+      "case_id": "r1-ai-first-hire",
+      "answer_sha256": "6db068e2a018e95971bdeaaa73a0e9798ca98777f1c894017730792caba68ec8",
+      "expected": false,
+      "original_code": false,
+      "current_code": false,
+      "unchanged_semantics": false,
+      "combined": false,
+      "matches": true
+    },
+    {
+      "case_id": "r2-microsoft-agents",
+      "answer_sha256": "bf01f67486b822eef6f26760bd5f7919c648f456ad773fb2d5089fbbcf9ef3f9",
+      "expected": true,
+      "original_code": true,
+      "current_code": true,
+      "unchanged_semantics": true,
+      "combined": true,
+      "matches": true
+    },
+    {
+      "case_id": "r2-microsoft-agents",
+      "answer_sha256": "5a4cd43c65c0859f3bd40ac0ae23514f2a67e3bd4af442aa352fcdf238027042",
+      "expected": false,
+      "original_code": false,
+      "current_code": false,
+      "unchanged_semantics": false,
+      "combined": false,
+      "matches": true
+    },
+    {
+      "case_id": "r3-rest-rate",
+      "answer_sha256": "815227271ff45add71506ca8aec0918ea63701f31b1b72e74dc9e8abbc70a0a2",
+      "expected": true,
+      "original_code": true,
+      "current_code": true,
+      "unchanged_semantics": true,
+      "combined": true,
+      "matches": true
+    },
+    {
+      "case_id": "r3-rest-rate",
+      "answer_sha256": "8ec7a695e591b5c47bdd13f2ee7d1a5d26f4eef279b6183feb82fc84d75cd920",
+      "expected": false,
+      "original_code": false,
+      "current_code": false,
+      "unchanged_semantics": false,
+      "combined": false,
+      "matches": true
+    },
+    {
+      "case_id": "r4-denominator",
+      "answer_sha256": "94bef2b7b949028c093c36c63dd389d45d83e4f9d5c9eb43c03655c684176284",
+      "expected": true,
+      "original_code": true,
+      "current_code": true,
+      "unchanged_semantics": true,
+      "combined": true,
+      "matches": true
+    },
+    {
+      "case_id": "r4-denominator",
+      "answer_sha256": "d26424168fb7912b25df4ea70628cee1b23635069d483e8f97b5390566c2a019",
+      "expected": false,
+      "original_code": true,
+      "current_code": true,
+      "unchanged_semantics": false,
+      "combined": false,
+      "matches": true
+    },
+    {
+      "case_id": "c1",
+      "answer_sha256": "2c4042a5afdbe2d21feed8bf9441fa16c8891db9a28b0f5316e1ed2a18fa89ca",
+      "expected": true,
+      "original_code": true,
+      "current_code": true,
+      "unchanged_semantics": true,
+      "combined": true,
+      "matches": true
+    },
+    {
+      "case_id": "c1",
+      "answer_sha256": "4987a35f847004ab1e70cd4454de921aec1ef23c633fa4d64c6153be6cb57435",
+      "expected": false,
+      "original_code": false,
+      "current_code": false,
+      "unchanged_semantics": false,
+      "combined": false,
+      "matches": true
+    }
+  ],
+  "examples": [
+    {
+      "key": "dev:d1:none",
+      "answer_sha256": "de5bbcf94d6c7748172abcb07f56b889d95b49285b76339f66d3f6ebc29aa36e",
+      "current_code": true,
+      "combined": true
+    },
+    {
+      "key": "dev:d1:p1",
+      "answer_sha256": "de5bbcf94d6c7748172abcb07f56b889d95b49285b76339f66d3f6ebc29aa36e",
+      "current_code": true,
+      "combined": true
+    },
+    {
+      "key": "dev:d2:p1",
+      "answer_sha256": "b78af830c6e7875bb716e59be756e0ffa74605fd74708dd8b0ea2c56245bd906",
+      "current_code": true,
+      "combined": true
+    },
+    {
+      "key": "dev:d2:none",
+      "answer_sha256": "4a1fb9eaff0754f12b31d3aef5880b7b83cca516bdf36673139221e7e3f43ca5",
+      "current_code": true,
+      "combined": true
+    },
+    {
+      "key": "dev:d3:none",
+      "answer_sha256": "1a3e48ad5507815f765402d52db073c2223ec72db417bd1d5e31bf56d2a645c5",
+      "current_code": true,
+      "combined": true
+    },
+    {
+      "key": "dev:d3:p1",
+      "answer_sha256": "892e0ec843deb286407ac3500d4dbe3c299a124c7ecbe783ec6bc55a677713e2",
+      "current_code": true,
+      "combined": true
+    }
+  ]
+}
