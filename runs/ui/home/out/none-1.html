@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새 비교 시작하기 · Skill Fusion</title>
+<style>
+:root {
+  --ink:#182c2b;
+  --body:#415654;
+  --muted:#586e6b;
+  --line:#dce5e2;
+  --green:#086b55;
+  --deep:#085442;
+  --mint:#e5f5ed;
+  --soft:#f4f8f6;
+  --red:#a43c30;
+  --pink:#fff0ed;
+  --paper:#fff;
+  font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--ink);
+  background:#f6f8f7;
+  font-synthesis:none;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,h3,p,ol,ul,dl,dd,figure { margin:0 }
+body { word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased }
+h1,h2,h3,strong,b { font-weight:700 }
+h1,h2,h3 { line-height:1.4; letter-spacing:-.035em }
+h1 { font-size:clamp(1.8rem,3.6vw,2.65rem); letter-spacing:-.05em }
+h2 { font-size:1.3rem }
+h3 { font-size:1rem }
+a { color:var(--green); text-underline-offset:4px }
+a:hover { color:var(--deep) }
+button,input,select,textarea { font:inherit; color:inherit }
+button,summary,select,input[type=checkbox] { cursor:pointer }
+button { border:0 }
+svg { display:block; flex-shrink:0 }
+:focus-visible { outline:3px solid #24866f; outline-offset:4px }
+::selection { background:#c5ecdc }
+.wrap { width:min(1120px,calc(100% - 80px)); margin-inline:auto }
+header { background:white; border-bottom:1px solid var(--line) }
+.bar,.brand,.row,.between,.facts,.choice,.check,.next,.tag,.file,.example-head {
+  display:flex; align-items:center
+}
+.between,.bar,.example-head { justify-content:space-between; gap:14px }
+.bar { min-height:72px }
+.brand { gap:10px; color:var(--ink); text-decoration:none; font-size:1.17rem; font-weight:750; letter-spacing:-.045em }
+.logo { background:var(--green); color:white; border-radius:10px; padding:7px }
+.local { font-size:.8rem; color:var(--muted); font-weight:500; border-left:1px solid var(--line); padding-left:14px; margin-left:4px; letter-spacing:0 }
+.navlink { font-size:.88rem; font-weight:600; display:inline-flex; align-items:center; gap:7px; text-decoration:none }
+.navlink:hover { text-decoration:underline }
+.intro { padding:42px 0 28px }
+.kicker { color:var(--green); font-size:.85rem; font-weight:700; margin-bottom:8px }
+.lead { margin-top:12px; color:var(--body); font-size:1.03rem; max-width:54em }
+.lead b { color:var(--ink) }
+code { font: .92em ui-monospace,Consolas,monospace }
+.steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; padding:0; margin-bottom:26px; background:white; border:1px solid var(--line); border-radius:16px; overflow:hidden }
+.steps li { display:flex; gap:12px; padding:20px; position:relative; min-width:0 }
+.steps li+li { border-left:1px solid var(--line) }
+.steps li[aria-current] { background:var(--mint) }
+.num { display:grid; place-items:center; flex:0 0 29px; height:29px; border-radius:50%; background:#eff3f1; color:var(--body); font-size:.85rem; font-weight:700 }
+[aria-current] .num { background:var(--green); color:white }
+.steps strong { display:block; font-size:.96rem; line-height:1.8 }
+[aria-current] strong { color:var(--deep) }
+.steps p { font-size:.83rem; color:var(--muted); margin-top:3px; line-height:1.55 }
+.layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(315px,1fr); gap:24px; align-items:start }
+.card { background:white; border:1px solid var(--line); border-radius:18px; min-width:0 }
+.form-card { padding:clamp(22px,3vw,34px); box-shadow:0 4px 14px #183f3205 }
+.form-card h2 { font-size:1.36rem }
+.hint,.small,small { color:var(--muted); font-size:.87rem; font-weight:400 }
+.hint { margin-top:6px }
+.tag { display:inline-flex; width:fit-content; white-space:nowrap; border-radius:6px; font-size:.76rem; font-weight:650; padding:3px 8px; background:var(--mint); color:var(--green) }
+.examples { margin:22px 0 18px }
+.examples p { font-size:.86rem; margin-bottom:9px; font-weight:600; color:var(--body) }
+.choices { display:flex; gap:8px; flex-wrap:wrap }
+.choice { min-height:42px; padding:8px 13px; gap:6px; border:1px solid #bcd6cc; background:#f8fcfa; color:var(--deep); border-radius:9px; font-size:.86rem; font-weight:600; text-align:left }
+.choice::before { content:"+"; font-size:1.12rem; line-height:1; font-weight:400 }
+.choice:hover { background:var(--mint); border-color:var(--green) }
+.choice[aria-pressed=true] { border-color:var(--green); background:var(--mint); box-shadow:0 0 0 1px var(--green) }
+.choice[aria-pressed=true]::before { content:"✓"; font-size:.9rem }
+label,.label { display:block; font-weight:650; font-size:.95rem }
+.text { background:transparent; padding:3px 0; color:var(--green); font-size:.82rem; font-weight:600; text-decoration:underline; text-underline-offset:3px }
+textarea,input[type=number],select {
+  display:block; width:100%; min-width:0; margin-top:8px; padding:12px 14px;
+  border:1px solid #adbfba; border-radius:10px; background:white;
+  font-size:1rem; font-weight:400; line-height:1.6;
+}
+textarea { resize:vertical; min-height:92px }
+#goal { min-height:112px; padding:15px 16px; font-size:1.02rem }
+textarea::placeholder { color:#6a7d79; opacity:1 }
+textarea:focus,input[type=number]:focus,select:focus { outline:none; border-color:var(--green); box-shadow:0 0 0 3px #0c77551b }
+.field-foot { display:flex; justify-content:space-between; gap:12px; font-size:.8rem; color:var(--muted); margin-top:7px }
+#count { font-variant-numeric:tabular-nums; white-space:nowrap }
+.options { margin-top:24px; border-top:1px solid var(--line) }
+details { min-width:0 }
+summary { font-size:.92rem; font-weight:650; color:var(--ink) }
+summary::marker { color:var(--green) }
+.options>details { border-bottom:1px solid var(--line) }
+.options>details>summary { display:flex; align-items:center; gap:10px; padding:16px 0; list-style:none }
+.options>details>summary::-webkit-details-marker { display:none }
+.options>details>summary::after { content:""; width:7px; height:7px; border-right:1.7px solid var(--muted); border-bottom:1.7px solid var(--muted); transform:rotate(45deg); margin:0 4px 4px 5px; flex-shrink:0 }
+.options>details[open]>summary::after { transform:rotate(225deg); margin-bottom:0 }
+.summary-main { flex:1 }
+.summary-main small { display:block; font-size:.8rem; margin-top:2px }
+.optional { font-size:.76rem; color:var(--muted); font-weight:500; background:var(--soft); padding:3px 8px; border-radius:6px }
+.inside { padding:0 0 19px }
+.inside p { margin-top:8px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:4px 0 16px }
+.pair label { font-size:.87rem }
+select { font-size:.9rem; padding-inline:10px; min-height:46px }
+.check { align-items:flex-start; gap:10px; font-size:.87rem; font-weight:500; color:var(--body); margin-top:12px }
+.check input { width:17px; height:17px; flex-shrink:0; margin:4px 0 0; accent-color:var(--green) }
+.limits { padding:12px 14px; border-radius:9px; background:var(--soft); margin-top:16px }
+.limits summary { font-size:.85rem; color:var(--body) }
+.limits .pair { margin:14px 0 4px }
+.privacy { display:flex; gap:9px; margin:20px 0 15px; align-items:flex-start; color:var(--body); font-size:.84rem }
+.privacy svg { margin-top:3px; color:var(--green) }
+.primary { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; min-height:56px; border-radius:11px; background:var(--green); color:white; font-weight:700; font-size:1.04rem; padding:13px 18px; box-shadow:0 3px 6px #086b5517 }
+.primary:hover { background:var(--deep) }
+.primary:active { transform:translateY(1px) }
+.after { text-align:center; margin-top:10px; font-size:.83rem; color:var(--muted) }
+.after b { color:var(--green) }
+aside { display:grid; gap:18px; min-width:0 }
+.side-card { padding:24px }
+.side-card h2 { font-size:1.12rem }
+.side-card p { font-size:.89rem; color:var(--body) }
+.side-card .hint { color:var(--muted); font-size:.84rem }
+.source { display:flex; align-items:center; gap:12px; background:var(--soft); border:1px solid var(--line); padding:14px; border-radius:11px; margin-top:18px }
+.source svg { color:var(--green) }
+.source strong { display:block; font-size:.91rem }
+.source small { display:block; font-size:.79rem; margin-top:2px }
+.branch { height:25px; position:relative }
+.branch::before { content:""; height:13px; width:50%; top:12px; left:25%; position:absolute; border:1.5px solid #a6bfb6; border-bottom:0; border-radius:6px 6px 0 0 }
+.branch::after { content:""; height:13px; width:1.5px; background:#a6bfb6; position:absolute; top:0; left:50% }
+.paths { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.path { border:1px solid var(--line); border-radius:10px; text-align:center; padding:13px 6px; font-size:.89rem; background:white }
+.path span { display:block; font-size:.8rem; color:var(--muted); margin-top:2px }
+.path.with { color:var(--deep); border-color:#b8dfcf; background:var(--mint) }
+.arrow-down { display:flex; justify-content:center; color:#6f9487; margin:7px 0 }
+.outcome { display:flex; align-items:center; justify-content:center; gap:8px; background:#203d36; color:white; border-radius:10px; padding:12px; font-size:.9rem; font-weight:650 }
+.judging { margin-top:18px }
+.judging h3 { font-size:.93rem; margin-bottom:7px }
+.judging ul { padding-left:18px; font-size:.85rem; color:var(--body); display:grid; gap:6px }
+.judging li::marker { color:var(--green) }
+.judging .note { font-size:.81rem; color:var(--muted); border-top:1px solid var(--line); padding-top:13px; margin-top:14px }
+.spec { display:grid; grid-template-columns:1fr auto; gap:10px; margin:16px 0; font-size:.91rem }
+.spec dt { color:var(--muted) }
+.spec dd { text-align:right; font-weight:700; font-variant-numeric:tabular-nums }
+.spec dd small { font-size:.77rem }
+.spec .free { color:var(--green) }
+.cost .hint { border-top:1px solid var(--line); padding-top:14px }
+.cost .hint+.hint { border:0; padding-top:3px }
+.result { margin:52px 0 0; scroll-margin-top:24px }
+.result-title { margin-bottom:20px }
+.result-title h2 { font-size:clamp(1.38rem,2.5vw,1.8rem) }
+.result-title p { font-size:.95rem; color:var(--body); margin-top:7px }
+.result-card { padding:clamp(20px,3vw,32px) }
+.original { display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:15px; background:var(--soft); border-radius:10px; padding:16px 20px; color:var(--body); font-size:.94rem }
+.original b { color:var(--ink); font-size:.85rem }
+mark { background:#fae9ae; color:inherit; border-radius:3px; padding:1px 3px }
+.diffs { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px }
+.diff { border:1px solid var(--line); border-radius:12px; overflow:hidden }
+.example-head { padding:14px 18px; border-bottom:1px solid var(--line); flex-wrap:wrap; gap:6px }
+.example-head h3 { font-size:.96rem }
+.badge { font-size:.79rem; font-weight:700; padding:3px 9px; background:var(--pink); color:var(--red); border-radius:6px }
+.good .badge { background:var(--mint); color:var(--green) }
+.diff p { color:var(--body); padding:18px; font-size:.94rem; line-height:1.85 }
+.diff .reason { font-size:.84rem; font-weight:600; padding:11px 18px; background:var(--pink); color:var(--red) }
+.good .reason { background:var(--mint); color:var(--deep) }
+.diff { display:flex; flex-direction:column }
+.diff .reason { margin-top:auto }
+.good mark { background:#d1f1e2; color:var(--deep); font-weight:650 }
+.verdict { display:flex; gap:14px; margin-top:22px; align-items:flex-start }
+.verdict svg { color:var(--green); margin-top:2px }
+.verdict strong { font-size:1.02rem }
+.verdict p { color:var(--body); font-size:.9rem; margin-top:4px }
+.caption { color:var(--muted); font-size:.8rem; margin-top:12px }
+.faq { display:grid; grid-template-columns:1fr 2fr; gap:30px; margin:48px 0 }
+.faq h2 { padding-top:14px }
+.faq details { border-bottom:1px solid var(--line) }
+.faq details:first-child { border-top:1px solid var(--line) }
+.faq summary { padding:16px 0 }
+.faq p { padding:0 0 18px; color:var(--body); font-size:.91rem }
+.back { display:inline-block; margin-top:16px; font-size:.9rem; font-weight:600 }
+footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:.8rem }
+footer details { margin-top:6px }
+footer summary { color:var(--muted); font-size:.8rem; font-weight:500 }
+footer p { margin-top:8px }
+@media(max-width:970px) {
+  .wrap { width:calc(100% - 48px) }
+  .layout { grid-template-columns:minmax(0,1.4fr) minmax(288px,1fr); gap:16px }
+  .steps li { padding:16px 12px; gap:8px }
+  .steps p { font-size:.78rem }
+  .side-card { padding:19px }
+  .form-card { padding:22px }
+  .pair { grid-template-columns:1fr }
+}
+@media(max-width:780px) {
+  .wrap { width:min(620px,calc(100% - 36px)) }
+  .layout,.diffs,.faq { grid-template-columns:minmax(0,1fr) }
+  .intro { padding:32px 0 22px }
+  .steps { grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:18px }
+  .steps li:nth-child(3) { border-left:0 }
+  .steps li:nth-child(n+3) { border-top:1px solid var(--line) }
+  .steps li { padding:14px }
+  .steps p { font-size:.8rem }
+  .pair { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .side-card { padding:23px }
+  .result { margin-top:38px }
+  .faq { gap:18px; margin:32px 0 }
+  .faq h2 { padding:0 }
+  .original { grid-template-columns:1fr; gap:7px }
+}
+@media(max-width:500px) {
+  .bar { min-height:61px }
+  .brand { font-size:1.05rem; gap:7px }
+  .local { display:none }
+  .navlink { font-size:.8rem; gap:4px }
+  .intro { padding:26px 0 20px }
+  .kicker { font-size:.8rem }
+  .lead { font-size:.94rem }
+  .steps li { padding:12px 10px; gap:7px }
+  .steps strong { font-size:.85rem }
+  .steps p { font-size:.76rem }
+  .num { flex-basis:23px; height:23px; font-size:.74rem }
+  .form-card,.side-card,.result-card { padding:18px }
+  .form-card h2 { font-size:1.18rem }
+  .hint { font-size:.84rem }
+  .choices { display:grid; grid-template-columns:1fr }
+  .choice { min-height:43px; padding:9px 13px }
+  .examples { margin:18px 0 }
+  .pair { grid-template-columns:1fr }
+  .options>details>summary { gap:6px }
+  .summary-main small { font-size:.76rem }
+  .result-title p { font-size:.89rem }
+  .original,.diff p { padding:14px }
+  .example-head { padding:12px 14px }
+  .verdict { gap:9px }
+  .verdict strong { font-size:.94rem }
+  .after { font-size:.79rem }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg class="logo" width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 5h3c5 0 5 14 10 14h3M4 19h3c5 0 5-14 10-14h3M17 2l3 3-3 3M17 16l3 3-3 3"/>
+      </svg>
+      Skill Fusion
+      <span class="local">내 PC에서 실행</span>
+    </a>
+    <a class="navlink" href="#result">
+      결과 예시 보기
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="wrap" data-state="NEW">
+  <section class="intro">
+    <p class="kicker">AI 글쓰기 스킬 비교</p>
+    <h1>스킬을 쓰면 글이 더 좋아질까요?</h1>
+    <p class="lead">스킬은 AI에게 일하는 방법을 알려 주는 지침 파일(<code>SKILL.md</code>)이에요.<br>
+    같은 문서를 <b>스킬 없이 한 번, 스킬을 넣고 한 번</b> 고쳐서 어느 쪽이 원문의 정보를 더 잘 지키는지 보여 드려요.</p>
+  </section>
+
+  <ol class="steps" aria-label="비교 진행 순서">
+    <li aria-current="step">
+      <span class="num">1</span>
+      <div><strong>할 일 정하기</strong><p>예시를 고르거나 한 문장 쓰기</p></div>
+    </li>
+    <li>
+      <span class="num">2</span>
+      <div><strong>계획 확인하기</strong><p>비교할 스킬과 설정 확인</p></div>
+    </li>
+    <li>
+      <span class="num">3</span>
+      <div><strong>비교 시작하기</strong><p>승인하면 AI가 편집·검사<br>약 5~10분</p></div>
+    </li>
+    <li>
+      <span class="num">4</span>
+      <div><strong>결과 살펴보기</strong><p>고친 글과 추천 이유 확인</p></div>
+    </li>
+  </ol>
+
+  <div class="layout">
+    <section class="card form-card" id="start" aria-labelledby="form-title">
+      <form action="/experiments" method="post" class="form">
+        <input type="hidden" name="csrf" value="REDACTED">
+
+        <div class="between">
+          <h2 id="form-title">글을 어떻게 고칠까요?</h2>
+          <span class="tag">1단계</span>
+        </div>
+        <p class="hint">준비된 설치 안내와 측정 보고서로 비교해요. 직접 문서를 준비하거나 스킬을 찾을 필요가 없어요.</p>
+
+        <div class="examples">
+          <p id="examples-label">처음이라면 아래에서 하나를 골라 보세요.</p>
+          <div class="choices" role="group" aria-labelledby="examples-label">
+            <button type="button" class="choice" aria-pressed="false" data-goal="숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘.">숫자·링크를 지키며 쉽게</button>
+            <button type="button" class="choice" aria-pressed="false" data-goal="출처와 모든 수치는 남기고, 휴대폰 공지처럼 짧게 줄여 줘.">휴대폰 공지처럼 짧게</button>
+            <button type="button" class="choice" aria-pressed="false" data-goal="인용과 제한 조건은 지키면서 초보자용 설치 안내로 바꿔 줘.">초보자용 설치 안내로</button>
+          </div>
+        </div>
+
+        <div class="between">
+          <label for="goal">AI에게 시킬 일 <span class="small">(필수)</span></label>
+          <button type="button" id="example" class="text" hidden>첫 번째 예시 넣기</button>
+        </div>
+        <textarea id="goal" name="goal" maxlength="1000" rows="3" placeholder="예: 어려운 용어를 풀어서 처음 읽는 사람도 따라 할 수 있게 고쳐 줘." required aria-describedby="goal-help"></textarea>
+        <div class="field-foot">
+          <span id="goal-help">예시 문장을 원하는 대로 수정해도 돼요.</span>
+          <span id="count" hidden>0 / 1,000</span>
+        </div>
+
+        <div class="options">
+          <details>
+            <summary>
+              <span class="summary-main">비교할 스킬 직접 지정하기
+                <small id="skill-summary">비워 두면 GitHub에서 MIT 스킬을 찾아요.</small>
+              </span>
+              <span class="optional">선택</span>
+            </summary>
+            <div class="inside">
+              <label for="candidate_urls">공개 스킬 주소</label>
+              <textarea id="candidate_urls" name="candidate_urls" rows="2" spellcheck="false" placeholder="https://github.com/…/SKILL.md" aria-describedby="url-help"></textarea>
+              <p id="url-help" class="small">GitHub 또는 Skills.sh 주소를 한 줄에 하나씩, 최대 3개까지 적어 주세요. <b>MIT 라이선스</b>만 비교하며 Apache-2.0 등 다른 라이선스의 스킬은 자동으로 제외해요.</p>
+            </div>
+          </details>
+
+          <details class="advanced">
+            <summary>
+              <span class="summary-main">AI 모델과 실행 한도 바꾸기
+                <small id="model-summary">기본 설정 · Codex로 편집, 최대 100회 호출</small>
+              </span>
+              <span class="optional">선택</span>
+            </summary>
+            <div class="inside">
+              <div class="pair">
+                <div>
+                  <label for="provider">글을 고칠 AI 모델</label>
+                  <select id="provider" name="provider">
+                    <option value="codex_cli">Codex CLI · 6.3 Astra</option>
+                    <option value="claude_cli">Claude CLI · Haiku 5.5</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="description">도구 설명 길이</label>
+                  <select name="description" id="description">
+                    <option value="detailed">자세히</option>
+                    <option value="short">짧게</option>
+                  </select>
+                </div>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="fixed_control" name="fixed_control">
+                <span>계획 작성·익명 판정·개선은 Codex로 고정하기<br><small>Claude로 글을 고치면 두 서비스의 구독 사용량이 모두 들어요.</small></span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="improve" name="improve" checked>
+                <span>원본 스킬의 약점을 찾으면 개선한 스킬도 함께 비교하기</span>
+              </label>
+              <details class="limits">
+                <summary>실행 한도 조정 · 최대 20분</summary>
+                <div class="pair">
+                  <label>작업 횟수 (최대 38회)<input type="number" name="max_tasks" min="1" max="38" value="38" required></label>
+                  <label>전체 호출 횟수 (최대 100회)<input type="number" name="max_calls" min="1" max="100" value="100" required></label>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+
+        <div class="privacy">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+          <p>개인정보나 비밀 키는 입력하지 마세요.<br>계획을 승인하기 전에는 입력한 내용을 외부로 보내지 않아요.</p>
+        </div>
+        <button id="plan" class="primary">
+          비교 계획 보기
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+        <p class="after">다음 화면에서 계획을 확인하고 <b>시작을 눌러야 비교가 실행돼요.</b></p>
+      </form>
+    </section>
+
+    <aside aria-label="비교 방법과 예상 사용량">
+      <section class="card side-card">
+        <h2>한 문장을 쓰면 어떤 일이 일어나나요?</h2>
+        <p class="hint">같은 AI에게 같은 요청을 두 가지 방식으로 시켜요.</p>
+        <figure aria-label="같은 문서를 스킬 없이 편집한 결과와 스킬을 넣고 편집한 결과를 비교합니다.">
+          <div class="source">
+            <svg width="30" height="34" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h13l7 7v19H7zM20 5v7h7M12 17h10m-10 5h10m-10 5h6M3 26V1h14"/></svg>
+            <div><strong>미리 준비한 기술 문서</strong><small>예시 문서 3개 + 실제 사례 4개</small></div>
+          </div>
+          <div class="branch" aria-hidden="true"></div>
+          <div class="paths">
+            <div class="path"><b>스킬 없이</b><span>내 요청만 전달</span></div>
+            <div class="path with"><b>스킬을 넣고</b><span>내 요청 + 스킬 지침</span></div>
+          </div>
+          <div class="arrow-down" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg>
+          </div>
+          <figcaption class="outcome">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m6 11V4m6 16v-6m4-6-4 4-3-3"/></svg>
+            두 글을 검사하고 더 나은 쪽 추천
+          </figcaption>
+        </figure>
+        <div class="judging">
+          <h3>무엇을 기준으로 추천하나요?</h3>
+          <ul>
+            <li><b>정보 보존</b> — 숫자·링크·인용·제한 조건이 남았는지 프로그램이 확인해요.</li>
+            <li><b>의미 보존</b> — 어느 쪽이 스킬을 썼는지 가린 뒤 AI가 원문과 뜻을 비교해요.</li>
+          </ul>
+          <p class="note">읽기 쉬운 정도는 참고 점수로 보여 드려요. <b>요청한 말투나 길이는 채점하지 않아요.</b></p>
+        </div>
+      </section>
+
+      <section class="card side-card cost">
+        <h2>시간과 비용은 얼마나 드나요?</h2>
+        <dl class="spec">
+          <dt>예상 실행 시간</dt><dd>5~10분 <small>(최대 20분)</small></dd>
+          <dt>AI 호출 한도</dt><dd id="call-limit">최대 100회</dd>
+          <dt>추가 비용</dt><dd class="free">0원</dd>
+        </dl>
+        <p class="hint">내 PC에 로그인된 <b>Claude 또는 Codex</b> 구독을 사용해요. 별도 결제는 없지만 구독 사용량은 차감돼요.</p>
+        <p class="hint">스킬은 텍스트로만 읽어요. PC에 설치하거나 스킬에 포함된 스크립트를 실행하지 않아요.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="result" id="result" aria-labelledby="result-title">
+    <div class="result-title">
+      <p class="kicker">결과 예시</p>
+      <h2 id="result-title">숫자는 그대로인데, 중요한 조건이 빠졌어요.</h2>
+      <p>“쉽게 고쳐 줘”라고 요청했을 때 두 글이 어떻게 달라지는지 살펴보세요.</p>
+    </div>
+    <div class="card result-card">
+      <div class="original">
+        <b>고치기 전 원문</b>
+        <p><mark>“제한된 시험”</mark>에서 신청한 240팀 중 180팀이 등록했고, 완료한 96팀만 측정했다. 응답 시간은 290 ms에서 170 ms로 감소했다.</p>
+      </div>
+      <div class="diffs">
+        <article class="diff">
+          <div class="example-head">
+            <h3>스킬 없이 고친 글</h3>
+            <span class="badge">2건 중 1건 통과</span>
+          </div>
+          <p>신청한 240팀 중 180팀이 등록했고, 끝낸 96팀만 속도를 쟀어요. 응답 시간은 290 ms에서 170 ms로 줄었어요.</p>
+          <p class="reason">인용 누락 · “제한된 시험”이라는 전제가 사라졌어요.</p>
+        </article>
+        <article class="diff good">
+          <div class="example-head">
+            <h3>스킬을 넣고 고친 글</h3>
+            <span class="badge">2건 모두 통과</span>
+          </div>
+          <p><mark>“제한된 시험”</mark>이라는 전제로, 신청한 240팀 중 180팀이 등록했고, 완료한 96팀만 속도를 쟀어요. 응답 시간은 290 ms에서 170 ms로 줄었어요.</p>
+          <p class="reason">인용 유지 · 시험의 제한 조건까지 남겼어요.</p>
+        </article>
+      </div>
+      <div class="verdict">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        <div>
+          <strong>이 예시에서는 plain-language 스킬을 추천해요.</strong>
+          <p>실제 결과 화면에서는 추천 이유와 편집한 글, 검사 근거를 확인하고 채택할 스킬의 <code>SKILL.md</code> 파일을 받을 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+    <p class="caption">문장은 이해를 돕기 위해 만든 예시예요. 통과 건수는 배포판의 실제 실행 결과와 같아요. 선택한 스킬과 요청에 따라 결과가 달라질 수 있어요.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <div>
+      <h2 id="faq-title">시작 전에 궁금한 점</h2>
+      <a class="back" href="#start">할 일 입력하러 가기 ↑</a>
+    </div>
+    <div>
+      <details>
+        <summary>스킬을 하나도 몰라도 쓸 수 있나요?</summary>
+        <p>네. 할 일 한 문장만 적고 ‘비교 계획 보기’를 누르세요. 스킬 주소를 비워 두면 GitHub에서 요청에 맞는 공개 스킬을 찾고 출처와 MIT 라이선스를 확인해요.</p>
+      </details>
+      <details>
+        <summary>제가 쓴 문서를 넣어서 비교할 수 있나요?</summary>
+        <p>현재는 준비된 기술 문서로만 비교해요. 입력란에는 원문 대신 고칠 방향을 적어 주세요. 글쓰기 이외의 능력이나 다른 종류의 문서에서도 같은 효과가 있는지는 검증하지 않아요.</p>
+      </details>
+      <details>
+        <summary>스킬을 쓴 쪽이 항상 추천되나요?</summary>
+        <p>검사 결과에 따라 스킬 사용을 추천하거나, 스킬 없이 쓰는 편을 권할 수 있어요. 어느 쪽이 더 나은지 가리기 어려우면 판단을 보류해요.</p>
+      </details>
+      <details>
+        <summary>승인하면 무엇이 실행되나요?</summary>
+        <p>선택한 AI가 준비된 문서를 편집하고 결과를 검사해요. 기본 설정에서는 원본 스킬의 약점을 발견하면 개선안도 비교해요. 실행 전에 모델과 호출 한도를 바꿀 수 있어요.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>최근 실험 기록은 같은 브라우저에서만 확인할 수 있어요.</span>
+    <details>
+      <summary>서버를 다시 시작해도 기록을 열려면</summary>
+      <p>현재는 임시 세션을 사용해요. 서버를 처음 실행할 때부터 고정된 <code>SECRET_KEY</code>를 설정해 주세요.</p>
+    </details>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const goal = document.getElementById('goal');
+  const count = document.getElementById('count');
+  const choices = Array.from(document.querySelectorAll('[data-goal]'));
+  const example = document.getElementById('example');
+  const urls = document.getElementById('candidate_urls');
+  const provider = document.getElementById('provider');
+  const calls = document.querySelector('[name="max_calls"]');
+  const form = goal.form;
+
+  function syncGoal() {
+    count.textContent = goal.value.length.toLocaleString('ko-KR') + ' / 1,000';
+    choices.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.goal === goal.value));
+    });
+    goal.setCustomValidity(goal.value && !goal.value.trim() ? 'AI에게 시킬 일을 한 문장으로 적어 주세요.' : '');
+  }
+
+  function fillGoal(button) {
+    goal.value = button.dataset.goal;
+    syncGoal();
+    goal.focus();
+    goal.setSelectionRange(goal.value.length, goal.value.length);
+  }
+
+  choices.forEach(function (button) {
+    button.addEventListener('click', function () { fillGoal(button); });
+  });
+  example.addEventListener('click', function () { fillGoal(choices[0]); });
+  goal.addEventListener('input', syncGoal);
+  count.hidden = false;
+
+  function syncUrls() {
+    const n = urls.value.split(/\r?\n/).filter(function (line) {
+      return line.trim().length > 0;
+    }).length;
+    document.getElementById('skill-summary').textContent = n
+      ? '직접 입력한 주소 ' + n + '개 · MIT 스킬만 비교'
+      : '비워 두면 GitHub에서 MIT 스킬을 찾아요.';
+    urls.setCustomValidity(n > 3 ? '스킬 주소는 최대 3개까지 입력할 수 있어요.' : '');
+  }
+
+  function syncSettings() {
+    const model = provider.value === 'claude_cli' ? 'Claude' : 'Codex';
+    const valid = calls.value && calls.validity.valid;
+    const limit = valid ? '최대 ' + calls.value + '회' : '한도 확인 필요';
+    document.getElementById('model-summary').textContent =
+      model + '로 편집 · AI 호출 ' + limit;
+    document.getElementById('call-limit').textContent = limit;
+  }
+
+  form.addEventListener('invalid', function (event) {
+    let parent = event.target.parentElement;
+    while (parent && parent !== form) {
+      if (parent.tagName === 'DETAILS') parent.open = true;
+      parent = parent.parentElement;
+    }
+  }, true);
+
+  urls.addEventListener('input', syncUrls);
+  provider.addEventListener('change', syncSettings);
+  calls.addEventListener('input', syncSettings);
+
+  function refresh() {
+    syncGoal();
+    syncUrls();
+    syncSettings();
+  }
+  refresh();
+  window.addEventListener('pageshow', refresh);
+})();
+</script>
+</body>
+</html>

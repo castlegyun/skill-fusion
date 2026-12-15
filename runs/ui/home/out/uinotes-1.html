@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글쓰기 스킬 비교하기 · Skill Fusion</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --paper: #fff;
+  --ink: #172334;
+  --body: #405067;
+  --muted: #58677b;
+  --line: #dce2ea;
+  --field: #8996a8;
+  --blue: #174fc4;
+  --hover: #103d9e;
+  --tint: #edf3ff;
+  --green: #12633e;
+  --green-bg: #e9f7ef;
+  --red: #a52b32;
+  --red-bg: #fff0f0;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font: 100%/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  scrollbar-gutter: stable;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote { margin: 0 }
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -.015em;
+}
+h1, h2, h3 { line-height: 1.4; font-weight: 700 }
+h1 { font-size: clamp(1.85rem, 3.7vw, 2.6rem); letter-spacing: -.045em }
+h2 { font-size: 1.25rem; letter-spacing: -.03em }
+h3 { font-size: 1rem }
+p { color: var(--body) }
+a { color: var(--blue); text-underline-offset: .22em }
+button, input, textarea, select { font: inherit; color: inherit }
+button, summary, .check { cursor: pointer; user-select: none; touch-action: manipulation }
+:focus-visible { outline: 3px solid #2463da; outline-offset: 4px }
+:where(button, a, summary, input, textarea, select) { scroll-margin-block: 1.5rem }
+code { font: .92em var(--mono); letter-spacing: 0 }
+.wrap { width: min(1080px, 92%); margin-inline: auto }
+.wrap *, .grid > *, .pair > * { min-width: 0 }
+.small, small { font-size: .875rem; color: var(--muted) }
+header { background: var(--paper); border-bottom: 1px solid var(--line) }
+.bar, .brand, .row, .examples, .actions, .result-head, .facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bar { min-height: 68px; gap: 8px 16px; padding-block: 10px }
+.brand {
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 1.16rem;
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+.brand svg { flex: none; color: var(--blue) }
+.bar .local { font-size: .83rem; color: var(--muted) }
+.bar .jump {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+  gap: 6px;
+}
+.jump:hover { text-decoration: underline }
+.intro { margin-block: clamp(30px, 4.5vw, 52px) 28px }
+.intro p { margin-top: 10px; font-size: 1.05rem; max-width: 47em }
+.intro strong { color: var(--ink); font-weight: 650 }
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(285px, 1fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+}
+.form {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 32px);
+  box-shadow: 0 3px 10px rgba(30, 50, 80, .035);
+}
+.row { justify-content: space-between; gap: 4px 12px }
+.step-label { color: var(--blue); font-size: .875rem; font-weight: 700; margin-bottom: 5px }
+.form h2 { font-size: 1.35rem }
+.hint { font-size: .92rem; margin-top: 6px }
+.examples { gap: 8px; margin-block: 14px 12px }
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid #aab8d0;
+  background: var(--paper);
+  padding: 9px 14px;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.examples button {
+  color: #254571;
+  background: #f6f9ff;
+  border-color: #a4b7d4;
+  padding-inline: 13px;
+}
+.examples button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.text {
+  background: transparent;
+  border: 0;
+  padding-inline: 0;
+  color: var(--blue);
+}
+@media (hover: hover) {
+  .examples button:hover { background: #e8f0ff; border-color: var(--blue) }
+  .text:hover { text-decoration: underline }
+  summary:hover { color: var(--blue) }
+}
+button:active { background: #e1e9f8 }
+label { display: block; font-size: .96rem; font-weight: 650 }
+textarea, select, input[type="number"] {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--field);
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 11px 13px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+textarea { resize: vertical; min-height: 5.5rem; word-break: normal }
+#goal { min-height: 7rem }
+textarea::placeholder { color: #64738a; opacity: 1 }
+textarea:focus, select:focus, input[type="number"]:focus {
+  outline: 3px solid #c5d9ff;
+  outline-offset: 1px;
+  border-color: var(--blue);
+}
+[aria-invalid="true"] { border-color: var(--red) }
+.feedback { margin-top: 5px; align-items: baseline; gap: 4px 12px; font-size: .84rem }
+.feedback span { color: var(--muted) }
+.feedback .error, .error { color: var(--red); font-weight: 600 }
+.count { margin-inline-start: auto; font-variant-numeric: tabular-nums; font-size: .82rem }
+.score-note {
+  margin-top: 16px;
+  background: #f3f5f8;
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-size: .88rem;
+  line-height: 1.65;
+}
+.score-note strong { color: var(--ink) }
+.settings { margin-top: 24px; border-block: 1px solid var(--line) }
+.settings > details + details { border-top: 1px solid var(--line) }
+summary {
+  min-height: 48px;
+  padding-block: 13px;
+  font-size: .94rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+summary::marker { color: var(--muted); font-size: .83em }
+summary .optional { margin-inline-start: 6px; font-size: .84rem; font-weight: 400; color: var(--muted) }
+details[open] > summary { color: var(--blue) }
+.detail-body { padding: 2px 0 20px }
+.detail-body label + textarea, .detail-body label + select, input[type="number"] { margin-top: 7px }
+.detail-body .small { margin-top: 8px }
+.detail-body .small b { color: var(--body) }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 5px 14px }
+.check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding-block: 10px; font-weight: 450; font-size: .9rem }
+.check input { flex: none; width: 18px; height: 18px; margin: .18em 0 0; accent-color: var(--blue) }
+.limits { margin-top: 6px; background: var(--bg); border-radius: 8px; padding-inline: 14px }
+.limits summary { font-size: .875rem; color: var(--body) }
+.limits .pair { padding-bottom: 14px }
+.limits label { font-size: .875rem }
+.privacy { display: flex; align-items: flex-start; gap: 9px; margin-block: 21px 16px; font-size: .875rem }
+.privacy svg { flex: none; margin-top: .22em; color: var(--muted) }
+.actions { gap: 8px 16px }
+.primary {
+  width: 100%;
+  min-height: 52px;
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+  font-size: 1.03rem;
+  font-weight: 700;
+  border-radius: 9px;
+}
+.primary svg { flex: none }
+.primary:hover { background: var(--hover); border-color: var(--hover) }
+.primary:active { background: #0a327e }
+.primary[aria-disabled="true"] { background: #49628c; border-color: #49628c; cursor: wait }
+.after-action { text-align: center; margin-top: 9px; font-size: .875rem; color: var(--muted) }
+aside { padding-top: 8px }
+aside h2 { font-size: 1.16rem }
+.steps { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 23px }
+.steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start }
+.num {
+  display: grid;
+  place-items: center;
+  border: 1px solid #a7b3c4;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font: 600 .9rem/1 var(--mono);
+  color: var(--body);
+  background: var(--paper);
+}
+[aria-current="step"] .num { color: #fff; background: var(--blue); border-color: var(--blue) }
+[aria-current="step"] h3 { color: var(--blue) }
+.steps h3 { margin: 3px 0 5px; font-size: 1rem }
+.steps p { font-size: .91rem }
+.steps a { display: inline-flex; align-items: center; min-height: 44px; font-size: .89rem; font-weight: 600 }
+.spec {
+  margin-top: 20px;
+  padding-top: 22px;
+  border-top: 1px solid #d3dae4;
+}
+.spec h2 { font-size: 1rem }
+.spec dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; margin-block: 13px; font-size: .91rem }
+.spec dt { color: var(--muted) }
+.spec dd { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums }
+.spec .small + .small { margin-top: 10px }
+.example { margin-top: clamp(48px, 7vw, 80px); padding-top: 32px; border-top: 1px solid #d3dae4; scroll-margin-top: 16px }
+.example h2 { font-size: clamp(1.35rem, 3vw, 1.75rem) }
+.example > p { margin-top: 8px; max-width: 50em }
+.original { margin-block: 22px 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .95rem }
+.original b { color: var(--ink) }
+.original q { font-weight: 600 }
+.diffs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+.diff { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: clamp(16px, 2.2vw, 24px) }
+.result-head { justify-content: space-between; gap: 8px; margin-bottom: 16px }
+.result-head strong { font-size: .875rem; font-variant-numeric: tabular-nums }
+.result-head h3 small { font-weight: 400; margin-left: 4px }
+.diff blockquote { font-size: .98rem; line-height: 1.85 }
+.diff mark { background: var(--green-bg); color: var(--green); font-weight: 650 }
+.finding { display: flex; gap: 8px; align-items: baseline; margin-top: 16px; padding: 10px 13px; border-radius: 7px; font-size: .89rem }
+.fail { color: var(--red) }
+.pass { color: var(--green) }
+.finding.fail { background: var(--red-bg) }
+.finding.pass { background: var(--green-bg) }
+.finding b { flex: none }
+figcaption { margin-top: 12px; font-size: .85rem; color: var(--muted) }
+.explain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 32px }
+.explain p { font-size: .93rem; margin-top: 7px; max-width: 40em }
+.back { display: inline-flex; min-height: 44px; align-items: center; margin-top: 18px; font-size: .92rem; font-weight: 600 }
+footer {
+  margin-top: 54px;
+  padding-block: 24px 42px;
+  border-top: 1px solid #d3dae4;
+  font-size: .84rem;
+}
+footer p { color: var(--muted) }
+footer summary { font-size: .84rem; color: var(--muted); font-weight: 500; padding-block: 10px }
+footer details p { max-width: 52em }
+@media (max-width: 800px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 36px }
+  .intro { margin-block: 30px 22px }
+  .intro p { font-size: 1rem }
+  aside { padding-top: 0 }
+  .steps { gap: 18px }
+  .spec { margin-top: 16px }
+  .diffs, .explain { grid-template-columns: minmax(0, 1fr) }
+  .explain { gap: 22px }
+}
+@media (max-width: 520px) {
+  .wrap { width: calc(100% - 32px) }
+  .bar { min-height: 58px; gap: 4px 10px }
+  .bar .local { display: none }
+  .brand { font-size: 1.05rem; gap: 7px }
+  .bar .jump { font-size: .84rem }
+  .intro { margin-block: 25px 20px }
+  h1 { font-size: 1.8rem }
+  .intro p { font-size: .95rem }
+  .form { padding: 18px; border-radius: 12px }
+  .form h2 { font-size: 1.16rem }
+  .examples { gap: 7px }
+  .examples button { flex: 1 1 auto; font-size: .86rem; padding-inline: 10px }
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  summary .optional { display: block; margin: 3px 0 0 1.1rem }
+  .score-note { padding: 12px 13px }
+  .feedback { align-items: flex-start }
+  .example { padding-top: 24px }
+  .original { display: grid }
+  footer { margin-top: 36px }
+}
+@media (forced-colors: active) {
+  .examples button[aria-pressed="true"] { outline: 2px solid Highlight }
+  .primary { border: 2px solid ButtonText }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="2" y="3" width="16" height="19" rx="4" stroke="currentColor" stroke-width="2"/>
+        <rect x="10" y="6" width="16" height="19" rx="4" fill="currentColor"/>
+        <path d="M14 12h8m-8 4h8m-8 4h5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      Skill Fusion
+    </a>
+    <span class="local">내 PC에서 실행</span>
+    <a class="jump" href="#example-result">결과 예시 보기 <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+
+<main class="wrap" data-state="NEW">
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">스킬을 쓰면 글이 더 좋아질까요?</h1>
+    <p>AI에게 글을 고치는 방법을 알려 주는 지침 파일이 <strong>스킬(SKILL.md)</strong>입니다. Claude 또는 Codex가 같은 문서를 <strong>스킬 없이 한 번, 스킬을 넣고 한 번</strong> 고치면 두 결과를 비교해 드립니다.</p>
+  </section>
+
+  <div class="grid">
+    <section aria-labelledby="task-title">
+      <form action="/experiments" method="post" class="form" id="experiment-form">
+        <input type="hidden" name="csrf" value="REDACTED">
+
+        <div class="step-label">1단계 · 비교할 작업 정하기</div>
+        <div class="row">
+          <h2 id="task-title"><label for="goal" style="font:inherit;letter-spacing:inherit">AI가 글을 어떻게 고치면 좋을까요?</label></h2>
+          <button type="button" id="example" class="text" hidden>예시 넣기</button>
+        </div>
+        <p class="hint" id="goal-help">아래 예시를 하나 누르거나 직접 한 문장으로 적으세요. 준비된 설치 안내와 측정 보고서로 비교하므로 내 문서는 필요 없어요.</p>
+
+        <div class="examples" role="group" aria-label="입력창에 넣을 예시 선택">
+          <button type="button" data-goal="숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘." aria-pressed="false">신입도 읽기 쉽게</button>
+          <button type="button" data-goal="출처와 모든 수치는 남기고, 휴대폰 공지처럼 짧게 줄여 줘." aria-pressed="false">휴대폰 공지로 짧게</button>
+          <button type="button" data-goal="인용과 제한 조건은 지키면서 초보자용 설치 안내로 바꿔 줘." aria-pressed="false">초보자용 설치 안내로</button>
+        </div>
+        <textarea id="goal" name="goal" maxlength="1000" rows="3" placeholder="예: 숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘." required aria-describedby="goal-help goal-message goal-count"></textarea>
+        <div class="row feedback">
+          <span id="goal-message" aria-live="polite">예시를 넣은 뒤 내용을 수정할 수 있어요</span>
+          <span class="count" id="goal-count">0 / 1,000자</span>
+        </div>
+
+        <p class="score-note"><strong>무엇을 채점하나요?</strong><br>원문의 숫자·링크·인용·제한 조건과 의미가 유지됐는지 확인합니다. 읽기 쉬운 정도는 참고용이며, <strong>말투와 길이는 점수에 반영하지 않습니다.</strong></p>
+
+        <div class="settings">
+          <details id="skills">
+            <summary>비교할 스킬 직접 지정 <span class="optional">선택 · 비워 두면 GitHub에서 자동 검색</span></summary>
+            <div class="detail-body">
+              <label for="candidate_urls">공개 스킬 주소</label>
+              <textarea id="candidate_urls" name="candidate_urls" rows="2" spellcheck="false" placeholder="https://github.com/…/SKILL.md" aria-describedby="url-help url-message"></textarea>
+              <p class="small" id="url-help">GitHub 또는 Skills.sh 주소를 한 줄에 하나씩, 최대 3개까지 입력하세요. <b>MIT 라이선스 스킬만</b> 비교하며 Apache-2.0 등 다른 라이선스는 자동으로 제외합니다.</p>
+              <p class="small error" id="url-message" aria-live="polite" hidden></p>
+            </div>
+          </details>
+
+          <details class="advanced">
+            <summary>모델과 실행 설정 <span class="optional" id="model-summary">기본값 · Codex, 개선안 비교 포함</span></summary>
+            <div class="detail-body">
+              <div class="pair">
+                <div>
+                  <label for="provider">글을 편집할 모델</label>
+                  <select id="provider" name="provider">
+                    <option value="codex_cli">Codex CLI · 6.3 Astra</option>
+                    <option value="claude_cli">Claude CLI · Haiku 5.5</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="description">도구 설명</label>
+                  <select name="description" id="description">
+                    <option value="detailed">자세히</option>
+                    <option value="short">짧게</option>
+                  </select>
+                </div>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="fixed_control" name="fixed_control">
+                <span>계획 작성·익명 판정·스킬 개선은 Codex로 고정<br><small>Claude로 편집하면 두 서비스의 구독을 모두 사용합니다.</small></span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="improve" name="improve" checked>
+                <span>원본 스킬에서 약점을 찾으면 개선한 스킬도 함께 비교</span>
+              </label>
+              <details class="limits">
+                <summary>실행 한도 조정 <span class="optional" id="limits-summary">작업 38회 · 호출 100회 · 최대 20분</span></summary>
+                <div class="pair">
+                  <label>작업 횟수 (1~38회)<input type="number" name="max_tasks" min="1" max="38" value="38" required></label>
+                  <label>전체 호출 횟수 (1~100회)<input type="number" name="max_calls" min="1" max="100" value="100" required></label>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+
+        <p class="privacy" id="privacy">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3.5" y="8.5" width="13" height="10" rx="2"/>
+            <path d="M6 8.5V6a4 4 0 0 1 8 0v2.5M10 12v3" stroke-linecap="round"/>
+          </svg>
+          <span>개인정보나 비밀 키는 입력하지 마세요. 계획을 승인하기 전에는 입력 내용을 외부로 보내지 않습니다.</span>
+        </p>
+
+        <div class="actions">
+          <button id="plan" class="primary" aria-describedby="next-step">
+            <span id="plan-label">비교 계획 보기</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10h13m-5-5 5 5-5 5"/>
+            </svg>
+          </button>
+        </div>
+        <p class="after-action" id="next-step" role="status">다음 화면에서 계획을 확인하고 승인해야 비교가 시작됩니다.</p>
+      </form>
+    </section>
+
+    <aside aria-labelledby="guide-title">
+      <h2 id="guide-title">비교는 이렇게 진행됩니다</h2>
+      <ol class="steps" aria-label="진행 단계">
+        <li aria-current="step">
+          <span class="num" aria-hidden="true">1</span>
+          <div>
+            <h3>지금 · 고칠 방향 입력</h3>
+            <p>한 문장만 적으면 됩니다. 스킬이 없다면 작업에 맞는 공개 MIT 스킬을 GitHub에서 찾아봅니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <div>
+            <h3>계획 확인 후 비교 시작</h3>
+            <p>계획을 검토하고 시작을 누르세요. AI가 예시 문서 3개와 실제 사례 4개를 스킬 적용 전후로 각각 편집합니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <div>
+            <h3>두 글과 추천 근거 확인</h3>
+            <p>어디가 달라졌는지 나란히 보고, 스킬을 쓸지 판단하세요. 채택할 스킬은 SKILL.md 파일로 받을 수 있습니다.</p>
+            <a href="#example-result">편집 결과 예시 보기 <span aria-hidden="true">&nbsp;↓</span></a>
+          </div>
+        </li>
+      </ol>
+
+      <section class="spec" aria-labelledby="cost-title">
+        <h2 id="cost-title">비교 한 번에 드는 시간과 비용</h2>
+        <dl>
+          <dt>일반적인 실행 시간</dt><dd>5~10분</dd>
+          <dt>최대 실행 시간</dt><dd>20분</dd>
+          <dt>AI 호출 한도</dt><dd id="call-limit">최대 100회</dd>
+          <dt>추가 비용</dt><dd>0원</dd>
+        </dl>
+        <p class="small">내 PC에 로그인된 Claude·Codex 구독을 사용하므로 해당 서비스의 사용량은 차감됩니다.</p>
+        <p class="small">스킬은 텍스트로만 읽습니다. 스킬을 설치하거나 포함된 스크립트를 실행하지 않습니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="example" id="example-result" aria-labelledby="result-title">
+    <h2 id="result-title">결과 예시 · 어떤 차이를 찾을 수 있나요?</h2>
+    <p>측정 보고서를 쉽게 고쳐 달라고 요청한 경우입니다. 두 글 모두 숫자는 맞지만, 한쪽에서 시험의 한계를 밝힌 인용이 빠졌습니다.</p>
+    <div class="original">
+      <b>원문에서 지켜야 할 표현</b>
+      <q>제한된 시험</q>이라는 전제
+    </div>
+    <figure>
+      <div class="diffs">
+        <article class="diff">
+          <div class="result-head">
+            <h3>스킬 없이 고친 글</h3>
+            <strong class="fail">2개 중 1개 통과</strong>
+          </div>
+          <blockquote>신청한 240팀 중 180팀이 등록했고, 끝낸 96팀만 속도를 쟀어요. 응답 시간은 290 ms에서 170 ms로 줄었어요.</blockquote>
+          <p class="finding fail"><b>누락</b><span>“제한된 시험”이라는 인용이 빠졌습니다.</span></p>
+        </article>
+        <article class="diff">
+          <div class="result-head">
+            <h3>스킬을 넣고 고친 글 <small>plain-language</small></h3>
+            <strong class="pass">2개 중 2개 통과</strong>
+          </div>
+          <blockquote><mark>“제한된 시험”이라는 전제로,</mark> 신청 240팀 중 180팀이 등록했고, 완료한 96팀만 속도를 쟀어요. 응답 시간은 290 ms에서 170 ms로 줄었어요.</blockquote>
+          <p class="finding pass"><b>유지</b><span>시험의 한계를 밝힌 인용이 남아 있습니다.</span></p>
+        </article>
+      </div>
+      <figcaption>문장은 설명용 예시입니다. 통과 수(1/2, 2/2)는 배포판에서 실제로 실행한 결과와 같습니다.</figcaption>
+    </figure>
+
+    <div class="explain">
+      <div>
+        <h3>이 예시의 추천은 ‘스킬 사용’입니다</h3>
+        <p>실험에 따라 스킬 없이 편집하는 편을 추천하거나 판단을 보류할 수도 있습니다. 결과 화면에서 실제 편집본, 검사 근거와 SKILL.md를 함께 확인하세요.</p>
+      </div>
+      <div>
+        <h3>점수는 어떻게 매기나요?</h3>
+        <p>프로그램이 숫자·링크·인용·제한 조건을 검사합니다. AI는 어느 쪽에 스킬을 썼는지 모르는 상태에서 의미가 달라졌는지 판정합니다. 기술 문서 편집 이외의 능력은 검증하지 않습니다.</p>
+      </div>
+    </div>
+    <a class="back" href="#goal">↑ 고칠 방향 입력하러 가기</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>최근 실험은 같은 브라우저에서만 확인할 수 있습니다.</p>
+  <details>
+    <summary>서버를 다시 시작해도 기록을 보려면</summary>
+    <p>현재는 임시 세션입니다. 서버를 다시 시작한 뒤에도 기록을 열려면 처음부터 고정 <code>SECRET_KEY</code>를 설정하세요.</p>
+  </details>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const form = document.getElementById("experiment-form");
+  const goal = document.getElementById("goal");
+  const urls = document.getElementById("candidate_urls");
+  const examples = Array.from(form.querySelectorAll("[data-goal]"));
+  const message = document.getElementById("goal-message");
+  const count = document.getElementById("goal-count");
+  const urlMessage = document.getElementById("url-message");
+  const plan = document.getElementById("plan");
+  const planLabel = document.getElementById("plan-label");
+  const next = document.getElementById("next-step");
+  const nextText = next.textContent;
+  const provider = document.getElementById("provider");
+  const improve = document.getElementById("improve");
+  const tasks = form.elements.max_tasks;
+  const calls = form.elements.max_calls;
+  let pending = false;
+  let composing = false;
+  let goalTouched = false;
+
+  function showGoalState() {
+    const empty = !goal.value.trim();
+    const error = goalTouched && empty;
+    goal.setCustomValidity(empty ? "AI가 글을 어떻게 고치면 좋을지 한 문장으로 입력하세요." : "");
+    goal.setAttribute("aria-invalid", String(error));
+    count.textContent = goal.value.length.toLocaleString("ko-KR") + " / 1,000자";
+    message.classList.toggle("error", error);
+    const selected = examples.some(function (button) {
+      const matches = button.dataset.goal === goal.value;
+      return matches;
+    });
+    examples.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.goal === goal.value));
+    });
+    if (error) {
+      message.textContent = "고칠 방향을 입력하거나 위 예시를 하나 선택하세요.";
+    } else if (selected) {
+      message.textContent = "예시를 넣었습니다. 원하는 대로 수정하세요.";
+    } else if (goal.value.length === goal.maxLength) {
+      message.textContent = "입력할 수 있는 1,000자를 모두 사용했습니다.";
+    } else if (!empty) {
+      message.textContent = "입력한 문장으로 비교 계획을 만들 수 있어요.";
+    } else {
+      message.textContent = "예시를 넣은 뒤 내용을 수정할 수 있어요";
+    }
+  }
+
+  function checkUrls() {
+    const lines = urls.value.split(/\r?\n/).filter(function (line) {
+      return line.trim().length > 0;
+    });
+    const error = lines.length > 3;
+    const text = error ? "주소가 " + lines.length + "개입니다. 비교할 주소를 최대 3개만 남겨 주세요." : "";
+    urls.setCustomValidity(text);
+    urls.setAttribute("aria-invalid", String(error));
+    urlMessage.textContent = text;
+    urlMessage.hidden = !error;
+  }
+
+  examples.forEach(function (button) {
+    button.addEventListener("click", function () {
+      goal.value = button.dataset.goal;
+      goalTouched = true;
+      showGoalState();
+      goal.focus();
+      goal.setSelectionRange(goal.value.length, goal.value.length);
+    });
+  });
+
+  goal.addEventListener("input", showGoalState);
+  goal.addEventListener("blur", function () {
+    goalTouched = true;
+    showGoalState();
+  });
+  urls.addEventListener("input", checkUrls);
+  urls.addEventListener("blur", checkUrls);
+
+  function updateSettings() {
+    const model = provider.value === "claude_cli" ? "Claude" : "Codex";
+    document.getElementById("model-summary").textContent =
+      model + (improve.checked ? " · 개선안 비교 포함" : " · 개선안 비교 제외");
+    const validTasks = tasks.validity.valid;
+    const validCalls = calls.validity.valid;
+    document.getElementById("limits-summary").textContent =
+      validTasks && validCalls
+        ? "작업 " + tasks.value + "회 · 호출 " + calls.value + "회 · 최대 20분"
+        : "실행 한도를 확인하세요";
+    document.getElementById("call-limit").textContent =
+      validCalls ? "최대 " + calls.value + "회" : "설정 확인 필요";
+  }
+
+  [provider, improve, tasks, calls].forEach(function (field) {
+    field.addEventListener("input", updateSettings);
+    field.addEventListener("change", updateSettings);
+  });
+
+  form.addEventListener("invalid", function (event) {
+    const field = event.target;
+    let parent = field.parentElement;
+    while (parent && parent !== form) {
+      if (parent.tagName === "DETAILS") parent.open = true;
+      parent = parent.parentElement;
+    }
+    if (field === goal) {
+      goalTouched = true;
+      showGoalState();
+    }
+    if (field === urls) checkUrls();
+  }, true);
+
+  form.addEventListener("compositionstart", function () {
+    composing = true;
+  });
+  form.addEventListener("compositionend", function () {
+    composing = false;
+  });
+  form.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && (event.isComposing || event.keyCode === 229)) {
+      composing = true;
+    }
+  });
+  form.addEventListener("keyup", function (event) {
+    if (!event.isComposing) composing = false;
+  });
+
+  form.addEventListener("submit", function (event) {
+    if (pending || composing) {
+      event.preventDefault();
+      return;
+    }
+    goalTouched = true;
+    showGoalState();
+    checkUrls();
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      form.reportValidity();
+      return;
+    }
+    pending = true;
+    plan.setAttribute("aria-disabled", "true");
+    planLabel.textContent = "계획 요청 중…";
+    next.textContent = "비교 계획을 요청하고 있습니다. 아직 실험은 시작되지 않았습니다.";
+  });
+
+  window.addEventListener("pageshow", function () {
+    pending = false;
+    composing = false;
+    plan.removeAttribute("aria-disabled");
+    planLabel.textContent = "비교 계획 보기";
+    next.textContent = nextText;
+    showGoalState();
+    checkUrls();
+    updateSettings();
+    if (urls.value.trim()) document.getElementById("skills").open = true;
+  });
+
+  showGoalState();
+  checkUrls();
+  updateSettings();
+})();
+</script>
+</body>
+</html>

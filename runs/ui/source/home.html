@@ -1,0 +1,467 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>목표와 계획 · Skill Fusion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+/* Light, Vercel/Linear-style tokens. Scale from getdesign.md/vercel/design-md (independent analysis); colors per user brief. */
+:root {
+  --bg: #ffffff; --paper: #ffffff; --soft: #fafafa; --ink: #0a0a0a; --body: #4d4d4d; --muted: #8f8f8f;
+  --line: #eaeaea; --accent: #0a0a0a; --ok: #1a7f37; --ok-bg: #dafbe1; --bad: #cf222e; --bad-bg: #ffebe9;
+  --blue: #0070f3; --warn: #9a6700;
+  --sans: "Geist", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 16px/1.6 var(--sans); color: var(--ink); background: var(--bg);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, dl, dd, ul, ol { margin: 0 }
+body { word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased }
+h1, h2, h3 { color: var(--ink); font-weight: 650 }
+h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.12; letter-spacing: -.05em }
+h2 { font-size: 1.25rem; line-height: 1.4; letter-spacing: -.025em }
+h3 { font-size: 1rem; letter-spacing: -.015em; margin-top: 16px }
+p { margin-block: 10px }
+a { color: var(--ink); text-underline-offset: .2em; text-decoration-color: #bbb }
+a:hover { text-decoration-color: var(--ink) }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+button, input, textarea, select { font: inherit; color: inherit }
+
+button, .button {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  cursor: pointer; border: 1px solid var(--line); border-radius: 6px; text-decoration: none;
+  font-weight: 550; font-size: .94rem; background: var(--paper); color: var(--ink); min-height: 40px; padding: 8px 16px;
+  transition: background .15s, border-color .15s;
+}
+button:hover, .button:hover { background: var(--soft); border-color: #cfcfcf }
+button:disabled { opacity: .5; cursor: wait }
+.primary { background: var(--ink); color: #fff; border-color: var(--ink) }
+.primary:hover { background: #2a2a2a; border-color: #2a2a2a }
+.wide { width: 100%; margin-top: 12px; min-height: 46px; font-size: 1rem }
+.text, .text:hover { background: none; color: var(--body); padding: 2px 0; min-height: 28px; font-size: .88rem; border: 0; font-weight: 500 }
+.text:hover { color: var(--ink); text-decoration: underline }
+
+.wrap { width: min(1080px, 92%); margin-inline: auto }
+body > header { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line) }
+.trial-banner { position: sticky; top: 0; z-index: 3; background: var(--soft); color: var(--body); border-bottom: 1px solid var(--line); font-size: .82rem }
+.trial-banner .wrap { padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 2px }
+.trial-banner strong { background: var(--ink); color: #fff; border-radius: 999px; padding: 1px 9px; font-weight: 550; font-size: .76rem }
+.trial-banner a { color: var(--body) }
+.bar, .line, .toolbar, .steps, .steps li, .wordmark, .file { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+.bar { height: 60px; gap: 14px }
+.wordmark { gap: 0; font-weight: 700; font-size: 1.05rem; letter-spacing: -.04em; text-decoration: none; color: var(--ink) }
+.wordmark span { margin-right: 4px }
+.chip { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; font-size: .76rem; background: var(--paper); color: var(--body); font-weight: 500; font-family: var(--mono) }
+.success, .winner { background: var(--ok-bg); color: var(--ok); border-color: #b5ecc3 }
+.failed, .unknown { color: var(--bad); background: var(--bad-bg); border-color: #ffc1bc }
+.pending { color: var(--blue); background: #ebf3ff; border-color: #c6dcff }
+.history { margin-left: auto; position: relative; font-size: .88rem }
+.history div { background: var(--paper); padding: 6px; position: absolute; top: 100%; right: 0; width: 180px; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 2px rgba(0,0,0,.04), 0 8px 16px -4px rgba(0,0,0,.08); z-index: 1 }
+.history a { display: block; padding: 8px 12px; text-decoration: none; font-family: var(--mono); font-size: .82rem; border-radius: 6px }
+.history a:hover { background: var(--soft) }
+
+.steps { list-style: none; padding: 32px 0 0; gap: 14px; color: var(--muted); font-size: .84rem }
+.steps li { gap: 7px }
+.steps li + li::before { content: ""; width: 28px; margin-right: 6px; height: 1px; background: var(--line) }
+.steps b { font: 500 .76rem/1 var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 4px 6px }
+.steps [aria-current] { color: var(--ink); font-weight: 600 }
+.steps [aria-current] b { color: #fff; background: var(--ink); border-color: var(--ink) }
+
+.lead { font-size: 1.06rem; color: var(--body); margin: 14px 0 0; max-width: 44em }
+.layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); align-items: start; gap: 24px; margin-top: 32px }
+.paper, .counters { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: clamp(20px, 3vw, 28px); min-width: 0 }
+.paper + .paper, .layout + .paper, .error { margin-top: 24px }
+.small, small, .optional, footer, time { font-size: .84rem; color: var(--muted); font-weight: 400 }
+.split, .toolbar, .file { justify-content: space-between }
+.toolbar > div:first-child { flex: 1 1 68% }
+
+label { display: block; font-weight: 600; font-size: .94rem }
+textarea, input[type="number"], select {
+  display: block; width: 100%; background: #fff; border: 1px solid #d4d4d4;
+  border-radius: 6px; padding: 11px 13px; margin: 8px 0 0; font-size: 1rem;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea:focus, input:focus, select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(0,0,0,.08) }
+textarea { resize: vertical; min-height: 96px }
+textarea::placeholder { color: #a1a1a1 }
+.form > label, .pair, .form > details { margin-top: 18px }
+.form .small { margin: 8px 0 6px }
+.form details + .small { margin-top: 16px }
+.pair { display: grid; gap: 14px; grid-template-columns: 1fr 1fr }
+.check { display: flex; align-items: center; gap: 9px; font-size: .92rem; margin-block: 12px; cursor: pointer; font-weight: 500 }
+.check input { flex-shrink: 0; width: 16px; height: 16px; margin: 0; accent-color: var(--ink) }
+summary { cursor: pointer; font-weight: 600; padding-block: 8px }
+.form details, #edit, #outputs details { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 14px }
+.form summary { font-size: .9rem; color: var(--body) }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.chips button { min-height: 32px; padding: 4px 12px; border-radius: 999px; font-weight: 500; font-size: .85rem; color: var(--body) }
+.chips button:hover { color: var(--ink) }
+
+.summary { background: var(--soft); border-color: var(--line) }
+.summary h2 { font-size: 1.15rem }
+.summary p, .consent p { font-size: .92rem; color: var(--body) }
+.eyebrow { color: var(--muted); font-size: .8rem; font-weight: 500; margin-bottom: 6px }
+.spec, .io { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px 14px; font-size: .9rem }
+.spec { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 16px; margin: 18px 0 }
+.spec dd { text-align: right; font-weight: 550; font-family: var(--mono); font-size: .84rem }
+.spec dt, .io dt, .counters dt { color: var(--muted) }
+.consent, .footnote { margin: 22px 4px 0 }
+.candidates { list-style: none; padding: 0; margin-block: 14px }
+.candidates li { padding-block: 12px; border-top: 1px solid var(--line) }
+.candidates li > * { display: block }
+.candidates a { font-size: .88rem; font-family: var(--mono) }
+.notice { background: var(--soft); color: var(--body); border: 1px solid var(--line); padding: 12px 16px; border-radius: 8px; margin: 14px 0; font-size: .92rem }
+
+.counters { display: grid; grid-template-columns: repeat(4, 1fr); margin-block: 22px; gap: 16px; padding-block: 18px }
+.counters dt { font-size: .84rem }
+.counters dd { font: 600 1.35rem/1.3 var(--mono); letter-spacing: -.03em }
+.counters small { font-family: var(--sans); font-weight: 400 }
+#poll { margin-block: 16px }
+.trace { list-style: none; padding: 0 0 0 8px; margin-top: 20px }
+.trace li { border-left: 1px solid var(--line); position: relative; padding: 0 0 24px 22px }
+.trace li:last-child { padding-bottom: 0 }
+.trace li::before { content: ""; position: absolute; top: 8px; left: -4px; width: 7px; height: 7px; border-radius: 100%; background: var(--ink); box-shadow: 0 0 0 4px #fff }
+.trace code { font: 500 .82rem var(--mono); background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px }
+.trace strong { display: block; margin-top: 6px; font-weight: 550 }
+.io { margin: 7px 0; row-gap: 3px }
+.failure { color: var(--bad); font-size: .88rem }
+
+table { width: 100%; border-collapse: collapse; font-size: .9rem; text-align: right; margin-top: 14px }
+th { font-weight: 500; color: var(--muted); font-size: .82rem }
+th, td { padding: 11px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums }
+td { font-family: var(--mono); font-size: .86rem }
+th:first-child, td:first-child { text-align: left; font-family: var(--sans) }
+table ~ h2 { margin-top: 28px }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); border: 1px solid var(--line); padding: 14px; border-radius: 8px; font: .9rem/1.65 var(--sans) }
+.file { text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .9rem; font-family: var(--mono) }
+.file:hover { text-decoration: underline }
+footer { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 32px 0 48px; border-top: 1px solid var(--line); margin-top: 96px }
+
+/* home */
+.hero { padding: 64px 0 0; text-align: center }
+.hero h1 { font-size: clamp(2.3rem, 5.6vw, 3.6rem) }
+.hero .lead { margin: 18px auto 0; font-size: 1.12rem; max-width: 34em }
+.example, .how { margin-top: 112px }
+.example > h2, .how > h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.04em; line-height: 1.2 }
+.example > p.small { margin-top: 8px }
+.diffs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px }
+.diff { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff }
+.diff .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--soft); border-bottom: 1px solid var(--line); padding: 10px 14px }
+.diff h3 { margin: 0; font-size: .9rem; font-weight: 600 }
+.diff h3 small { font-family: var(--mono); font-size: .76rem; margin-left: 6px }
+.diff ol { list-style: none; margin: 0; padding: 6px 0 }
+.diff li { display: grid; grid-template-columns: 28px minmax(0,1fr); padding: 2px 14px 2px 0; font-size: .9rem; line-height: 1.7 }
+.diff li::before { content: attr(data-mark); text-align: center; font-family: var(--mono); color: var(--muted) }
+.diff li.del { background: var(--bad-bg) } .diff li.del::before { color: var(--bad) }
+.diff li.add { background: var(--ok-bg) } .diff li.add::before { color: var(--ok) }
+.diff li em { font-style: normal; color: var(--muted); font-size: .8rem; margin-left: 6px }
+.badge { font: 600 .76rem/1 var(--mono); border-radius: 999px; padding: 5px 9px; border: 1px solid; white-space: nowrap }
+.badge.pass { color: var(--ok); background: var(--ok-bg); border-color: #b5ecc3 }
+.badge.fail { color: var(--bad); background: var(--bad-bg); border-color: #ffc1bc }
+.verdict { margin-top: 16px; border: 1px solid var(--ink); border-radius: 12px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 16px }
+.verdict strong { font-size: 1.05rem; font-weight: 650 }
+.verdict span { color: var(--body); font-size: .88rem }
+.how .grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; border: 1px solid var(--line); border-radius: 12px }
+.how .grid > div { padding: 24px; border-left: 1px solid var(--line) }
+.how .grid > div:first-child { border-left: 0 }
+.how h3 { margin: 0 0 8px; font-size: 1rem }
+.how p, .how li { color: var(--body); font-size: .92rem; margin: 0 }
+.how ul { padding-left: 18px; display: grid; gap: 4px }
+.how > .small { margin-top: 16px }
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0,1fr); gap: 16px }
+  .counters { grid-template-columns: repeat(2, 1fr) }
+  .diffs { grid-template-columns: minmax(0,1fr) }
+  .how .grid { grid-template-columns: minmax(0,1fr) }
+  .how .grid > div { border-left: 0; border-top: 1px solid var(--line) }
+  .how .grid > div:first-child { border-top: 0 }
+  .example, .how { margin-top: 80px }
+}
+@media (max-width: 540px) {
+  .bar { height: auto; min-height: 56px; gap: 8px; padding-block: 8px }
+  .history, .chip { font-size: .74rem }
+  .steps { padding-top: 22px; font-size: .78rem; gap: 10px }
+  .steps li + li::before { display: none }
+  .hero { padding-top: 40px }
+  .hero .lead { font-size: 1rem }
+  .paper { padding: 18px }
+  .pair { grid-template-columns: minmax(0,1fr); gap: 10px }
+  .trace li { padding-left: 14px }
+  .trace .line { gap: 5px 8px }
+  th, td { padding: 9px 4px; font-size: .78rem }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+
+/* run screen: plain progress */
+.journey { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; counter-reset: j }
+.journey li { counter-increment: j; border-top: 3px solid var(--line); padding: 10px 2px 0; color: var(--muted) }
+.journey li b { display: block; font-weight: 600; font-size: .92rem; color: var(--muted) }
+.journey li b::before { content: counter(j) ". "; font-family: var(--mono); font-weight: 500 }
+.journey li span { font-size: .8rem }
+.journey li.done { border-color: var(--ok) } .journey li.done b { color: var(--ink) }
+.journey li.done b::after { content: " ✓"; color: var(--ok) }
+.journey li.now { border-color: var(--ink) } .journey li.now b { color: var(--ink) } .journey li.now span { color: var(--body) }
+.journey li.skip { opacity: .55 }
+.live { margin-top: 22px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 14px; align-items: center; border: 1px solid var(--ink); border-radius: 12px; padding: 16px 18px }
+.live strong { font-size: 1.08rem; font-weight: 600; letter-spacing: -.02em }
+.live .small { margin: 2px 0 0 }
+.live .meter { grid-column: 1 / -1; height: 4px; background: var(--soft); border-radius: 99px; overflow: hidden; margin-top: 8px }
+.live .meter i { display: block; height: 100%; background: var(--ink) }
+.pulse { width: 10px; height: 10px; border-radius: 99px; background: var(--ok); box-shadow: 0 0 0 0 rgba(26,127,55,.5); animation: pulse 1.6s infinite }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(26,127,55,0) } 100% { box-shadow: 0 0 0 0 rgba(26,127,55,0) } }
+.board { margin-top: 28px }
+.board-scroll { overflow-x: auto }
+.board table { text-align: center; min-width: 420px }
+.board th small { display: block; font-size: .72rem; color: var(--muted); font-weight: 400 }
+.board th:first-child { text-align: left; white-space: nowrap }
+.board td { font-family: var(--sans); font-size: .84rem; font-weight: 600 }
+.board td.pass { color: var(--ok); background: var(--ok-bg) }
+.board td.fail { color: var(--bad); background: var(--bad-bg) }
+.board td.unk { color: var(--warn); background: #fff8e6 }
+.board td.busy { color: var(--blue); background: #ebf3ff }
+.board td.wait { color: #c2c2c2; font-weight: 400 }
+.board tfoot td, .board tfoot th { font-family: var(--mono); font-size: .84rem; color: var(--ink); border-bottom: 0 }
+.legend { display: flex; gap: 10px; font-size: .78rem; color: var(--muted) }
+.legend i { font-style: normal; display: inline-flex; align-items: center; gap: 4px }
+.legend i::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--soft); border: 1px solid var(--line) }
+.legend .pass::before { background: var(--ok-bg) } .legend .fail::before { background: var(--bad-bg) }
+.legend .unk::before { background: #fff8e6 } .legend .busy::before { background: #ebf3ff }
+.fine-print { margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px; background: #fff }
+.fine-print summary { font-size: .9rem; color: var(--body); font-weight: 500 }
+.fine-print ul { margin: 6px 0 12px; padding-left: 18px; color: var(--body); font-size: .88rem; display: grid; gap: 6px }
+.fine-print .counters { margin-top: 8px }
+.decide { border-color: var(--ink); margin-top: 22px }
+.trace .tool { font-weight: 600; font-size: .9rem }
+.trace code { font-size: .72rem; color: var(--muted) }
+@media (max-width: 800px) {
+  .journey { grid-template-columns: minmax(0,1fr); gap: 0 }
+  .journey li { border-top: 0; border-left: 3px solid var(--line); padding: 4px 0 8px 12px }
+  .journey li:not(.now) span { display: none }
+}
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none } }
+.advanced { margin-top: 18px }
+.advanced > summary .optional { margin-left: 6px }
+.advanced .pair { margin-top: 10px }
+
+/* round 2 */
+.split-row th { background: var(--soft); font-size: .78rem; color: var(--muted); font-weight: 600; text-align: left }
+.howto { list-style: none; counter-reset: h; padding: 0; margin: 12px 0 14px; display: grid; gap: 10px }
+.howto li { counter-increment: h; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 2px 8px }
+.howto li::before { content: counter(h); grid-row: span 2; width: 24px; height: 24px; border-radius: 99px; background: var(--ink); color: #fff; font: 600 .8rem/24px var(--mono); text-align: center }
+.howto b { font-weight: 600 } .howto span { color: var(--body); font-size: .92rem } .howto em { font-style: normal; font-weight: 600; color: var(--ink) }
+.flow { margin: 18px 0 0; font-size: .88rem; color: var(--body); display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.flow b { font: 600 .72rem/18px var(--mono); width: 18px; height: 18px; text-align: center; border-radius: 99px; background: var(--ink); color: #fff }
+.flow i { font-style: normal; color: var(--muted) }
+.why { margin-top: 8px } .why summary { font-size: .84rem; color: var(--body); font-weight: 500; padding-block: 4px }
+.verdict-hero { position: relative; margin-top: 28px; border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; background: #fff }
+.verdict-hero.go { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok) }
+.verdict-hero.hold { border-color: #e6c46a; box-shadow: inset 4px 0 0 #e6c46a }
+.verdict-hero h1 { margin-top: 6px; padding-right: 110px }
+.verdict-hero .new { position: absolute; top: 22px; right: 24px }
+.verdict-hero .next { margin-top: 14px; gap: 8px }
+.scoreline { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px }
+.scoreline li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; display: flex; align-items: baseline; gap: 8px; font-size: .9rem; color: var(--body) }
+.scoreline li b { color: var(--ink) } .scoreline .mono { font: 600 1.05rem var(--mono); color: var(--ink) }
+.scoreline li.win { border-color: var(--ok); background: var(--ok-bg) }
+.scoreline em { font-style: normal; font-size: .78rem; color: var(--warn) }
+#outputs .group { margin: 18px 0 6px; font-size: .85rem; color: var(--muted) }
+.doc { border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px; margin-top: 8px }
+.doc > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-block: 10px }
+.doc > summary b { margin-right: 6px }
+.side { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding: 4px 0 14px }
+.side article { border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0 }
+.side h4 { margin: 0 0 8px; font-size: .92rem; display: flex; gap: 6px; align-items: center; flex-wrap: wrap }
+.side h5 { margin: 8px 0 4px; font-size: .8rem; color: var(--muted) }
+.side pre { font-size: .86rem; max-height: 320px; overflow: auto }
+.criteria { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px }
+.criteria li { display: grid; gap: 2px; font-size: .86rem; border-left: 3px solid var(--ok); padding-left: 8px }
+.criteria li.bad { border-color: var(--bad) } .criteria li.bad b { color: var(--bad) }
+@media (max-width: 540px) { .verdict-hero { padding: 18px } .verdict-hero h1 { padding-right: 0 } .verdict-hero .new { position: static; margin-top: 14px } }
+.scored { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); font-size: .86rem; color: var(--body) }
+.scored b:first-child { display: block; color: var(--ink); margin-bottom: 2px }
+.caution { margin: 12px 0 0; padding: 8px 12px; border-radius: 8px; background: #fff8e6; color: #7a5200; font-size: .9rem }
+.use .howto { margin-top: 8px } .use .howto .button { margin-top: 6px }
+.use code { font: .8rem var(--mono); background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere }
+.status-box { margin-top: 22px; border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: 10px; padding: 14px 18px; background: #fff }
+.status-box.stuck { border-left-color: #e6a700; background: #fffdf5 }
+.status-box p { margin: 0 0 8px; font-size: .95rem; color: var(--body) }
+.status-box .state b:first-child, .status-box .todo b:first-child { display: inline-block; font-size: .78rem; font-weight: 600; color: #fff; background: var(--ink); border-radius: 99px; padding: 1px 8px; margin-right: 6px; vertical-align: 1px }
+.status-box.stuck .state b:first-child { background: #b27c00 }
+.status-box form { margin-top: 6px }
+
+</style>
+  
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="wordmark" href="/"><span>Skill</span> Fusion</a>
+    <span class="chip">로컬 실험</span>
+    
+  </div>
+</header>
+<main class="wrap" data-state="NEW"
+      >
+  
+    
+    <ol class="steps" aria-label="진행 단계">
+      
+        <li aria-current="step"><b>01</b>목표와 계획</li>
+      
+        <li ><b>02</b>실험 실행</li>
+      
+        <li ><b>03</b>결과 검토</li>
+      
+    </ol>
+    
+
+<section class="hero">
+  <h1>그 AI 스킬, 정말 효과가 있을까요?</h1>
+  <p class="lead">Claude Code·Codex의 스킬(SKILL.md)을 넣고 고친 글과 안 넣고 고친 글을 한눈에 비교하게 해 드립니다.</p>
+</section>
+
+<div class="layout">
+  <section class="paper">
+    
+      
+  <form action="/experiments" method="post" class="form">
+    <input type="hidden" name="csrf" value="REDACTED">
+  
+    <div class="line split">
+      <label for="goal">AI에게 시킬 일</label>
+      <button type="button" id="example" class="text" hidden>예시 넣기</button>
+    </div>
+    <textarea id="goal" name="goal" maxlength="1000" rows="3" placeholder="예: 어려운 설명서를 처음 보는 사람도 알아듣게 쉽게 바꿔 줘." required></textarea>
+    <p class="small hint">준비된 예시 문서(설치 안내·측정 보고서)를 AI가 어떻게 고칠지 <b>한 문장</b>으로 적거나 아래 버튼을 누르세요. 같은 일을 스킬을 넣은 AI와 안 넣은 AI에게 똑같이 시켜 비교합니다. 내 문서는 넣지 않아요.</p>
+    <div class="chips" aria-label="예시 목표">
+      <button type="button" data-goal="숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘.">숫자·링크 유지하며 쉽게</button>
+      <button type="button" data-goal="출처와 모든 수치는 남기고, 휴대폰 공지처럼 짧게 줄여 줘.">휴대폰 공지로 짧게</button>
+      <button type="button" data-goal="인용과 제한 조건은 지키면서 초보자용 설치 안내로 바꿔 줘.">초보자용 설치 안내로</button>
+    </div>
+    <p class="scored"><b>채점하는 것</b> 고친 글에 숫자·링크·인용·제한 조건이 그대로 있는지, 뜻이 바뀌지 않았는지. 읽기 쉬운 정도는 참고 점수예요. <b>말투나 길이 요청은 점수에 들어가지 않아요.</b></p>
+    
+    <label for="candidate_urls">공개 스킬 주소 <span class="optional">선택</span></label>
+    <textarea id="candidate_urls" name="candidate_urls" rows="2" spellcheck="false"
+              placeholder="https://github.com/…/SKILL.md"></textarea>
+    <p class="small"><b>비워 두면 서비스가 GitHub에서 알맞은 스킬을 찾아옵니다.</b> 직접 고른 스킬이 있으면 GitHub·Skills.sh 주소를 한 줄에 하나씩(최대 3개) 적으세요. 지금은 <b>MIT 라이선스 스킬만</b> 비교할 수 있고, 다른 라이선스(Apache-2.0 등)는 자동으로 빠집니다.</p>
+    
+    
+      <details class="advanced">
+      <summary>모델과 실행 설정 <span class="optional">기본값 그대로 두어도 됩니다</span></summary>
+      <div class="pair">
+        <div>
+          <label for="provider">실행 모델</label>
+          <select id="provider" name="provider">
+            <option value="codex_cli">Codex CLI · 6.3 Astra</option>
+            <option value="claude_cli" >Claude CLI · Haiku 5.5</option>
+          </select>
+        </div>
+        <div>
+          <label for="description">도구 설명</label>
+          <select name="description" id="description">
+            <option value="detailed">자세히</option>
+            <option value="short" >짧게</option>
+          </select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="fixed_control" name="fixed_control" >계획·익명 판정·개선만 Codex로 고정 (Claude 편집 시 두 공급자 사용)</label>
+      <label class="check"><input type="checkbox" id="improve" name="improve" checked>원본의 약점을 찾으면 개선안도 비교</label>
+      <details>
+        <summary>실행 한도 조정 (기본: 작업 38회 · 호출 100회 · 20분)</summary>
+        <div class="pair">
+          <label>작업 횟수<input type="number" name="max_tasks" min="1" max="38" value="38" required></label>
+          <label>전체 호출 횟수<input type="number" name="max_calls" min="1" max="100" value="100" required></label>
+        </div>
+      </details>
+      </details>
+    
+    <p class="small">개인정보나 비밀 키는 입력하지 마세요. 계획을 승인하기 전에는 외부로 보내지 않습니다.</p>
+    <p class="flow"><b>1</b> 할 일 한 문장 <i>→</i> <b>2</b> 계획 확인 <i>→</i> <b>3</b> 시작 누르면 비교 (5~10분)</p>
+    <button id="plan" class="primary wide">비교 계획 보기</button>
+  </form>
+
+    
+  </section>
+
+  <aside>
+    <section class="paper summary">
+      <div class="eyebrow">한 번 비교할 때</div>
+      <h2>예시 문서 3개 + 실제 사례 4개</h2>
+      <p>고친 글마다 숫자·링크·인용·제한 조건이 그대로 남았는지 기계로 검사하고, 뜻이 바뀌지 않았는지는 어느 쪽 글인지 가린 AI가 채점합니다.</p>
+      <dl class="spec">
+        
+        
+        <dt>걸리는 시간</dt><dd>5~10분 (최대 20분)</dd>
+        <dt>AI 호출 최대</dt><dd>100회</dd>
+        <dt>추가 비용</dt><dd>0원</dd>
+      </dl>
+      <p class="small">내 PC에 로그인된 Claude·Codex 구독으로 돌립니다. 구독 사용량이 듭니다.</p>
+    </section>
+    
+      <p class="small footnote">기술 문서 편집 이외의 능력은 검증하지 않습니다. 스킬 설치와 스크립트 실행은 하지 않습니다.</p>
+    
+  </aside>
+</div>
+
+<section class="example" aria-label="결과 예시">
+  <h2>결과는 이렇게 나옵니다</h2>
+  <p class="small">아래 문장은 설명용 예시입니다. 통과 수(1/2, 2/2)는 배포판에서 실제로 실행한 결과와 같습니다.</p>
+  <div class="diffs">
+    <article class="diff">
+      <div class="head"><h3>스킬 없이 고친 글</h3><span class="badge fail">FAIL 1/2</span></div>
+      <ol>
+        <li data-mark=" "><span>신청한 240팀 중 180팀이 등록했고, 끝낸 96팀만 속도를 쟀어요.</span></li>
+        <li class="del" data-mark="-"><span>“제한된 시험”이라는 전제<em>인용 표현 누락</em></span></li>
+        <li data-mark=" "><span>응답 시간은 290 ms에서 170 ms로 줄었어요.</span></li>
+      </ol>
+    </article>
+    <article class="diff">
+      <div class="head"><h3>스킬 넣고 고친 글 <small>plain-language</small></h3><span class="badge pass">PASS 2/2</span></div>
+      <ol>
+        <li class="add" data-mark="+"><span>“제한된 시험”이라는 전제로,<em>인용 유지</em></span></li>
+        <li data-mark=" "><span>신청 240팀 중 180팀이 등록했고, 완료한 96팀만 속도를 쟀어요.</span></li>
+        <li data-mark=" "><span>응답 시간은 290 ms에서 170 ms로 줄었어요.</span></li>
+      </ol>
+    </article>
+  </div>
+  <div class="verdict"><strong>추천: 이 스킬을 쓰세요</strong><span>결과 화면에서 실제 편집 결과·검사 근거·SKILL.md 파일을 함께 받습니다.</span></div>
+</section>
+<section class="how">
+  <h2>무엇을 넣고, 무엇을 받나요</h2>
+  <div class="grid">
+    <div><h3>넣는 것</h3><p>고칠 방향 한 문장. 원문이나 개인정보는 필요 없어요.</p></div>
+    <div><h3>안에서 하는 일</h3><ul><li>공개 스킬을 찾아 출처·라이선스 확인</li><li>스킬 있이/없이 같은 예시 문서를 각각 편집</li><li>숫자·링크·인용은 코드로, 뜻은 이름을 가린 AI가 채점</li></ul></div>
+    <div class="out"><h3>받는 것</h3><p><b>추천 한 줄</b>(이 스킬 쓰기 / 스킬 없이 / 판단 보류), 실제 편집 결과와 근거, 채택하면 쓸 SKILL.md 파일.</p></div>
+  </div>
+  <p class="small">계획을 먼저 보여 드리고, 승인해야 실행합니다. 체험은 보통 30초 안에 끝나요. 스킬은 텍스트로만 읽고 설치하거나 실행하지 않습니다.</p>
+</section>
+
+
+  
+</main>
+<footer class="wrap">
+  
+  <span>최근 실험은 같은 브라우저에서만 확인할 수 있어요.</span>
+  <span>임시 세션입니다. 서버를 다시 시작해도 기록을 열려면 처음부터 고정 SECRET_KEY를 설정하세요.</span>
+</footer>
+</body>
+</html>

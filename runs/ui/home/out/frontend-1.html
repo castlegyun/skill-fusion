@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 스킬 비교하기 | Skill Fusion</title>
+<style>
+:root {
+  --ink:#182d40;
+  --body:#40566a;
+  --muted:#53697b;
+  --base:#f1f5f8;
+  --paper:#fff;
+  --line:#d4dfe7;
+  --blue:#214bd6;
+  --deep:#1639ab;
+  --wash:#e9efff;
+  --green:#08634f;
+  --mint:#d9f4e9;
+  --red:#973d37;
+  --rose:#fce8e4;
+  font:16px/1.65 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--base);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote{margin:0}
+body{word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select,input[type=checkbox]{cursor:pointer}
+button{border:0}
+button:disabled{cursor:wait;opacity:.7}
+:focus-visible{outline:3px solid #315ae2;outline-offset:4px}
+h1,h2,h3,strong,b{font-weight:700}
+h1,h2,h3{line-height:1.35;letter-spacing:-.04em}
+h1{font-size:clamp(2rem,3.55vw,3.05rem);letter-spacing:-.06em}
+h2{font-size:1.35rem}
+h3{font-size:1.04rem}
+.wrapper{width:min(1140px,calc(100% - 80px));margin-inline:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.33rem;font-weight:800;letter-spacing:-.055em;text-decoration:none;white-space:nowrap}
+.brand svg{width:35px;height:35px}
+.steps{display:flex;align-items:center;list-style:none;padding:0;color:var(--muted);font-size:.9rem}
+.steps li{display:flex;align-items:center;gap:9px}
+.steps li+li:before{content:"";width:clamp(20px,4vw,58px);height:1px;background:#bdcad6;margin:0 8px 0 17px}
+.steps b{width:25px;height:25px;border:1px solid #b6c5d3;border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+.steps [aria-current]{color:var(--blue);font-weight:700}
+.steps [aria-current] b{background:var(--blue);border-color:var(--blue);color:white}
+.intro{padding:46px 0 31px}
+.intro p{margin-top:13px;max-width:48em;color:var(--body);font-size:1.08rem;letter-spacing:-.018em}
+.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:clamp(24px,3.6vw,48px)}
+.editor{background:var(--paper);border:1px solid #cbd9e4;border-radius:18px;padding:clamp(22px,3vw,36px);box-shadow:0 5px 0 #e1e9ef}
+.editor h2{font-size:1.42rem}
+.guide{margin-top:7px;color:var(--body);font-size:.95rem}
+.guide strong{color:var(--ink)}
+.choices{display:flex;gap:7px;flex-wrap:wrap;margin:19px 0 12px}
+.choices button{display:inline-flex;align-items:center;gap:5px;min-height:39px;background:var(--wash);color:#2143aa;border:1px solid transparent;padding:7px 11px;border-radius:7px;font-size:.86rem;font-weight:600;letter-spacing:-.02em}
+.choices button:before{content:"+";font-size:1.12rem;font-weight:500;line-height:1}
+.choices button:hover{border-color:#8ba5fa}
+.choices button[aria-pressed=true]{background:var(--blue);color:white}
+.choices button[aria-pressed=true]:before{content:"✓";font-size:.9rem}
+textarea,select,input[type=number]{display:block;width:100%;background:white;border:1px solid #9fb2c3;border-radius:8px;padding:11px 13px;min-width:0}
+textarea{resize:vertical;line-height:1.7}
+textarea::placeholder{color:#63788a;opacity:1}
+textarea:focus,select:focus,input[type=number]:focus{outline:3px solid #d5e1ff;outline-offset:1px;border-color:var(--blue)}
+#goal{min-height:119px;padding:16px;font-size:1.06rem;border:1.5px solid #839bb0;letter-spacing:-.012em}
+#goal:focus{border-color:var(--blue)}
+.under{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:7px;color:var(--muted);font-size:.82rem}
+#count{white-space:nowrap;font-variant-numeric:tabular-nums}
+.scoring{margin:18px 0 23px;padding:13px 15px;background:#f1f5f8;border-radius:8px;font-size:.87rem;color:var(--body)}
+.scoring b{color:var(--ink)}
+.scoring p+p{margin-top:4px}
+.options{border-block:1px solid var(--line)}
+.options>details+details{border-top:1px solid var(--line)}
+summary{font-weight:600;font-size:.94rem}
+.options>details>summary{display:flex;align-items:center;gap:12px;list-style:none;padding:15px 0}
+summary::-webkit-details-marker{display:none}
+.options>details>summary:after{content:"";width:7px;height:7px;flex:none;border:solid var(--muted);border-width:0 1.7px 1.7px 0;transform:rotate(45deg);margin:0 5px 4px 2px}
+.options>details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.setting{margin-left:auto;font-size:.84rem;color:var(--muted);font-weight:400;text-align:right}
+.fields{padding:1px 0 20px}
+.fields p,.help{color:var(--body);font-size:.88rem;margin-top:8px}
+.fields label{display:block;font-size:.91rem;font-weight:600}
+.fields textarea,.fields select,.fields input[type=number]{margin-top:7px;font-weight:400;font-size:1rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields .check{display:flex;gap:9px;align-items:flex-start;margin-top:15px;font-weight:400;cursor:pointer}
+.check input{width:17px;height:17px;flex:none;margin:4px 0 0;accent-color:var(--blue)}
+.limits{margin-top:15px}
+.limits summary{color:var(--deep);font-size:.88rem;list-style:none}
+.limits summary:before{content:"＋";margin-right:6px}
+.limits[open] summary:before{content:"−"}
+.limits .pair{margin-top:12px}
+.submit-area{margin-top:23px}
+.next{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;margin-bottom:13px;color:var(--body)}
+.next svg{flex:none;width:19px;height:19px;margin-top:2px;color:var(--blue)}
+#plan{width:100%;min-height:56px;padding:12px 16px;border-radius:9px;background:var(--blue);color:white;font-weight:700;font-size:1.08rem;letter-spacing:-.02em}
+#plan:hover{background:var(--deep)}
+#plan:focus-visible{outline-offset:4px}
+.privacy{font-size:.83rem;text-align:center;color:var(--muted);margin-top:11px}
+aside{min-width:0}
+.preview{background:#dfe8ff;border-radius:18px;padding:clamp(20px,2.5vw,29px);color:#192f62}
+.preview h2{font-size:1.23rem}
+.preview-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.preview-top span{font-size:.79rem;font-weight:600;color:#445b91}
+.preview>p{font-size:.91rem;margin:6px 0 18px;color:#384f83}
+.source{background:#fff;border-radius:9px;padding:13px 16px;position:relative}
+.source figcaption{font-weight:700;font-size:.79rem;color:var(--muted);margin-bottom:5px}
+.source blockquote{color:var(--ink);font-size:.96rem;line-height:1.7}
+mark{background:#fff0a7;color:#493b0b;padding:1px 2px;border-radius:3px;font-weight:600}
+.branch{width:100%;height:33px;display:block}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sample{display:flex;flex-direction:column;background:white;border-radius:9px;overflow:hidden;min-width:0}
+.sample h3{padding:13px 13px 0;color:var(--ink);font-size:.91rem}
+.sample blockquote{padding:8px 13px 15px;font-size:.94rem;line-height:1.7;flex:1;color:var(--body)}
+.sample .verdict{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:10px 13px;font-size:.82rem;font-weight:700}
+.bad .verdict{background:var(--rose);color:var(--red)}
+.good .verdict{background:var(--mint);color:var(--green)}
+.verdict svg{width:17px;height:17px;flex:none}
+.preview .explain{font-size:.88rem;margin:16px 0 0;color:#293f73}
+.process{margin-top:30px;padding:0 5px}
+.process h2{font-size:1.2rem}
+.timeline{list-style:none;padding:0;margin-top:19px}
+.timeline li{position:relative;padding:0 0 19px 39px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:not(:last-child):before{content:"";position:absolute;width:2px;left:12px;top:26px;bottom:0;background:#cad7e1}
+.timeline b{position:absolute;left:0;top:0;width:26px;height:26px;background:#dae4eb;display:grid;place-items:center;border-radius:50%;font-size:.8rem;color:var(--body)}
+.timeline li:first-child b{background:var(--blue);color:white}
+.timeline h3{font-size:1rem;line-height:1.6;letter-spacing:-.025em}
+.timeline p{font-size:.89rem;color:var(--body);margin-top:3px}
+.cost{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:22px 0 6px;border-top:1px solid #cad7e1;padding-top:17px}
+.cost div{display:flex;gap:6px;align-items:baseline;font-size:.88rem}
+.cost dt{color:var(--body)}
+.cost dd{font-weight:700}
+.usage{font-size:.84rem;color:var(--muted)}
+.more{margin:50px 0 0;display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,2fr);gap:24px;border-top:1px solid #cbd8e2;padding:30px 0 0}
+.more h2{font-size:1.24rem}
+.faq details{border-bottom:1px solid #cbd8e2}
+.faq summary{list-style:none;padding:16px 32px 16px 0;position:relative;font-size:1rem}
+.faq details:first-child summary{padding-top:0}
+.faq summary:after{content:"＋";position:absolute;right:3px;color:var(--blue)}
+.faq details[open] summary:after{content:"−"}
+.faq p{color:var(--body);font-size:.94rem;max-width:46em;padding:0 20px 18px 0}
+footer{margin-top:48px;padding:24px 0 42px;color:var(--muted);font-size:.82rem;display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 24px}
+footer strong{color:var(--body);font-size:.91rem}
+footer details{max-width:40em}
+footer summary{font-size:.82rem;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+footer details p{margin-top:7px}
+@media(max-width:980px){
+  .wrapper{width:calc(100% - 48px)}
+  .workspace{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+  .editor,.preview{padding:22px}
+  .sample h3,.sample blockquote,.sample .verdict{padding-inline:11px}
+  .sample blockquote{font-size:.89rem}
+}
+@media(max-width:800px){
+  .wrapper{width:min(620px,calc(100% - 40px))}
+  .bar{min-height:66px}
+  .steps{font-size:.82rem}
+  .steps li{gap:6px}
+  .steps li+li:before{width:16px;margin:0 3px 0 9px}
+  .steps b{width:22px;height:22px}
+  .intro{padding:32px 0 24px}
+  .intro p{font-size:1rem}
+  .workspace{grid-template-columns:minmax(0,1fr);gap:32px}
+  .editor,.preview{padding:26px}
+  .sample h3,.sample blockquote,.sample .verdict{padding-inline:15px}
+  .sample blockquote{font-size:.96rem}
+  .more{grid-template-columns:1fr;gap:19px;margin-top:34px}
+  footer{margin-top:22px;display:block}
+  footer>*{display:block;margin-top:5px}
+}
+@media(max-width:540px){
+  .wrapper{width:calc(100% - 32px)}
+  .bar{display:block;padding:14px 0}
+  .brand{font-size:1.17rem;width:max-content}
+  .brand svg{width:30px;height:30px}
+  .steps{margin-top:16px;justify-content:space-between}
+  .steps li{white-space:nowrap}
+  .steps li+li{flex:1}
+  .steps li+li:before{flex:1;width:auto;margin:0 6px 0 12px}
+  .intro{padding:26px 0 21px}
+  h1{font-size:clamp(1.75rem,7.5vw,2.2rem);line-height:1.28}
+  .intro p{font-size:.96rem;margin-top:10px}
+  .editor,.preview{padding:19px 16px;border-radius:13px}
+  .editor h2{font-size:1.22rem}
+  .guide{font-size:.91rem}
+  .choices{gap:6px;margin:15px 0 11px}
+  .choices button{font-size:.82rem;padding:7px 9px;min-height:40px}
+  #goal{padding:12px;font-size:1rem;min-height:113px}
+  .under{font-size:.78rem;gap:6px}
+  .scoring{padding:12px;margin:15px 0 18px}
+  .options>details>summary{font-size:.91rem;gap:7px}
+  .setting{font-size:.79rem}
+  .pair{grid-template-columns:1fr}
+  .submit-area{margin-top:18px}
+  .privacy{text-align:left}
+  .preview h2{font-size:1.16rem}
+  .source{padding:12px}
+  .samples{gap:8px}
+  .sample h3,.sample blockquote,.sample .verdict{padding-inline:10px}
+  .sample h3{font-size:.87rem}
+  .sample blockquote{font-size:.88rem}
+  .sample .verdict{font-size:.78rem}
+  .process{padding:0 2px}
+  .timeline li{padding-left:35px}
+}
+@media(max-width:360px){
+  .wrapper{width:calc(100% - 24px)}
+  .steps{font-size:.76rem}
+  .steps li+li:before{margin:0 2px 0 6px}
+  .steps li{gap:4px}
+  .setting{max-width:44%}
+  .samples{grid-template-columns:1fr}
+  .branch{display:none}
+  .source{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrapper bar">
+    <a class="brand" href="/" aria-label="Skill Fusion 홈">
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M4 5h7c8 0 6 13 14 13h7M4 31h7c8 0 6-13 14-13" stroke="#214bd6" stroke-width="5" stroke-linecap="round"/>
+        <path d="M4 18h6M26 11l7 7-7 7" stroke="#182d40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Skill Fusion
+    </a>
+    <ol class="steps" aria-label="전체 진행 단계">
+      <li aria-current="step"><b>1</b>목표 입력</li>
+      <li><b>2</b>계획 확인</li>
+      <li><b>3</b>실행과 결과</li>
+    </ol>
+  </div>
+</header>
+
+<main class="wrapper" data-state="NEW">
+  <section class="intro">
+    <h1>스킬을 쓰면 글이 더 정확해질까요?</h1>
+    <p>AI에게 같은 문서를 두 번 고쳐 보게 합니다. 한 번은 평소대로, 한 번은 스킬이라는 작업 지침을 읽고 고쳐요. 두 글을 비교해 어떤 방법이 원문의 정보를 더 잘 지켰는지 알려 드립니다.</p>
+  </section>
+
+  <div class="workspace">
+    <section class="editor" aria-labelledby="goal-title">
+      <form action="/experiments" method="post" class="form">
+        <input type="hidden" name="csrf" value="REDACTED">
+
+        <h2 id="goal-title"><label for="goal">글을 어떻게 고칠까요?</label></h2>
+        <p class="guide" id="goal-help">아래 <strong>예시를 하나 누르거나</strong> 원하는 작업을 한 문장으로 적어 주세요. 설치 안내와 측정 보고서 등 준비된 문서로 비교합니다.</p>
+        <button type="button" id="example" hidden>예시 넣기</button>
+
+        <div class="choices" role="group" aria-label="누르면 아래에 예시 문장이 입력됩니다">
+          <button type="button" data-goal="숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘." aria-pressed="false">신입도 읽기 쉽게</button>
+          <button type="button" data-goal="출처와 모든 수치는 남기고, 휴대폰 공지처럼 짧게 줄여 줘." aria-pressed="false">짧은 공지로</button>
+          <button type="button" data-goal="인용과 제한 조건은 지키면서 초보자용 설치 안내로 바꿔 줘." aria-pressed="false">초보자용 설치 안내로</button>
+        </div>
+        <textarea id="goal" name="goal" maxlength="1000" rows="3" placeholder="예: 숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘." aria-describedby="goal-help goal-note scoring" required></textarea>
+        <div class="under">
+          <span id="goal-note">내 문서나 개인정보, 비밀 키는 넣지 마세요.</span>
+          <span id="count">0 / 1,000자</span>
+        </div>
+
+        <div class="scoring" id="scoring">
+          <p><b>점수는 원문을 얼마나 잘 지켰는지로 매겨요.</b></p>
+          <p>숫자, 링크, 인용, 제한 조건과 뜻이 그대로인지 확인합니다. 읽기 쉬운 정도는 참고용이고, 말투와 길이는 채점하지 않아요.</p>
+        </div>
+
+        <div class="options">
+          <details id="skill-settings">
+            <summary>비교할 스킬 선택 <span class="setting" id="skill-state">자동으로 찾기</span></summary>
+            <div class="fields">
+              <label for="candidate_urls">공개 스킬 주소 (선택)</label>
+              <textarea id="candidate_urls" name="candidate_urls" rows="2" spellcheck="false" placeholder="https://github.com/…/SKILL.md" aria-describedby="skill-help"></textarea>
+              <p id="skill-help">비워 두면 목표에 맞는 스킬을 GitHub에서 찾습니다. 직접 고르려면 GitHub 또는 Skills.sh 주소를 한 줄에 하나씩, 최대 3개까지 넣어 주세요.</p>
+              <p><strong>MIT 라이선스 스킬만 비교합니다.</strong> Apache-2.0 등 다른 라이선스의 스킬은 자동으로 제외합니다.</p>
+            </div>
+          </details>
+
+          <details class="advanced">
+            <summary>AI와 실행 설정 <span class="setting" id="model-state">Codex 기본 설정</span></summary>
+            <div class="fields">
+              <div class="pair">
+                <div>
+                  <label for="provider">글을 고칠 AI</label>
+                  <select id="provider" name="provider">
+                    <option value="codex_cli">Codex CLI · 6.3 Astra</option>
+                    <option value="claude_cli">Claude CLI · Haiku 5.5</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="description">AI에게 보여 줄 도구 설명</label>
+                  <select name="description" id="description">
+                    <option value="detailed">자세히</option>
+                    <option value="short">짧게</option>
+                  </select>
+                </div>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="fixed_control" name="fixed_control">
+                <span>계획 수립, 익명 채점, 개선안 작성은 항상 Codex에 맡기기</span>
+              </label>
+              <p>이 옵션을 켜고 글을 고칠 AI로 Claude를 선택하면 두 구독의 사용량이 모두 차감됩니다.</p>
+              <label class="check">
+                <input type="checkbox" id="improve" name="improve" checked>
+                <span>스킬에서 약점이 발견되면 개선한 버전도 비교하기</span>
+              </label>
+              <details class="limits">
+                <summary>실행 한도 조정</summary>
+                <p>기본 한도는 작업 38회, AI 호출 100회입니다. 실행 시간은 최대 20분입니다.</p>
+                <div class="pair">
+                  <label>최대 작업 횟수
+                    <input type="number" name="max_tasks" min="1" max="38" value="38" required>
+                  </label>
+                  <label>최대 AI 호출 횟수
+                    <input type="number" name="max_calls" min="1" max="100" value="100" required>
+                  </label>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+
+        <div class="submit-area">
+          <p class="next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <path d="M12 11v5M12 7.5v.3"/>
+            </svg>
+            <span>다음 화면에서 계획을 먼저 확인해요. <strong>승인해야 비교가 시작됩니다.</strong></span>
+          </p>
+          <button id="plan" class="primary wide">비교 계획 보기</button>
+          <p class="privacy">계획을 승인하기 전에는 입력한 내용을 외부로 보내지 않습니다.</p>
+        </div>
+      </form>
+    </section>
+
+    <aside aria-label="비교 예시와 진행 안내">
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-top">
+          <h2 id="preview-title">두 글에서 달라진 점을 보세요</h2>
+          <span>설명용 예시</span>
+        </div>
+        <p>같은 보고서를 쉽게 풀어 달라고 했어요.</p>
+        <figure class="source">
+          <figcaption>원문</figcaption>
+          <blockquote><mark>“제한된 시험”</mark>에서 관측된 응답 시간은 290 ms에서 170 ms로 감소했다.</blockquote>
+        </figure>
+        <svg class="branch" viewBox="0 0 400 34" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d="M200 0v8q0 7-7 7H105q-7 0-7 7v10M200 0v8q0 7 7 7h88q7 0 7 7v10" stroke="#617ebe" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+          <path d="m93 26 5 6 5-6m194 0 5 6 5-6" stroke="#617ebe" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="samples">
+          <article class="sample bad">
+            <h3>스킬 없이</h3>
+            <blockquote>응답 시간이 290 ms에서 170 ms로 줄었어요.</blockquote>
+            <p class="verdict">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m7 7 6 6m0-6-6 6"/></svg>
+              인용 누락
+            </p>
+          </article>
+          <article class="sample good">
+            <h3>스킬 사용</h3>
+            <blockquote><mark>“제한된 시험”</mark>에서 응답 시간이 290 ms에서 170 ms로 줄었어요.</blockquote>
+            <p class="verdict">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6 10 3 3 5-6"/></svg>
+              인용 유지
+            </p>
+          </article>
+        </div>
+        <p class="explain">두 글 모두 숫자는 맞지만, 왼쪽 글에는 시험의 범위를 알려 주는 표현이 빠졌어요. 결과 화면에서 이런 차이와 채점 근거를 함께 볼 수 있습니다.</p>
+      </section>
+
+      <section class="process" aria-labelledby="process-title">
+        <h2 id="process-title">목표를 적고 나면 어떻게 되나요?</h2>
+        <ol class="timeline">
+          <li>
+            <b>1</b>
+            <h3>비교 계획을 확인하세요</h3>
+            <p>스킬 주소를 몰라도 괜찮아요. 목표만 적고 ‘비교 계획 보기’를 누르면 됩니다.</p>
+          </li>
+          <li>
+            <b>2</b>
+            <h3>승인하면 AI가 글을 고칩니다</h3>
+            <p>예시 문서 3개와 실제 사례 4개로 스킬을 쓴 경우와 쓰지 않은 경우를 비교해요. 보통 5~10분, 최대 20분 걸립니다.</p>
+          </li>
+          <li>
+            <b>3</b>
+            <h3>추천과 실제 편집 결과를 확인하세요</h3>
+            <p>스킬 사용을 추천할지, 없이 쓰는 편이 나을지, 판단을 보류할지 알려 드려요. 채택한 스킬의 지침 파일인 <strong>SKILL.md</strong>도 받을 수 있습니다.</p>
+          </li>
+        </ol>
+        <dl class="cost">
+          <div><dt>AI 호출</dt><dd>최대 100회</dd></div>
+          <div><dt>추가 비용</dt><dd>0원</dd></div>
+        </dl>
+        <p class="usage">내 PC에 로그인한 Claude 또는 Codex로 실행하며, 해당 구독의 사용량이 차감됩니다.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="more" aria-labelledby="faq-title">
+    <h2 id="faq-title">시작 전에 궁금한 점</h2>
+    <div class="faq">
+      <details>
+        <summary>스킬이 뭔가요? 미리 설치해야 하나요?</summary>
+        <p>스킬은 AI에게 작업 방법을 알려 주는 지침입니다. 예를 들어 숫자를 바꾸지 않고 어려운 표현을 풀어 쓰는 규칙을 담을 수 있어요. Skill Fusion은 공개된 SKILL.md의 텍스트만 읽습니다. 스킬을 설치하거나 스크립트를 실행하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>어떤 기준으로 더 나은 글을 고르나요?</summary>
+        <p>숫자, 링크, 인용, 제한 조건이 보존됐는지 프로그램으로 검사합니다. 원문의 뜻이 달라졌는지는 어떤 글에 스킬을 썼는지 모르는 AI가 채점해요. 읽기 쉬운 정도는 참고 점수로 보여 줍니다. 요청한 말투나 길이는 점수에 반영하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>내 파일이나 다른 종류의 작업도 비교할 수 있나요?</summary>
+        <p>현재는 준비된 기술 문서를 편집하는 능력만 비교합니다. 직접 쓴 문서를 업로드할 필요가 없어요. 코딩이나 이미지 제작 같은 다른 작업에 대한 효과는 이 결과로 판단하기 어렵습니다.</p>
+      </details>
+      <details>
+        <summary>어떤 공개 스킬을 사용할 수 있나요?</summary>
+        <p>출처와 라이선스를 확인할 수 있는 MIT 라이선스 스킬만 사용합니다. 직접 지정하려면 ‘비교할 스킬 선택’을 열고 GitHub 또는 Skills.sh 주소를 최대 3개까지 입력하세요. 주소를 비워 두면 GitHub에서 자동으로 찾습니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrapper">
+  <strong>Skill Fusion 로컬 실험</strong>
+  <span>최근 실험 기록은 같은 브라우저에서만 확인할 수 있어요.</span>
+  <details>
+    <summary>서버를 다시 시작한 뒤에도 기록을 보려면</summary>
+    <p>현재는 임시 세션입니다. 서버를 처음 실행할 때부터 고정된 SECRET_KEY를 설정해야 다시 시작한 뒤에도 기록을 열 수 있습니다.</p>
+  </details>
+</footer>
+
+<script>
+(function () {
+  const goal = document.getElementById('goal');
+  const count = document.getElementById('count');
+  const choices = Array.from(document.querySelectorAll('[data-goal]'));
+  const urls = document.getElementById('candidate_urls');
+  const provider = document.getElementById('provider');
+  const form = goal.form;
+
+  function updateGoal() {
+    count.textContent = goal.value.length.toLocaleString('ko-KR') + ' / 1,000자';
+    choices.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(goal.value === button.dataset.goal));
+    });
+    goal.setCustomValidity('');
+  }
+
+  function fillGoal(button) {
+    goal.value = button.dataset.goal;
+    updateGoal();
+    goal.focus();
+    goal.setSelectionRange(goal.value.length, goal.value.length);
+  }
+
+  choices.forEach(function (button) {
+    button.addEventListener('click', function () {
+      fillGoal(button);
+    });
+  });
+  document.getElementById('example').addEventListener('click', function () {
+    fillGoal(choices[0]);
+  });
+  goal.addEventListener('input', updateGoal);
+
+  function updateSkills() {
+    const lines = urls.value.split(/\r?\n/).filter(function (line) {
+      return line.trim().length > 0;
+    });
+    document.getElementById('skill-state').textContent =
+      lines.length ? '주소 ' + lines.length + '개 입력' : '자동으로 찾기';
+    urls.setCustomValidity(lines.length > 3 ? '스킬 주소는 최대 3개까지 입력할 수 있어요. 주소를 줄여 주세요.' : '');
+  }
+
+  function updateSettings() {
+    const name = provider.value === 'claude_cli' ? 'Claude' : 'Codex';
+    const changed =
+      document.getElementById('description').value !== 'detailed' ||
+      document.getElementById('fixed_control').checked ||
+      !document.getElementById('improve').checked ||
+      form.elements.max_tasks.value !== '38' ||
+      form.elements.max_calls.value !== '100';
+    document.getElementById('model-state').textContent =
+      name + (changed ? ' 설정 변경됨' : ' 기본 설정');
+  }
+
+  urls.addEventListener('input', updateSkills);
+  form.addEventListener('change', updateSettings);
+  form.addEventListener('input', updateSettings);
+  form.addEventListener('invalid', function (event) {
+    let parent = event.target.parentElement;
+    while (parent && parent !== form) {
+      if (parent.tagName === 'DETAILS') parent.open = true;
+      parent = parent.parentElement;
+    }
+    if (event.target === goal && !goal.value.trim()) {
+      goal.setCustomValidity('원하는 작업을 한 문장으로 적거나 위의 예시를 하나 선택해 주세요.');
+    }
+  }, true);
+  form.addEventListener('submit', function (event) {
+    if (!goal.value.trim()) {
+      event.preventDefault();
+      goal.setCustomValidity('원하는 작업을 한 문장으로 적거나 위의 예시를 하나 선택해 주세요.');
+      goal.reportValidity();
+    }
+  });
+
+  function refresh() {
+    updateGoal();
+    updateSkills();
+    updateSettings();
+  }
+  refresh();
+  window.addEventListener('pageshow', refresh);
+})();
+</script>
+</body>
+</html>

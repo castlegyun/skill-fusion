@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 스킬 비교하기 | Skill Fusion</title>
+<style>
+:root {
+  --ink: #20223c;
+  --body: #444961;
+  --muted: #626881;
+  --blue: #4936c5;
+  --deep: #352599;
+  --lilac: #eeebff;
+  --line: #dcdfea;
+  --base: #f6f7fc;
+  --green: #14664f;
+  --mint: #dcf5e9;
+  --red: #983f3c;
+  --rose: #ffebe7;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--base);
+  font-size: 16px;
+  line-height: 1.65;
+  font-synthesis: none;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0 }
+body { word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased }
+[hidden] { display: none !important }
+a { color: var(--blue); text-underline-offset: 4px }
+button, textarea, select, input { font: inherit; color: inherit }
+button, summary, select, input[type="checkbox"] { cursor: pointer }
+button { background: none; border: 0; padding: 0 }
+button:disabled { cursor: wait; opacity: .65 }
+:focus-visible { outline: 3px solid #7559e9; outline-offset: 4px }
+h1, h2, h3, strong, b { font-weight: 700 }
+h1, h2, h3 { letter-spacing: -.045em; line-height: 1.35 }
+.wrap { width: min(1136px, calc(100% - 80px)); margin-inline: auto }
+header { background: #fff; border-bottom: 1px solid var(--line) }
+.bar { display: flex; align-items: center; gap: 20px; min-height: 72px }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-size: 1.32rem; font-weight: 800; letter-spacing: -.055em }
+.brand svg { width: 34px; height: 34px }
+.local { display: flex; align-items: center; gap: 6px; font-size: .83rem; color: var(--muted) }
+.local::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #26856a }
+.bar > a:last-child { margin-left: auto; font-size: .9rem; font-weight: 600; text-decoration: none }
+.bar > a:last-child:hover { text-decoration: underline }
+.intro { padding: 48px 0 34px }
+h1 { font-size: clamp(2rem, 3.65vw, 2.85rem); line-height: 1.28; letter-spacing: -.065em }
+.lead { font-size: 1.08rem; color: var(--body); margin-top: 14px; max-width: 46em }
+.lead strong { color: var(--ink) }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr); align-items: start; gap: clamp(24px, 3.2vw, 48px) }
+.editor { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: clamp(24px, 3vw, 38px); box-shadow: 0 5px 0 #e9ebf5; min-width: 0 }
+.steps { display: flex; align-items: center; list-style: none; padding: 0; gap: 10px; font-size: .86rem; color: var(--muted); margin-bottom: 28px }
+.steps li { display: flex; align-items: center; gap: 7px }
+.steps li + li { flex: 1 }
+.steps li + li::before { content: ""; height: 1px; flex: 1; min-width: 12px; background: var(--line); margin-right: 3px }
+.steps b { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #eff0f6; font-size: .8rem; flex-shrink: 0 }
+.steps [aria-current] { color: var(--blue); font-weight: 700 }
+.steps [aria-current] b { background: var(--blue); color: #fff }
+.editor h2 { font-size: clamp(1.35rem, 2.2vw, 1.65rem) }
+.hint { font-size: .93rem; color: var(--body); margin-top: 8px }
+.hint strong { color: var(--ink) }
+.presets { margin: 21px 0 12px }
+.preset-title { color: var(--muted); font-size: .83rem; margin-bottom: 8px }
+.chips { display: flex; flex-wrap: wrap; gap: 7px }
+.chips button { font-size: .86rem; font-weight: 600; color: var(--deep); border: 1px solid #d8d2fc; background: #f5f3ff; border-radius: 8px; padding: 8px 11px; min-height: 40px }
+.chips button:hover, .chips button[aria-pressed="true"] { background: #e7e2ff; border-color: #8c7aec }
+textarea, select, input[type="number"] { display: block; width: 100%; background: #fff; border: 1px solid #adb3ca; border-radius: 10px; padding: 12px 14px; margin-top: 7px; font-size: 1rem; line-height: 1.65 }
+textarea { resize: vertical; min-height: 92px; word-break: normal }
+textarea::placeholder { color: #71778e; opacity: 1 }
+textarea:focus, select:focus, input[type="number"]:focus { border-color: var(--blue); outline: 3px solid #e1dcff; outline-offset: 1px }
+#goal { min-height: 119px; margin: 0; padding: 15px 16px; font-size: 1.05rem; border-radius: 12px }
+.under { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-top: 7px }
+.small, small { font-size: .83rem; color: var(--muted); line-height: 1.6 }
+#count { white-space: nowrap; font-variant-numeric: tabular-nums }
+#example { color: var(--blue); font-size: .86rem; text-decoration: underline; text-underline-offset: 3px }
+.options { margin-top: 24px; border-block: 1px solid var(--line) }
+.options > details + details { border-top: 1px solid var(--line) }
+summary { font-weight: 600; font-size: .95rem; color: var(--ink) }
+summary::marker { color: var(--muted) }
+.options > details > summary { display: flex; align-items: center; gap: 12px; list-style: none; padding: 16px 0 }
+.options > details > summary::-webkit-details-marker { display: none }
+.options > details > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); flex-shrink: 0; margin: -4px 4px 0 2px }
+.options > details[open] > summary::after { transform: rotate(225deg); margin-top: 4px }
+summary:hover { color: var(--blue) }
+.setting { margin-left: auto; color: var(--muted); font-size: .84rem; font-weight: 400; text-align: right }
+.option-body { padding: 0 0 20px }
+.option-body p { margin-top: 8px }
+.option-body label { font-weight: 600; font-size: .9rem }
+.option-body .check { display: flex; gap: 9px; align-items: flex-start; font-weight: 400; margin-top: 13px; cursor: pointer }
+input[type="checkbox"] { flex-shrink: 0; width: 17px; height: 17px; accent-color: var(--blue); margin: 4px 0 0 }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.pair select { font-size: .9rem; min-height: 46px; padding: 9px }
+.limits { margin-top: 17px; padding: 12px 14px; background: var(--base); border-radius: 8px }
+.limits summary { font-size: .87rem }
+.limits .pair { margin-top: 12px }
+.submit-area { margin-top: 24px }
+.primary { width: 100%; display: flex; justify-content: center; align-items: center; gap: 9px; padding: 15px 16px; min-height: 56px; border-radius: 11px; font-size: 1.06rem; font-weight: 700; color: #fff; background: var(--blue) }
+.primary:hover { background: var(--deep) }
+.primary svg { width: 21px; height: 21px }
+.confirm { text-align: center; font-size: .88rem; margin-top: 11px; color: var(--body) }
+.confirm strong { color: var(--deep) }
+.privacy { margin-top: 12px; text-align: center; font-size: .81rem; color: var(--muted) }
+.guide { min-width: 0; padding-top: 6px }
+.guide h2 { font-size: 1.35rem; margin-bottom: 9px }
+.guide > p { color: var(--body); font-size: .94rem }
+.diagram { background: #eae7fb; border-radius: 18px; margin: 20px 0 22px; padding: 22px 18px 19px; text-align: center; position: relative; overflow: hidden }
+.source { display: inline-flex; align-items: center; justify-content: center; gap: 9px; color: var(--deep); font-weight: 700; font-size: .9rem }
+.source svg { width: 29px; height: 31px }
+.fork { display: block; width: 100%; height: 35px; margin: 2px auto 4px; overflow: visible }
+.sheets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 4px }
+.sheet { padding: 13px 12px 15px; text-align: left; background: white; border: 1px solid #c9c6df; border-radius: 4px 12px 4px 4px; box-shadow: 3px 4px 0 #d5d1ec; position: relative }
+.sheet::before { content: ""; position: absolute; top: -1px; right: -1px; width: 16px; height: 16px; background: linear-gradient(45deg, #d5d1ec 49%, #eae7fb 51%); border-bottom-left-radius: 3px }
+.sheet h3 { font-size: .89rem; margin: 0 0 10px; letter-spacing: -.035em }
+.sheet:last-child h3 { color: var(--deep) }
+.sheet p { font-size: .82rem; line-height: 1.65; color: var(--body) }
+.sheet mark { background: var(--mint); color: var(--green); font-weight: 700; padding: 1px 2px }
+.missing { display: block; width: 78%; height: 1.45em; border: 1px dashed #c9716a; background: var(--rose); border-radius: 3px; margin: 1px 0 2px }
+.result-key { margin-top: 11px; font-size: .79rem; font-weight: 700; display: flex; align-items: center; gap: 5px }
+.result-key::before { display: inline-grid; place-items: center; border-radius: 50%; width: 17px; height: 17px; line-height: 1; font-size: .78rem }
+.lost { color: var(--red) }
+.kept { color: var(--green) }
+.lost::before { content: "×"; background: var(--rose) }
+.kept::before { content: "✓"; background: var(--mint) }
+.diagram figcaption { font-size: .82rem; color: #514d75; margin-top: 19px }
+.diagram figcaption a { font-weight: 600; margin-left: 4px }
+.guide h3.sub { font-size: 1.04rem; margin-bottom: 8px }
+.criteria { list-style: none; padding: 0; display: grid; gap: 9px; color: var(--body); font-size: .9rem }
+.criteria li { padding-left: 17px; position: relative }
+.criteria li::before { content: ""; position: absolute; left: 0; top: .65em; width: 6px; height: 6px; background: #8172cf; border-radius: 50% }
+.criteria b { color: var(--ink) }
+.spec { margin-top: 23px; display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; padding: 17px 0; border-block: 1px solid #d5d9e8; font-size: .91rem }
+.spec dt { color: var(--body) }
+.spec dd { font-weight: 700; text-align: right }
+.spec small { font-weight: 400 }
+.guide .usage { margin-top: 11px; font-size: .84rem; color: var(--muted) }
+.example { scroll-margin-top: 24px; margin-top: 78px; padding-top: 36px; border-top: 1px solid #d5d9e8 }
+.example h2 { font-size: clamp(1.5rem, 2.8vw, 2rem) }
+.example > p { margin-top: 10px; color: var(--body); font-size: .95rem }
+.original { display: flex; align-items: baseline; gap: 18px; margin: 24px 0 14px; padding: 16px 20px; background: #eaeef7; border-radius: 10px; color: var(--body); font-size: .94rem }
+.original b { white-space: nowrap; color: var(--ink) }
+.diffs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px }
+.diff { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 2.5vw, 28px) }
+.diff-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 9px; margin-bottom: 18px }
+.diff-head h3 { font-size: 1.08rem }
+.diff-head small { font-weight: 400; letter-spacing: 0; margin-left: 4px }
+.score { font-size: .85rem; padding: 4px 10px; font-weight: 700; border-radius: 6px }
+.fail { color: var(--red); background: var(--rose) }
+.pass { color: var(--green); background: var(--mint) }
+.diff p { font-size: .97rem; color: var(--body); line-height: 1.85 }
+.diff mark { background: var(--mint); color: var(--green) }
+.reason { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .88rem; font-weight: 600 }
+.verdict { margin-top: 20px; display: flex; gap: 18px 36px; justify-content: space-between; align-items: center; background: #eae7fb; color: var(--deep); border-radius: 12px; padding: 20px 24px }
+.verdict h3 { font-size: 1.12rem }
+.verdict p { font-size: .91rem; color: #49436c; max-width: 40em }
+.example .caption { font-size: .81rem; color: var(--muted); margin-top: 14px }
+.back { display: inline-block; margin-top: 22px; font-size: .94rem; font-weight: 600 }
+footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 24px 0 44px; color: var(--muted); font-size: .82rem }
+footer p + p { margin-top: 5px }
+footer details { margin-top: 10px }
+footer summary { font-size: .82rem; color: var(--muted); font-weight: 500 }
+footer details p { margin-top: 6px }
+@media (max-width: 960px) {
+  .wrap { width: calc(100% - 48px) }
+  .workspace { grid-template-columns: minmax(0, 1.3fr) minmax(310px, 1fr); gap: 24px }
+  .editor { padding: 23px }
+  .steps { gap: 6px; font-size: .8rem }
+  .steps li { gap: 5px }
+  .diagram { padding-inline: 12px }
+  .sheets { gap: 10px }
+  .sheet { padding-inline: 10px }
+  .pair { grid-template-columns: 1fr }
+}
+@media (max-width: 790px) {
+  .wrap { width: min(620px, calc(100% - 40px)) }
+  .bar { min-height: 62px; gap: 12px }
+  .intro { padding: 32px 0 23px }
+  .lead { font-size: 1rem }
+  .workspace, .diffs { grid-template-columns: minmax(0, 1fr) }
+  .workspace { gap: 38px }
+  .editor { padding: 26px }
+  .steps { font-size: .87rem; gap: 10px; margin-bottom: 24px }
+  .pair { grid-template-columns: 1fr 1fr }
+  .guide { padding: 0 3px }
+  .diagram { padding: 22px 24px }
+  .sheets { gap: 20px }
+  .sheet { padding: 16px }
+  .sheet p { font-size: .9rem }
+  .example { margin-top: 48px; padding-top: 30px }
+  .verdict, .original { flex-direction: column; align-items: flex-start; gap: 7px }
+  .diffs { gap: 12px }
+  footer { margin-top: 42px }
+}
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 32px) }
+  .brand { font-size: 1.14rem; gap: 6px }
+  .brand svg { width: 29px; height: 29px }
+  .local { font-size: .75rem }
+  .bar { gap: 10px }
+  .bar > a:last-child { font-size: .81rem }
+  h1 { font-size: 1.93rem }
+  .lead { font-size: .95rem }
+  .editor { padding: 20px 16px; border-radius: 15px }
+  .steps { gap: 5px; font-size: .77rem }
+  .steps li { gap: 4px }
+  .steps b { width: 21px; height: 21px; font-size: .74rem }
+  .steps li + li::before { min-width: 5px; margin-right: 1px }
+  .hint { font-size: .89rem }
+  .chips { gap: 6px }
+  .chips button { font-size: .81rem; padding: 7px 10px }
+  .under { gap: 7px }
+  .under .small { font-size: .78rem }
+  .options > details > summary { gap: 7px; font-size: .89rem }
+  .setting { font-size: .78rem }
+  .pair { grid-template-columns: 1fr }
+  .confirm, .privacy { text-align: left }
+  .diagram { padding: 18px 11px }
+  .sheets { gap: 10px }
+  .sheet { padding: 12px 9px }
+  .sheet p { font-size: .8rem }
+  .sheet h3 { font-size: .85rem }
+  .result-key { font-size: .74rem }
+  .verdict { padding: 18px }
+}
+@media (max-width: 360px) {
+  .local { display: none }
+  .steps { font-size: .73rem }
+  .steps li + li::before { display: none }
+  .steps li + li { flex: auto; justify-content: flex-end }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="/" class="brand">
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="2" y="4" width="21" height="27" rx="5" fill="#b6a9ff" transform="rotate(-8 12 17)"/>
+        <rect x="12" y="5" width="21" height="27" rx="5" fill="#4936c5" transform="rotate(8 22 18)"/>
+        <path d="M17 13h10m-10 5h10m-10 5h6" stroke="white" stroke-width="2.2" stroke-linecap="round" transform="rotate(8 22 18)"/>
+      </svg>
+      Skill Fusion
+    </a>
+    <span class="local">내 PC에서 실행</span>
+    <a href="#result-example">결과 예시 보기</a>
+  </div>
+</header>
+
+<main class="wrap" data-state="NEW">
+  <section class="intro">
+    <h1>스킬을 쓰면 글이 더 좋아질까요?</h1>
+    <p class="lead">같은 문서를 AI가 <strong>스킬 없이 한 번, 스킬을 넣고 한 번</strong> 고칩니다.<br>두 글을 비교해 중요한 정보가 잘 남았는지 확인하고, 어떤 방법이 나은지 알려드려요.</p>
+  </section>
+
+  <div class="workspace">
+    <section class="editor" id="start" aria-labelledby="goal-title">
+      <ol class="steps" aria-label="비교 진행 단계">
+        <li aria-current="step"><b>1</b>목표 입력</li>
+        <li><b>2</b>계획 확인</li>
+        <li><b>3</b>실행 및 결과</li>
+      </ol>
+      <form action="/experiments" method="post" class="form">
+        <input type="hidden" name="csrf" value="REDACTED">
+
+        <h2 id="goal-title"><label for="goal">글을 어떻게 고치고 싶나요?</label></h2>
+        <p class="hint" id="goal-hint">AI에게 부탁하듯 <strong>한 문장</strong>으로 적어 주세요. 설치 안내와 측정 보고서 등 준비된 문서로 비교하니 원문은 필요 없어요.</p>
+
+        <div class="presets">
+          <p class="preset-title" id="preset-title">처음이라면 예시를 골라 보세요. 문장이 자동으로 입력돼요.</p>
+          <div class="chips" role="group" aria-labelledby="preset-title">
+            <button type="button" data-goal="숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘.">신입도 읽기 쉽게</button>
+            <button type="button" data-goal="출처와 모든 수치는 남기고, 휴대폰 공지처럼 짧게 줄여 줘.">짧은 휴대폰 공지로</button>
+            <button type="button" data-goal="인용과 제한 조건은 지키면서 초보자용 설치 안내로 바꿔 줘.">초보자용 설치 안내로</button>
+          </div>
+          <button type="button" id="example" hidden>첫 번째 예시 넣기</button>
+        </div>
+        <textarea id="goal" name="goal" maxlength="1000" rows="3" placeholder="예: 숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘." aria-describedby="goal-hint goal-help" required></textarea>
+        <div class="under">
+          <span class="small" id="goal-help">예시를 내 상황에 맞게 바꿔도 돼요.</span>
+          <span class="small" id="count" hidden>0 / 1,000자</span>
+        </div>
+        <noscript><p class="small">예시 문장을 직접 입력해 주세요.</p></noscript>
+
+        <div class="options">
+          <details>
+            <summary>비교할 스킬 직접 고르기<span class="setting" id="skill-setting">자동으로 찾기</span></summary>
+            <div class="option-body">
+              <label for="candidate_urls">공개 스킬 주소 <span class="small">(선택)</span></label>
+              <textarea id="candidate_urls" name="candidate_urls" rows="2" spellcheck="false" placeholder="https://github.com/…/SKILL.md" aria-describedby="url-help"></textarea>
+              <p class="small" id="url-help">비워 두면 목표에 맞는 스킬을 GitHub에서 찾아요. 직접 고르려면 GitHub 또는 Skills.sh 주소를 한 줄에 하나씩, 최대 3개 입력하세요.</p>
+              <p class="small"><strong>MIT 라이선스 스킬만</strong> 비교할 수 있어요. Apache-2.0 등 다른 라이선스의 스킬은 자동으로 제외됩니다.</p>
+            </div>
+          </details>
+
+          <details class="advanced">
+            <summary>AI 모델과 실행 설정<span class="setting" id="model-setting">Codex 사용</span></summary>
+            <div class="option-body">
+              <div class="pair">
+                <div>
+                  <label for="provider">실행 모델</label>
+                  <select id="provider" name="provider">
+                    <option value="codex_cli">Codex CLI · 6.3 Astra</option>
+                    <option value="claude_cli">Claude CLI · Haiku 5.5</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="description">도구 설명</label>
+                  <select name="description" id="description">
+                    <option value="detailed">자세히</option>
+                    <option value="short">짧게</option>
+                  </select>
+                </div>
+              </div>
+              <label class="check">
+                <input type="checkbox" id="fixed_control" name="fixed_control">
+                <span>계획 작성, 익명 판정, 개선은 항상 Codex로 진행하기<br><span class="small">Claude로 편집하면 두 서비스의 구독 사용량이 모두 차감돼요.</span></span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="improve" name="improve" checked>
+                <span>원본 스킬의 약점을 찾으면 개선한 스킬도 비교하기</span>
+              </label>
+              <details class="limits">
+                <summary>실행 한도 조정</summary>
+                <p class="small">기본 한도는 작업 38회, AI 호출 100회, 실행 시간 20분입니다.</p>
+                <div class="pair">
+                  <label>최대 작업 횟수<input type="number" name="max_tasks" min="1" max="38" value="38" required></label>
+                  <label>최대 AI 호출 횟수<input type="number" name="max_calls" min="1" max="100" value="100" required></label>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+
+        <div class="submit-area">
+          <button id="plan" class="primary wide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="4" width="14" height="17" rx="2"/>
+              <rect x="9" y="2" width="6" height="4" rx="1.5" fill="currentColor"/>
+              <path d="m8 11 1.5 1.5L12 10m2 1h2m-8 5h8"/>
+            </svg>
+            비교 계획 보기
+          </button>
+          <p class="confirm">다음 화면에서 계획을 확인하고 <strong>승인해야 비교가 시작돼요.</strong></p>
+          <p class="privacy">승인 전에는 입력 내용을 외부로 보내지 않아요.<br>개인정보나 비밀 키는 입력하지 마세요.</p>
+        </div>
+      </form>
+    </section>
+
+    <aside class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">어떻게 비교하나요?</h2>
+      <p>스킬은 AI에게 작업 방법을 알려 주는 지침 파일(<strong>SKILL.md</strong>)이에요. 같은 AI에게 같은 일을 시키고, 이 지침을 읽었을 때 무엇이 달라지는지 살펴봐요.</p>
+
+      <figure class="diagram">
+        <div class="source">
+          <svg viewBox="0 0 32 34" fill="none" aria-hidden="true">
+            <rect x="2" y="5" width="22" height="27" rx="3" fill="#c4b9fa" stroke="#8a79d3"/>
+            <rect x="8" y="1" width="22" height="27" rx="3" fill="white" stroke="#6a56be" stroke-width="1.4"/>
+            <path d="M13 8h12m-12 5h12m-12 5h8" stroke="#8a79d3" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          같은 원문과 같은 요청
+        </div>
+        <svg class="fork" viewBox="0 0 360 36" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d="M180 0v7q0 9-10 9H94q-9 0-9 9v8M180 7q0 9 10 9h76q9 0 9 9v8" stroke="#8875da" stroke-width="1.7"/>
+          <path d="m80 28 5 6 5-6m180 0 5 6 5-6" stroke="#8875da" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="sheets">
+          <article class="sheet">
+            <h3>스킬 없이</h3>
+            <p><span class="missing" aria-hidden="true"></span>응답 시간은 290 ms에서 170 ms로 줄었어요.</p>
+            <span class="result-key lost">시험 조건 누락</span>
+          </article>
+          <article class="sheet">
+            <h3>스킬 적용</h3>
+            <p><mark>“제한된 시험”에서</mark> 응답 시간은 290 ms에서 170 ms로 줄었어요.</p>
+            <span class="result-key kept">시험 조건 유지</span>
+          </article>
+        </div>
+        <figcaption>차이를 보여 주는 예시예요. <a href="#result-example">판정 근거 보기</a></figcaption>
+      </figure>
+
+      <h3 class="sub">무엇을 기준으로 판단하나요?</h3>
+      <ul class="criteria">
+        <li><b>정보가 남았나요?</b> 숫자, 링크, 인용, 제한 조건을 프로그램이 검사해요.</li>
+        <li><b>뜻이 그대로인가요?</b> 어떤 글에 스킬을 썼는지 가리고 AI가 판정해요.</li>
+        <li>읽기 쉬운 정도는 참고만 해요. <b>말투와 글 길이는 점수에 포함하지 않아요.</b></li>
+      </ul>
+
+      <dl class="spec">
+        <dt>비교 자료</dt><dd>예시 문서 3개와 실제 사례 4개</dd>
+        <dt>실행 시간</dt><dd>5~10분 <small>(최대 20분)</small></dd>
+        <dt>AI 호출</dt><dd>최대 100회</dd>
+        <dt>추가 비용</dt><dd>0원</dd>
+      </dl>
+      <p class="usage">내 PC에 로그인된 Claude 또는 Codex 구독을 사용해요. 추가 결제는 없지만 구독 사용량은 차감됩니다.</p>
+    </aside>
+  </div>
+
+  <section class="example" id="result-example" aria-labelledby="result-title">
+    <h2 id="result-title">결과에서 추천 이유까지 확인하세요</h2>
+    <p>예를 들어 측정 보고서를 쉽게 고쳐 달라고 했을 때, 두 글 모두 숫자를 지켰지만 한쪽에서 중요한 시험 조건이 빠졌어요.</p>
+
+    <div class="original">
+      <b>원문에서 지켜야 할 내용</b>
+      <span>“제한된 시험”이라는 전제 아래, 신청한 240팀 중 등록한 180팀과 시험을 완료한 96팀을 구분해야 해요. 응답 시간은 290 ms에서 170 ms로 줄었어요.</span>
+    </div>
+    <div class="diffs">
+      <article class="diff">
+        <div class="diff-head">
+          <h3>스킬 없이 고친 글</h3>
+          <span class="score fail">2건 중 1건 통과</span>
+        </div>
+        <p>신청한 240팀 중 180팀이 등록했고, 끝낸 96팀만 속도를 쟀어요. 응답 시간은 290 ms에서 170 ms로 줄었어요.</p>
+        <div class="reason lost">“제한된 시험”이라는 인용이 빠졌어요.</div>
+      </article>
+      <article class="diff">
+        <div class="diff-head">
+          <h3>스킬을 넣고 고친 글 <small>plain-language</small></h3>
+          <span class="score pass">2건 모두 통과</span>
+        </div>
+        <p><mark>“제한된 시험”이라는 전제로,</mark> 신청 240팀 중 180팀이 등록했고, 완료한 96팀만 속도를 쟀어요. 응답 시간은 290 ms에서 170 ms로 줄었어요.</p>
+        <div class="reason kept">시험 조건과 모든 수치를 그대로 남겼어요.</div>
+      </article>
+    </div>
+    <div class="verdict">
+      <h3>이 예시의 추천은 ‘스킬 사용’이에요.</h3>
+      <p>실제 결과에서는 스킬 사용, 스킬 없이 사용, 판단 보류 중 하나를 추천해요. 고친 글과 검사 근거를 살펴보고, 채택할 스킬의 SKILL.md 파일을 받을 수 있어요.</p>
+    </div>
+    <p class="caption">문장은 설명을 위한 예시입니다. 통과 건수는 배포판에서 실제로 실행한 결과와 같습니다. 이 실험은 기술 문서 편집 능력만 검증합니다.</p>
+    <a href="#start" class="back">내 비교 목표 입력하기</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>공개 스킬은 텍스트로만 읽습니다. 스킬을 설치하거나 스크립트를 실행하지 않습니다.</p>
+  <p>최근 실험 기록은 같은 브라우저에서만 확인할 수 있어요.</p>
+  <details>
+    <summary>서버를 다시 시작해도 기록을 보려면</summary>
+    <p>현재는 임시 세션입니다. 서버를 다시 시작한 뒤에도 기록을 열려면 처음부터 고정 SECRET_KEY를 설정하세요.</p>
+  </details>
+</footer>
+
+<script>
+(() => {
+  const goal = document.getElementById('goal');
+  const count = document.getElementById('count');
+  const presets = Array.from(document.querySelectorAll('[data-goal]'));
+  const urls = document.getElementById('candidate_urls');
+  const provider = document.getElementById('provider');
+  const form = goal.form;
+  const numbers = Array.from(form.querySelectorAll('input[type="number"]'));
+
+  function updateGoal() {
+    count.textContent = goal.value.length.toLocaleString('ko-KR') + ' / 1,000자';
+    goal.setCustomValidity('');
+    presets.forEach(button => {
+      button.setAttribute('aria-pressed', String(goal.value === button.dataset.goal));
+    });
+  }
+
+  function chooseGoal(button) {
+    goal.value = button.dataset.goal;
+    goal.dispatchEvent(new Event('input', { bubbles: true }));
+    goal.focus({ preventScroll: true });
+    goal.setSelectionRange(goal.value.length, goal.value.length);
+  }
+
+  presets.forEach(button => {
+    button.addEventListener('click', () => chooseGoal(button));
+  });
+  document.getElementById('example').addEventListener('click', () => chooseGoal(presets[0]));
+  goal.addEventListener('input', updateGoal);
+  count.hidden = false;
+
+  function updateUrls() {
+    const entries = urls.value.split(/\r?\n/).filter(line => line.trim());
+    document.getElementById('skill-setting').textContent =
+      entries.length ? '주소 ' + entries.length + '개 입력' : '자동으로 찾기';
+    urls.setCustomValidity(entries.length > 3 ? '스킬 주소는 최대 3개까지 입력할 수 있어요. 한 줄에 하나씩 남겨 주세요.' : '');
+  }
+
+  function updateModel() {
+    document.getElementById('model-setting').textContent =
+      provider.value === 'claude_cli' ? 'Claude 사용' : 'Codex 사용';
+  }
+
+  urls.addEventListener('input', updateUrls);
+  provider.addEventListener('change', updateModel);
+
+  form.addEventListener('invalid', event => {
+    let group = event.target.closest('details');
+    while (group) {
+      group.open = true;
+      group = group.parentElement.closest('details');
+    }
+    if (event.target === goal && !goal.value.trim()) {
+      goal.setCustomValidity('고칠 방향을 한 문장으로 적거나 위의 예시를 골라 주세요.');
+    }
+  }, true);
+
+  form.addEventListener('submit', event => {
+    if (!goal.value.trim()) {
+      event.preventDefault();
+      goal.setCustomValidity('고칠 방향을 한 문장으로 적거나 위의 예시를 골라 주세요.');
+      goal.reportValidity();
+    }
+  });
+
+  numbers.forEach(number => {
+    number.addEventListener('input', () => number.setCustomValidity(''));
+  });
+
+  function refresh() {
+    updateGoal();
+    updateUrls();
+    updateModel();
+  }
+
+  refresh();
+  window.addEventListener('pageshow', refresh);
+})();
+</script>
+</body>
+</html>

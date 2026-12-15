@@ -1,0 +1,14 @@
+{
+ "arm": "frontend",
+ "sample": "1",
+ "status": "success",
+ "error": null,
+ "usage": {
+  "input_tokens": 21607,
+  "output_tokens": 8171,
+  "cost_usd": 0.0,
+  "model_id": null
+ },
+ "seconds": 169.1,
+ "prompt_chars": 38441
+}

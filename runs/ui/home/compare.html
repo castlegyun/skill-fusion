@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>첫 화면 비교 (가린 채)</title>
+<style>
+body{font-family:'Malgun Gothic',sans-serif;margin:20px;background:#f4f4f5;color:#111}
+h1{font-size:22px;margin:0 0 6px}p.lead{margin:0 0 14px;color:#444}
+.bar{position:sticky;top:0;background:#f4f4f5;padding:8px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;padding:6px 12px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer}
+button.on{background:#111;color:#fff}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+.g.m{grid-template-columns:repeat(7,1fr)}
+figure{margin:0;background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px}
+figcaption{font-weight:700;margin-bottom:6px;font-size:16px}
+figcaption small{font-weight:400;color:#666;margin-left:6px}
+img{width:100%;border:1px solid #eee;display:block}
+a{color:#1a56db}
+</style>
+<h1>Skill Fusion 첫 화면: 원본과 AI가 다시 만든 6개</h1>
+<p class="lead">어느 방식으로 만들었는지 가려 두었어요. 먼저 마음에 드는 것을 고른 뒤 아래 "만든 방식 보기"를 눌러 확인해 주세요. 그림을 누르면 실제 화면(HTML)이 열려요.</p>
+<div class="bar"><button id="d" class="on">데스크톱 1280</button><button id="m">휴대폰 390</button><button id="r">만든 방식 보기</button></div>
+<div class="g" id="grid"></div>
+<script>
+const KEY={ "A": "uinotes-1", "B": "uinotes-2", "C": "frontend-2", "D": "none-2", "E": "frontend-1", "F": "none-1"};
+const NAME={none:"스킬 없이",uinotes:"UI Notes",frontend:"frontend-design"};
+const labs=["원본","A","B","C","D","E","F"];let mob=false,rev=false;
+function draw(){const g=document.getElementById('grid');g.className='g'+(mob?' m':'');g.innerHTML='';
+ for(const l of labs){const f=document.createElement('figure');
+  const src=l==='원본'?'../source/home'+(mob?'-m':'')+'.png':'blind/'+l+(mob?'-m':'')+'.png';
+  const html=l==='원본'?'../source/home.html':'out/'+KEY[l]+'.html';
+  let cap=l;if(rev&&l!=='원본'){const [arm,n]=KEY[l].split('-');cap+='<small>'+NAME[arm]+' #'+n+'</small>'}
+  f.innerHTML='<figcaption>'+cap+'</figcaption><a href="'+html+'" target="_blank"><img src="'+src+'"></a>';g.appendChild(f)}}
+d.onclick=()=>{mob=false;d.className='on';m.className='';draw()};
+m.onclick=()=>{mob=true;m.className='on';d.className='';draw()};
+r.onclick=()=>{rev=!rev;r.className=rev?'on':'';draw()};draw();
+</script>

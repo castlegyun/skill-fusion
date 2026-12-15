@@ -1,0 +1,14 @@
+{
+ "arm": "uinotes",
+ "sample": "2",
+ "status": "success",
+ "error": null,
+ "usage": {
+  "input_tokens": 33266,
+  "output_tokens": 9810,
+  "cost_usd": 0.0,
+  "model_id": null
+ },
+ "seconds": 201.5,
+ "prompt_chars": 64971
+}

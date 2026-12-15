@@ -21,3 +21,8 @@ runs/*/raw/
 *.log
 .playwright/
 tmp/
+
+# UI Notes 사이트(ui.im0o.top) 글: 라이선스 확인 전이라 저장소에 넣지 않음(로컬 실험 입력만)
+runs/ui/skills/ui-notes/llms.txt
+runs/ui/skills/ui-notes/track-*.md
+runs/ui/skills/ui-notes/index-foundation.md
