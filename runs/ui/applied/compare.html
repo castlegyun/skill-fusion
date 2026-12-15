@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>첫 화면: 원본 · E안 · 실제 반영</title>
+<style>body{font-family:'Malgun Gothic',sans-serif;margin:20px;background:#f4f4f5}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 12px;color:#444}
+.bar{display:flex;gap:8px;margin-bottom:12px}button{font:inherit;padding:6px 12px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer}button.on{background:#111;color:#fff}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}.g.m{grid-template-columns:repeat(3,300px)}
+figure{margin:0;background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px}figcaption{font-weight:700;margin-bottom:6px}img{width:100%;border:1px solid #eee;display:block}</style>
+<h1>Skill Fusion 첫 화면</h1><p>왼쪽부터 지금까지의 화면, 실험에서 고른 E안, 실제 앱에 반영한 화면(원래 제목 + E안)입니다. 반영본은 실제 서버에서 예시 버튼 하나를 누르고 설정을 연 상태로 찍었어요.</p>
+<div class="bar"><button id="d" class="on">데스크톱 1280</button><button id="m">휴대폰 390</button></div>
+<div class="g" id="g"></div>
+<script>
+const set=[["지금까지","../source/home","../source/home-m"],["E안 (실험)","../home/out/frontend-1","../home/out/frontend-1-m"],["실제 반영","live-1280","live-390"]];
+let mob=false;function draw(){g.className='g'+(mob?' m':'');g.innerHTML=set.map(([t,a,b])=>'<figure><figcaption>'+t+'</figcaption><img src="'+(mob?b:a)+'.png"></figure>').join('')}
+d.onclick=()=>{mob=false;d.className='on';m.className='';draw()};m.onclick=()=>{mob=true;m.className='on';d.className='';draw()};draw();
+</script>

@@ -237,8 +237,10 @@ def test_browser_local_approval_chain(service, synthetic_final, monkeypatch):
                 page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base + "/") else r.abort())
                 assert page.goto(base + "/").status == 200
                 print("fixture Chromium", browser.version, "NEW width 390", flush=True)
-                page.locator("#example").click()
+                page.locator("[data-goal]").first.click()  # 첫 화면(12-15 E안)은 예시 넣기 대신 예시 버튼 3개
+                page.locator("#skill-settings > summary").click()  # 첫 화면(12-15 E안)은 스킬 주소 칸을 접어 둔다
                 page.locator("#candidate_urls").fill("\n".join(URLS))
+                page.locator("details.advanced > summary").click()
                 page.locator("#provider").select_option("claude_cli")
                 page.locator("#fixed_control").check()
                 page.locator("#plan").click()

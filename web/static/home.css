@@ -1,0 +1,165 @@
+/* 첫 화면 전용(2026-12-15 UI 비교 실험 E안, frontend-design #1). plan.html의 .home 안에서만 적용된다. */
+.home{--ink:#182d40;  --body:#40566a;  --muted:#53697b;  --base:#f1f5f8;  --paper:#fff;  --line:#d4dfe7;  --blue:#214bd6;  --deep:#1639ab;  --wash:#e9efff;  --green:#08634f;  --mint:#d9f4e9;  --red:#973d37;  --rose:#fce8e4;  font:16px/1.65 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;  color:var(--ink);  }
+.home{word-break:keep-all;overflow-wrap:anywhere}
+.home h1,.home h2,.home h3{line-height:1.35;letter-spacing:-.04em;font-weight:700;margin:0}
+.home p,.home ol,.home ul,.home dl,.home dd,.home figure,.home blockquote{margin:0}
+.home button{border:0;font:inherit;cursor:pointer}
+.home :focus-visible{outline:3px solid #315ae2;outline-offset:4px}
+.home h1,.home h2,.home h3,.home strong,.home b{font-weight:700}
+.home h1,.home h2,.home h3{line-height:1.35;letter-spacing:-.04em}
+.home h1{font-size:clamp(2rem,3.55vw,3.05rem);letter-spacing:-.06em}
+.home h2{font-size:1.35rem}
+.home h3{font-size:1.04rem}
+.home .intro{padding:46px 0 31px}
+.home .intro p{margin-top:13px;max-width:48em;color:var(--body);font-size:1.08rem;letter-spacing:-.018em}
+.home .workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:clamp(24px,3.6vw,48px)}
+.home .editor{background:var(--paper);border:1px solid #cbd9e4;border-radius:18px;padding:clamp(22px,3vw,36px);box-shadow:0 5px 0 #e1e9ef}
+.home .editor h2{font-size:1.42rem}
+.home .guide{margin-top:7px;color:var(--body);font-size:.95rem}
+.home .guide strong{color:var(--ink)}
+.home .choices{display:flex;gap:7px;flex-wrap:wrap;margin:19px 0 12px}
+.home .choices button{display:inline-flex;align-items:center;gap:5px;min-height:39px;background:var(--wash);color:#2143aa;border:1px solid transparent;padding:7px 11px;border-radius:7px;font-size:.86rem;font-weight:600;letter-spacing:-.02em}
+.home .choices button:before{content:"+";font-size:1.12rem;font-weight:500;line-height:1}
+.home .choices button:hover{border-color:#8ba5fa}
+.home .choices button[aria-pressed=true]{background:var(--blue);color:white}
+.home .choices button[aria-pressed=true]:before{content:"✓";font-size:.9rem}
+.home textarea,.home select,.home input[type=number]{display:block;width:100%;background:white;border:1px solid #9fb2c3;border-radius:8px;padding:11px 13px;min-width:0}
+.home textarea{resize:vertical;line-height:1.7}
+.home textarea::placeholder{color:#63788a;opacity:1}
+.home textarea:focus,.home select:focus,.home input[type=number]:focus{outline:3px solid #d5e1ff;outline-offset:1px;border-color:var(--blue)}
+.home #goal{min-height:119px;padding:16px;font-size:1.06rem;border:1.5px solid #839bb0;letter-spacing:-.012em}
+.home #goal:focus{border-color:var(--blue)}
+.home .under{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:7px;color:var(--muted);font-size:.82rem}
+.home #count{white-space:nowrap;font-variant-numeric:tabular-nums}
+.home .scoring{margin:18px 0 23px;padding:13px 15px;background:#f1f5f8;border-radius:8px;font-size:.87rem;color:var(--body)}
+.home .scoring b{color:var(--ink)}
+.home .scoring p+p{margin-top:4px}
+.home .options{border-block:1px solid var(--line)}
+.home .options>details+details{border-top:1px solid var(--line)}
+.home summary{font-weight:600;font-size:.94rem}
+.home .options>details>summary{display:flex;align-items:center;gap:12px;list-style:none;padding:15px 0}
+.home summary::-webkit-details-marker{display:none}
+.home .options>details>summary:after{content:"";width:7px;height:7px;flex:none;border:solid var(--muted);border-width:0 1.7px 1.7px 0;transform:rotate(45deg);margin:0 5px 4px 2px}
+.home .options>details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.home .setting{margin-left:auto;font-size:.84rem;color:var(--muted);font-weight:400;text-align:right}
+.home .fields{padding:1px 0 20px}
+.home .fields p,.home .help{color:var(--body);font-size:.88rem;margin-top:8px}
+.home .fields label{display:block;font-size:.91rem;font-weight:600}
+.home .fields textarea,.home .fields select,.home .fields input[type=number]{margin-top:7px;font-weight:400;font-size:1rem}
+.home .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.home .fields .check{display:flex;gap:9px;align-items:flex-start;margin-top:15px;font-weight:400;cursor:pointer}
+.home .check input{width:17px;height:17px;flex:none;margin:4px 0 0;accent-color:var(--blue)}
+.home .limits{margin-top:15px}
+.home .limits summary{color:var(--deep);font-size:.88rem;list-style:none}
+.home .limits summary:before{content:"＋";margin-right:6px}
+.home .limits[open] summary:before{content:"−"}
+.home .limits .pair{margin-top:12px}
+.home .submit-area{margin-top:23px}
+.home .next{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;margin-bottom:13px;color:var(--body)}
+.home .next svg{flex:none;width:19px;height:19px;margin-top:2px;color:var(--blue)}
+.home #plan{width:100%;min-height:56px;padding:12px 16px;border-radius:9px;background:var(--blue);color:white;font-weight:700;font-size:1.08rem;letter-spacing:-.02em}
+.home #plan:hover{background:var(--deep)}
+.home #plan:focus-visible{outline-offset:4px}
+.home .privacy{font-size:.83rem;text-align:center;color:var(--muted);margin-top:11px}
+.home aside{min-width:0}
+.home .preview{background:#dfe8ff;border-radius:18px;padding:clamp(20px,2.5vw,29px);color:#192f62}
+.home .preview h2{font-size:1.23rem}
+.home .preview-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.home .preview-top span{font-size:.79rem;font-weight:600;color:#445b91}
+.home .preview>p{font-size:.91rem;margin:6px 0 18px;color:#384f83}
+.home .source{background:#fff;border-radius:9px;padding:13px 16px;position:relative}
+.home .source figcaption{font-weight:700;font-size:.79rem;color:var(--muted);margin-bottom:5px}
+.home .source blockquote{color:var(--ink);font-size:.96rem;line-height:1.7}
+.home mark{background:#fff0a7;color:#493b0b;padding:1px 2px;border-radius:3px;font-weight:600}
+.home .branch{width:100%;height:33px;display:block}
+.home .samples{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home .sample{display:flex;flex-direction:column;background:white;border-radius:9px;overflow:hidden;min-width:0}
+.home .sample h3{padding:13px 13px 0;color:var(--ink);font-size:.91rem}
+.home .sample blockquote{padding:8px 13px 15px;font-size:.94rem;line-height:1.7;flex:1;color:var(--body)}
+.home .sample .verdict{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:10px 13px;font-size:.82rem;font-weight:700}
+.home .bad .verdict{background:var(--rose);color:var(--red)}
+.home .good .verdict{background:var(--mint);color:var(--green)}
+.home .verdict svg{width:17px;height:17px;flex:none}
+.home .preview .explain{font-size:.88rem;margin:16px 0 0;color:#293f73}
+.home .process{margin-top:30px;padding:0 5px}
+.home .process h2{font-size:1.2rem}
+.home .timeline{list-style:none;padding:0;margin-top:19px}
+.home .timeline li{position:relative;padding:0 0 19px 39px}
+.home .timeline li:last-child{padding-bottom:0}
+.home .timeline li:not(:last-child):before{content:"";position:absolute;width:2px;left:12px;top:26px;bottom:0;background:#cad7e1}
+.home .timeline b{position:absolute;left:0;top:0;width:26px;height:26px;background:#dae4eb;display:grid;place-items:center;border-radius:50%;font-size:.8rem;color:var(--body)}
+.home .timeline li:first-child b{background:var(--blue);color:white}
+.home .timeline h3{font-size:1rem;line-height:1.6;letter-spacing:-.025em}
+.home .timeline p{font-size:.89rem;color:var(--body);margin-top:3px}
+.home .cost{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:22px 0 6px;border-top:1px solid #cad7e1;padding-top:17px}
+.home .cost div{display:flex;gap:6px;align-items:baseline;font-size:.88rem}
+.home .cost dt{color:var(--body)}
+.home .cost dd{font-weight:700}
+.home .usage{font-size:.84rem;color:var(--muted)}
+.home .more{margin:50px 0 0;display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,2fr);gap:24px;border-top:1px solid #cbd8e2;padding:30px 0 0}
+.home .more h2{font-size:1.24rem}
+.home .faq details{border-bottom:1px solid #cbd8e2}
+.home .faq summary{list-style:none;padding:16px 32px 16px 0;position:relative;font-size:1rem}
+.home .faq details:first-child summary{padding-top:0}
+.home .faq summary:after{content:"＋";position:absolute;right:3px;color:var(--blue)}
+.home .faq details[open] summary:after{content:"−"}
+.home .faq p{color:var(--body);font-size:.94rem;max-width:46em;padding:0 20px 18px 0}
+@media(max-width:980px){
+.home .workspace{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+.home .editor,.home .preview{padding:22px}
+.home .sample h3,.home .sample blockquote,.home .sample .verdict{padding-inline:11px}
+.home .sample blockquote{font-size:.89rem}
+}
+@media(max-width:800px){
+.home .intro{padding:32px 0 24px}
+.home .intro p{font-size:1rem}
+.home .workspace{grid-template-columns:minmax(0,1fr);gap:32px}
+.home .editor,.home .preview{padding:26px}
+.home .sample h3,.home .sample blockquote,.home .sample .verdict{padding-inline:15px}
+.home .sample blockquote{font-size:.96rem}
+.home .more{grid-template-columns:1fr;gap:19px;margin-top:34px}
+}
+@media(max-width:540px){
+.home .intro{padding:26px 0 21px}
+.home h1{font-size:clamp(1.75rem,7.5vw,2.2rem);line-height:1.28}
+.home .intro p{font-size:.96rem;margin-top:10px}
+.home .editor,.home .preview{padding:19px 16px;border-radius:13px}
+.home .editor h2{font-size:1.22rem}
+.home .guide{font-size:.91rem}
+.home .choices{gap:6px;margin:15px 0 11px}
+.home .choices button{font-size:.82rem;padding:7px 9px;min-height:40px}
+.home #goal{padding:12px;font-size:1rem;min-height:113px}
+.home .under{font-size:.78rem;gap:6px}
+.home .scoring{padding:12px;margin:15px 0 18px}
+.home .options>details>summary{font-size:.91rem;gap:7px}
+.home .setting{font-size:.79rem}
+.home .pair{grid-template-columns:1fr}
+.home .submit-area{margin-top:18px}
+.home .privacy{text-align:left}
+.home .preview h2{font-size:1.16rem}
+.home .source{padding:12px}
+.home .samples{gap:8px}
+.home .sample h3,.home .sample blockquote,.home .sample .verdict{padding-inline:10px}
+.home .sample h3{font-size:.87rem}
+.home .sample blockquote{font-size:.88rem}
+.home .sample .verdict{font-size:.78rem}
+.home .process{padding:0 2px}
+.home .timeline li{padding-left:35px}
+}
+@media(max-width:360px){
+.home .setting{max-width:44%}
+.home .samples{grid-template-columns:1fr}
+.home .branch{display:none}
+.home .source{margin-bottom:12px}
+}
+
+/* 공통 ui.css가 E안 위에 겹치는 곳 바로잡기 */
+body:has(.home){background:#f1f5f8}
+.home h2 label{font:inherit;display:inline}
+.home .sample .verdict{margin:0;border:0;border-radius:0;justify-content:flex-start;padding:10px 13px;gap:5px}
+.home .fields label,.home .fields .check{font-size:.91rem}
+.home summary{padding-block:0}
+.home .options>details>summary{padding:15px 0}
+.home .faq summary{padding:16px 32px 16px 0}
+.home .faq details:first-child summary{padding-top:0}
+.home .options{margin-top:0}

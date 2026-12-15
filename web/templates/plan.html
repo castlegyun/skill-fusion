@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}목표와 계획{% endblock %}
+{% block head %}{% if not snap %}<link rel="stylesheet" href="/static/home.css?v=4">{% endif %}{% endblock %}
 {% macro fields() %}
   <form action="/experiments" method="post" class="form">
     {{ hidden() }}
@@ -61,21 +62,152 @@
   </form>
 {% endmacro %}
 
+{% macro home() %}
+<div class="home">
+  <section class="intro">
+    <h1>그 AI 스킬, 정말 효과가 있을까요?</h1>
+    <p>AI에게 같은 문서를 두 번 고쳐 보게 합니다. 한 번은 평소대로, 한 번은 스킬이라는 작업 지침(SKILL.md)을 읽고 고쳐요. 두 글을 비교해 어떤 방법이 원문의 정보를 더 잘 지켰는지 알려 드립니다.</p>
+  </section>
+  <div class="workspace">
+    <section class="editor" aria-labelledby="goal-title">
+      <form action="/experiments" method="post" class="form">
+        {{ hidden() }}
+        <h2 id="goal-title"><label for="goal">글을 어떻게 고칠까요?</label></h2>
+        <p class="guide" id="goal-help">아래 <strong>예시를 하나 누르거나</strong> 원하는 작업을 한 문장으로 적어 주세요. 설치 안내와 측정 보고서 등 준비된 문서로 비교합니다.</p>
+        <div class="choices" role="group" aria-label="누르면 아래에 예시 문장이 입력됩니다">
+          <button type="button" data-goal="숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘." aria-pressed="false">신입도 읽기 쉽게</button>
+          <button type="button" data-goal="출처와 모든 수치는 남기고, 휴대폰 공지처럼 짧게 줄여 줘." aria-pressed="false">짧은 공지로</button>
+          <button type="button" data-goal="인용과 제한 조건은 지키면서 초보자용 설치 안내로 바꿔 줘." aria-pressed="false">초보자용 설치 안내로</button>
+        </div>
+        <textarea id="goal" name="goal" maxlength="1000" rows="3" placeholder="예: 숫자와 링크는 그대로 두고, 신입도 읽기 쉽게 고쳐 줘." aria-describedby="goal-help goal-note scoring" required></textarea>
+        <div class="under">
+          <span id="goal-note">내 문서나 개인정보, 비밀 키는 넣지 마세요.</span>
+          <span id="count">0 / 1,000자</span>
+        </div>
+        <div class="scoring" id="scoring">
+          <p><b>점수는 원문을 얼마나 잘 지켰는지로 매겨요.</b></p>
+          <p>숫자, 링크, 인용, 제한 조건과 뜻이 그대로인지 확인합니다. 읽기 쉬운 정도는 참고용이고, 말투와 길이는 채점하지 않아요.</p>
+        </div>
+        {% if trial %}
+        <p class="notice">체험판은 미리 확인한 MIT 라이선스 스킬 1개(plain-language)로 비교해요. 내 스킬을 고르려면 <a href="https://github.com/castlegyun/skill-fusion#1-로컬에서-열어-보기" rel="noopener noreferrer" target="_blank">로컬 버전</a>을 쓰세요.</p>
+        <input id="provider" name="provider" type="hidden" value="gemini">
+        {% else %}
+        <div class="options">
+          <details id="skill-settings">
+            <summary>비교할 스킬 선택 <span class="setting" id="skill-state">자동으로 찾기</span></summary>
+            <div class="fields">
+              <label for="candidate_urls">공개 스킬 주소 (선택)</label>
+              <textarea id="candidate_urls" name="candidate_urls" rows="2" spellcheck="false" placeholder="https://github.com/…/SKILL.md" aria-describedby="skill-help"></textarea>
+              <p id="skill-help">비워 두면 목표에 맞는 스킬을 GitHub에서 찾습니다. 직접 고르려면 GitHub 또는 Skills.sh 주소를 한 줄에 하나씩, 최대 3개까지 넣어 주세요.</p>
+              <p><strong>MIT 라이선스 스킬만 비교합니다.</strong> Apache-2.0 등 다른 라이선스의 스킬은 자동으로 제외합니다.</p>
+            </div>
+          </details>
+          <details class="advanced">
+            <summary>AI와 실행 설정 <span class="setting" id="model-state">Codex 기본 설정</span></summary>
+            <div class="fields">
+              <div class="pair">
+                <div>
+                  <label for="provider">글을 고칠 AI</label>
+                  <select id="provider" name="provider">
+                    <option value="codex_cli">Codex CLI · 6.3 Astra</option>
+                    <option value="claude_cli">Claude CLI · Haiku 5.5</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="description">AI에게 보여 줄 도구 설명</label>
+                  <select name="description" id="description">
+                    <option value="detailed">자세히</option>
+                    <option value="short">짧게</option>
+                  </select>
+                </div>
+              </div>
+              <label class="check"><input type="checkbox" id="fixed_control" name="fixed_control"><span>계획 수립, 익명 채점, 개선안 작성은 항상 Codex에 맡기기</span></label>
+              <p>이 옵션을 켜고 글을 고칠 AI로 Claude를 선택하면 두 구독의 사용량이 모두 차감됩니다.</p>
+              <label class="check"><input type="checkbox" id="improve" name="improve" checked><span>스킬에서 약점이 발견되면 개선한 버전도 비교하기</span></label>
+              <details class="limits">
+                <summary>실행 한도 조정</summary>
+                <p>기본 한도는 작업 38회, AI 호출 100회입니다. 실행 시간은 최대 20분입니다.</p>
+                <div class="pair">
+                  <label>최대 작업 횟수<input type="number" name="max_tasks" min="1" max="38" value="38" required></label>
+                  <label>최대 AI 호출 횟수<input type="number" name="max_calls" min="1" max="100" value="100" required></label>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+        {% endif %}
+        <div class="submit-area">
+          <p class="next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5v.3"/></svg>
+            <span>다음 화면에서 계획을 먼저 확인해요. <strong>승인해야 비교가 시작됩니다.</strong>{% if trial %} 계획을 만들 때마다 체험 1회가 차감됩니다.{% endif %}</span>
+          </p>
+          <button id="plan" class="primary wide">비교 계획 보기</button>
+          <p class="privacy">계획을 승인하기 전에는 입력한 내용을 외부로 보내지 않습니다.</p>
+        </div>
+      </form>
+    </section>
+    <aside aria-label="비교 예시와 진행 안내">
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-top"><h2 id="preview-title">두 글에서 달라진 점을 보세요</h2><span>설명용 예시</span></div>
+        <p>같은 보고서를 쉽게 풀어 달라고 했어요.</p>
+        <figure class="source">
+          <figcaption>원문</figcaption>
+          <blockquote><mark>“제한된 시험”</mark>에서 관측된 응답 시간은 290 ms에서 170 ms로 감소했다.</blockquote>
+        </figure>
+        <svg class="branch" viewBox="0 0 400 34" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d="M200 0v8q0 7-7 7H105q-7 0-7 7v10M200 0v8q0 7 7 7h88q7 0 7 7v10" stroke="#617ebe" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+          <path d="m93 26 5 6 5-6m194 0 5 6 5-6" stroke="#617ebe" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="samples">
+          <article class="sample bad">
+            <h3>스킬 없이</h3>
+            <blockquote>응답 시간이 290 ms에서 170 ms로 줄었어요.</blockquote>
+            <p class="verdict"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m7 7 6 6m0-6-6 6"/></svg>인용 누락</p>
+          </article>
+          <article class="sample good">
+            <h3>스킬 사용</h3>
+            <blockquote><mark>“제한된 시험”</mark>에서 응답 시간이 290 ms에서 170 ms로 줄었어요.</blockquote>
+            <p class="verdict"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6 10 3 3 5-6"/></svg>인용 유지</p>
+          </article>
+        </div>
+        <p class="explain">두 글 모두 숫자는 맞지만, 스킬 없이 고친 글에는 시험의 범위를 알려 주는 표현이 빠졌어요. 결과 화면에서 이런 차이와 채점 근거를 함께 볼 수 있습니다.</p>
+      </section>
+      <section class="process" aria-labelledby="process-title">
+        <h2 id="process-title">목표를 적고 나면 어떻게 되나요?</h2>
+        <ol class="timeline">
+          <li><b>1</b><h3>비교 계획을 확인하세요</h3><p>스킬 주소를 몰라도 괜찮아요. 목표만 적고 ‘비교 계획 보기’를 누르면 {{ '미리 확인해 둔' if trial else '목표에 맞는' }} MIT 라이선스 공개 스킬로 계획을 짜 드려요.</p></li>
+          <li><b>2</b><h3>승인하면 AI가 글을 고칩니다</h3><p>{{ '예시 문서 2개로' if trial else '예시 문서 3개와 실제 사례 4개로' }} 스킬을 쓴 경우와 쓰지 않은 경우를 비교해요. {{ '보통 30초 안팎' if trial else '보통 5~10분, 최대 20분' }} 걸립니다.</p></li>
+          <li><b>3</b><h3>추천과 실제 편집 결과를 확인하세요</h3><p>스킬 사용을 추천할지, 없이 쓰는 편이 나을지, 판단을 보류할지 알려 드려요. 채택한 스킬의 지침 파일인 <strong>SKILL.md</strong>도 받을 수 있습니다.</p></li>
+        </ol>
+        <dl class="cost">
+          <div><dt>AI 호출</dt><dd>최대 {{ 16 if trial else 100 }}회</dd></div>
+          <div><dt>추가 비용</dt><dd>0원</dd></div>
+          {% if trial %}<div><dt>방문자당 체험</dt><dd>{{ trial_limit }}회</dd></div>{% endif %}
+        </dl>
+        <p class="usage">{{ '무료 범위가 확인된 Gemini만 씁니다.' if trial else '내 PC에 로그인한 Claude 또는 Codex로 실행하며, 해당 구독의 사용량이 차감됩니다.' }}</p>
+      </section>
+    </aside>
+  </div>
+  <section class="more" aria-labelledby="faq-title">
+    <h2 id="faq-title">시작 전에 궁금한 점</h2>
+    <div class="faq">
+      <details><summary>스킬이 뭔가요? 미리 설치해야 하나요?</summary><p>스킬은 AI에게 작업 방법을 알려 주는 지침입니다. 예를 들어 숫자를 바꾸지 않고 어려운 표현을 풀어 쓰는 규칙을 담을 수 있어요. Skill Fusion은 공개된 SKILL.md의 텍스트만 읽습니다. 스킬을 설치하거나 스크립트를 실행하지 않습니다.</p></details>
+      <details><summary>어떤 기준으로 더 나은 글을 고르나요?</summary><p>숫자, 링크, 인용, 제한 조건이 보존됐는지 프로그램으로 검사합니다. 원문의 뜻이 달라졌는지는 어떤 글에 스킬을 썼는지 모르는 AI가 채점해요. 읽기 쉬운 정도는 참고 점수로 보여 줍니다. 요청한 말투나 길이는 점수에 반영하지 않습니다.</p></details>
+      <details><summary>내 파일이나 다른 종류의 작업도 비교할 수 있나요?</summary><p>현재는 준비된 기술 문서를 편집하는 능력만 비교합니다. 직접 쓴 문서를 업로드할 필요가 없어요. 코딩이나 이미지 제작 같은 다른 작업에 대한 효과는 이 결과로 판단하기 어렵습니다.</p></details>
+      <details><summary>어떤 공개 스킬을 사용할 수 있나요?</summary><p>{% if trial %}체험판은 미리 확인해 둔 MIT 라이선스 스킬 1개(plain-language)로만 비교해요. 다른 스킬을 비교하려면 로컬 버전을 쓰세요.{% else %}출처와 라이선스를 확인할 수 있는 MIT 라이선스 스킬만 사용합니다. 직접 지정하려면 ‘비교할 스킬 선택’을 열고 GitHub 또는 Skills.sh 주소를 최대 3개까지 입력하세요. 주소를 비워 두면 GitHub에서 자동으로 찾습니다.{% endif %}</p></details>
+    </div>
+  </section>
+</div>
+{% endmacro %}
+
 {% block content %}
 {% if not snap %}
-<section class="hero">
-  <h1>그 AI 스킬, 정말 효과가 있을까요?</h1>
-  <p class="lead">Claude Code·Codex의 스킬(SKILL.md)을 넣고 고친 글과 안 넣고 고친 글을 한눈에 비교하게 해 드립니다.</p>
-</section>
+{{ home() }}
 {% else %}
 <h1>이 계획으로 비교할까요?</h1>
 <p class="lead">{{ plan.goal }}</p>
-{% endif %}
 <div class="layout">
   <section class="paper">
-    {% if not snap %}
-      {{ fields() }}
-    {% else %}
       <h2>이렇게 비교해요</h2>
       <ol class="howto">
         <li><b>스킬 고르기</b><span>{% if trial %}미리 확인해 둔 공개 스킬 plain-language(MIT) 1개를 씁니다.{% elif plan.candidate_urls %}넣은 주소 {{ plan.candidate_urls|length }}개의 원문을 읽고 MIT 라이선스인지 확인해요. 아니면 빼요.{% else %}GitHub에서 목표에 맞는 MIT 스킬을 최대 3개 찾아요.{% endif %}</span></li>
@@ -108,7 +240,6 @@
         <p class="small">변경한 계획은 새 실험으로 저장됩니다. 기존 계획은 실행하지 않습니다.</p>
         {{ fields() }}
       </details>
-    {% endif %}
   </section>
 
   <aside>
@@ -145,38 +276,5 @@
     {% endif %}
   </aside>
 </div>
-{% if not snap %}
-<section class="example" aria-label="결과 예시">
-  <h2>결과는 이렇게 나옵니다</h2>
-  <p class="small">아래 문장은 설명용 예시입니다. 통과 수(1/2, 2/2)는 배포판에서 실제로 실행한 결과와 같습니다.</p>
-  <div class="diffs">
-    <article class="diff">
-      <div class="head"><h3>스킬 없이 고친 글</h3><span class="badge fail">FAIL 1/2</span></div>
-      <ol>
-        <li data-mark=" "><span>신청한 240팀 중 180팀이 등록했고, 끝낸 96팀만 속도를 쟀어요.</span></li>
-        <li class="del" data-mark="-"><span>“제한된 시험”이라는 전제<em>인용 표현 누락</em></span></li>
-        <li data-mark=" "><span>응답 시간은 290 ms에서 170 ms로 줄었어요.</span></li>
-      </ol>
-    </article>
-    <article class="diff">
-      <div class="head"><h3>스킬 넣고 고친 글 <small>plain-language</small></h3><span class="badge pass">PASS 2/2</span></div>
-      <ol>
-        <li class="add" data-mark="+"><span>“제한된 시험”이라는 전제로,<em>인용 유지</em></span></li>
-        <li data-mark=" "><span>신청 240팀 중 180팀이 등록했고, 완료한 96팀만 속도를 쟀어요.</span></li>
-        <li data-mark=" "><span>응답 시간은 290 ms에서 170 ms로 줄었어요.</span></li>
-      </ol>
-    </article>
-  </div>
-  <div class="verdict"><strong>추천: 이 스킬을 쓰세요</strong><span>결과 화면에서 실제 편집 결과·검사 근거·SKILL.md 파일을 함께 받습니다.</span></div>
-</section>
-<section class="how">
-  <h2>무엇을 넣고, 무엇을 받나요</h2>
-  <div class="grid">
-    <div><h3>넣는 것</h3><p>고칠 방향 한 문장. 원문이나 개인정보는 필요 없어요.</p></div>
-    <div><h3>안에서 하는 일</h3><ul><li>공개 스킬을 찾아 출처·라이선스 확인</li><li>스킬 있이/없이 같은 예시 문서를 각각 편집</li><li>숫자·링크·인용은 코드로, 뜻은 이름을 가린 AI가 채점</li></ul></div>
-    <div class="out"><h3>받는 것</h3><p><b>추천 한 줄</b>(이 스킬 쓰기 / 스킬 없이 / 판단 보류), 실제 편집 결과와 근거, 채택하면 쓸 SKILL.md 파일.</p></div>
-  </div>
-  <p class="small">계획을 먼저 보여 드리고, 승인해야 실행합니다. 체험은 보통 30초 안에 끝나요. 스킬은 텍스트로만 읽고 설치하거나 실행하지 않습니다.</p>
-</section>
 {% endif %}
 {% endblock %}
