@@ -163,3 +163,4 @@ body:has(.home){background:#f1f5f8}
 .home .faq summary{padding:16px 32px 16px 0}
 .home .faq details:first-child summary{padding-top:0}
 .home .options{margin-top:0}
+.home .intro p.scope{margin-top:10px;display:inline-block;padding:5px 12px;border-radius:8px;background:#e3ebf3;color:var(--body);font-size:.9rem;font-weight:600}
